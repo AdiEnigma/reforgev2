@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reforge.local/schemas/v1/ComponentAnnotation.json",
+  "title": "ComponentAnnotation",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "component_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "spur_gear",
+        "flange",
+        "bracket",
+        "stepped_shaft",
+        "bearing",
+        "plate_with_holes",
+        "unknown"
+      ]
+    },
+    "subtype": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "enum": [
+        "abc",
+        "synthetic"
+      ]
+    },
+    "source_model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "const": "mm"
+    },
+    "nominal_parameters": {
+      "type": "object"
+    },
+    "verified_parameters": {
+      "type": "object"
+    },
+    "normalized_ratios": {
+      "type": "object"
+    },
+    "label_valid": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "recipe": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "geometry_sha256": {
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "step": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*:)[^\\\\]+$"
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "solids": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "volume_mm3": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "surface_area_mm2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "valid": {
+          "const": true
+        }
+      },
+      "required": [
+        "solids",
+        "volume_mm3",
+        "surface_area_mm2",
+        "valid"
+      ]
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 255
+          },
+          "semantic": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "index",
+          "semantic"
+        ]
+      }
+    },
+    "descriptor": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "component_id",
+    "category",
+    "subtype",
+    "source",
+    "source_model_id",
+    "units",
+    "nominal_parameters",
+    "verified_parameters",
+    "normalized_ratios",
+    "label_valid",
+    "recipe",
+    "geometry_sha256",
+    "step",
+    "geometry",
+    "family",
+    "split",
+    "features",
+    "descriptor"
+  ],
+  "if": {
+    "properties": {
+      "source": {
+        "const": "abc"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "recipe": {
+        "type": "null"
+      }
+    },
+    "required": [
+      "feature_model",
+      "provenance"
+    ]
+  },
+  "else": {
+    "properties": {
+      "recipe": {
+        "$ref": "#/$defs/GeometryRecipe"
+      }
+    }
+  },
+  "$defs": {
+    "GeometryRecipe": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "GeometryRecipe",
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "1"
+        },
+        "category": {
+          "enum": [
+            "spur_gear",
+            "flange",
+            "bracket",
+            "stepped_shaft",
+            "bearing",
+            "plate_with_holes",
+            "unknown"
+          ]
+        },
+        "subtype": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "version",
+        "category",
+        "subtype",
+        "parameters"
+      ]
+    }
+  }
+}

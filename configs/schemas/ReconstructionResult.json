@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reforge.local/schemas/v1/ReconstructionResult.json",
+  "title": "ReconstructionResult",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "component_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recipe": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "estimates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ParameterEstimate"
+      }
+    },
+    "status": {
+      "enum": [
+        "valid",
+        "partial",
+        "failed"
+      ]
+    },
+    "warnings": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "component_id",
+    "recipe",
+    "estimates",
+    "status",
+    "warnings"
+  ],
+  "$defs": {
+    "ParameterEstimate": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "ParameterEstimate",
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "1"
+        },
+        "parameter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "units": {
+          "enum": [
+            "mm",
+            "deg",
+            "1",
+            "mm2",
+            "mm3"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "measured",
+            "model_predicted",
+            "geometrically_derived",
+            "user_provided",
+            "assumed",
+            "unknown"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "uncertainty": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "version",
+        "parameter",
+        "value",
+        "units",
+        "origin",
+        "confidence",
+        "uncertainty",
+        "provenance"
+      ],
+      "if": {
+        "properties": {
+          "origin": {
+            "const": "unknown"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

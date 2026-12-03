@@ -1,0 +1,415 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reforge.local/schemas/v1/ImageAnnotation.json",
+  "title": "ImageAnnotation",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "image_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "component_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rgb": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*:)[^\\\\]+$"
+    },
+    "object_mask": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*:)[^\\\\]+$"
+    },
+    "feature_mask": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*:)[^\\\\]+$"
+    },
+    "depth": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*:)[^\\\\]+$"
+    },
+    "depth_mm_per_unit": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "projection": {
+          "enum": [
+            "orthographic",
+            "perspective"
+          ]
+        },
+        "world_to_camera": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "eye": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "target": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "up": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "clipping": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "parallel_half_height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "intrinsics": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fov_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 180
+        },
+        "size": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "required": [
+        "projection",
+        "world_to_camera",
+        "eye",
+        "target",
+        "up",
+        "clipping",
+        "parallel_half_height",
+        "intrinsics",
+        "fov_deg",
+        "size"
+      ]
+    },
+    "object_pose": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "calibration": {
+      "$ref": "#/$defs/CalibrationEvidence"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FeatureObservation"
+      }
+    },
+    "visible_feature_ids": {
+      "type": "array"
+    },
+    "occluded_feature_ids": {
+      "type": "array"
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "object_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "renderer": {
+          "enum": [
+            "vtk",
+            "cpu"
+          ]
+        },
+        "mild_noise": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "object_fraction",
+        "renderer",
+        "mild_noise"
+      ]
+    },
+    "rendering_seed": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "version",
+    "image_id",
+    "component_id",
+    "rgb",
+    "object_mask",
+    "feature_mask",
+    "depth",
+    "depth_mm_per_unit",
+    "camera",
+    "object_pose",
+    "calibration",
+    "features",
+    "visible_feature_ids",
+    "occluded_feature_ids",
+    "quality",
+    "rendering_seed"
+  ],
+  "$defs": {
+    "CalibrationEvidence": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "CalibrationEvidence",
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "enum": [
+            "manual",
+            "a4",
+            "uncalibrated"
+          ]
+        }
+      },
+      "required": [
+        "scenario"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "scenario": {
+              "const": "uncalibrated"
+            }
+          },
+          "maxProperties": 1
+        },
+        {
+          "properties": {
+            "scenario": {
+              "const": "manual"
+            },
+            "feature_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "units": {
+              "const": "mm"
+            },
+            "endpoints_px": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "endpoints_world_mm": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "endpoint_feature_ids": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "feature_id",
+            "value",
+            "units",
+            "endpoints_px",
+            "endpoints_world_mm",
+            "endpoint_feature_ids"
+          ]
+        },
+        {
+          "properties": {
+            "scenario": {
+              "const": "a4"
+            },
+            "dimensions_mm": {
+              "const": [
+                210,
+                297
+              ]
+            },
+            "corners_px": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "mask": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*\\.\\.)(?!.*:)[^\\\\]+$"
+            },
+            "valid": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "dimensions_mm",
+            "corners_px",
+            "mask",
+            "valid",
+            "corners_world_mm",
+            "plane_z_mm",
+            "object_bottom_above_plane_mm"
+          ]
+        }
+      ]
+    },
+    "FeatureObservation": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "FeatureObservation",
+      "type": "object",
+      "properties": {
+        "feature_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "visible_pixels": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "projected_pixels": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "visibility_fraction": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "keypoint_world_mm": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "keypoint_px": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "keypoint_visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "feature_id",
+        "index",
+        "visible_pixels",
+        "projected_pixels",
+        "visibility_fraction",
+        "keypoint_world_mm",
+        "keypoint_px",
+        "keypoint_visible"
+      ]
+    }
+  }
+}

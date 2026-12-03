@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reforge.local/schemas/v1/GeometryRecipe.json",
+  "title": "GeometryRecipe",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "category": {
+      "enum": [
+        "spur_gear",
+        "flange",
+        "bracket",
+        "stepped_shaft",
+        "bearing",
+        "plate_with_holes",
+        "unknown"
+      ]
+    },
+    "subtype": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "version",
+    "category",
+    "subtype",
+    "parameters"
+  ]
+}

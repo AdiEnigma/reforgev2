@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reforge.local/schemas/v1/FeatureObservation.json",
+  "title": "FeatureObservation",
+  "type": "object",
+  "properties": {
+    "feature_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "index": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "visible_pixels": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "projected_pixels": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "visibility_fraction": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "keypoint_world_mm": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "keypoint_px": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "keypoint_visible": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "feature_id",
+    "index",
+    "visible_pixels",
+    "projected_pixels",
+    "visibility_fraction",
+    "keypoint_world_mm",
+    "keypoint_px",
+    "keypoint_visible"
+  ]
+}

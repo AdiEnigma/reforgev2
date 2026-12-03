@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reforge.local/schemas/v1/ExportRequest.json",
+  "title": "ExportRequest",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "component_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "format": {
+      "enum": [
+        "step",
+        "stl"
+      ]
+    },
+    "units": {
+      "const": "mm"
+    }
+  },
+  "required": [
+    "version",
+    "component_id",
+    "format",
+    "units"
+  ]
+}

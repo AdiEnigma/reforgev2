@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reforge.local/schemas/v1/ExportResult.json",
+  "title": "ExportResult",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "format": {
+      "enum": [
+        "step",
+        "stl"
+      ]
+    },
+    "status": {
+      "enum": [
+        "success",
+        "failed"
+      ]
+    },
+    "artifact": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)(?!.*:)[^\\\\]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "diagnostics": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "format",
+    "status",
+    "artifact",
+    "diagnostics"
+  ],
+  "if": {
+    "properties": {
+      "status": {
+        "const": "success"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "artifact": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "artifact": {
+        "type": "null"
+      }
+    }
+  }
+}
