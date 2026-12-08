@@ -1,0 +1,307 @@
+{
+  "component": "stepped_shaft-00085",
+  "images": [
+    "stepped_shaft-00085-v00.webp",
+    "stepped_shaft-00085-v01.webp",
+    "stepped_shaft-00085-v02.webp",
+    "stepped_shaft-00085-v03.webp",
+    "stepped_shaft-00085-v04.webp",
+    "stepped_shaft-00085-v05.webp",
+    "stepped_shaft-00085-v06.webp",
+    "stepped_shaft-00085-v07.webp"
+  ],
+  "view_count": 8,
+  "checkpoint": "D:\\reforge-ai-v2\\ml\\checkpoints\\phase2b-lite\\best.pt",
+  "sha256": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+  "expected": "stepped_shaft",
+  "predicted": "stepped_shaft",
+  "confidence": 0.9640488624572754,
+  "top_3": [
+    [
+      "stepped_shaft",
+      0.9640488624572754
+    ],
+    [
+      "unknown",
+      0.03553522378206253
+    ],
+    [
+      "plate_with_holes",
+      0.00027303106617182493
+    ]
+  ],
+  "correct": true,
+  "view_agreement": 1.0,
+  "calibration": [
+    "a4",
+    "manual",
+    "uncalibrated"
+  ],
+  "scale": "calibrated",
+  "dimensions_mm": [
+    {
+      "parameter": "stage_diameters[0]",
+      "actual": 21.64,
+      "predicted": 17.898044566268226,
+      "absolute_error": 3.741955433731775,
+      "percentage_error": 17.291845812069198,
+      "reason": null
+    },
+    {
+      "parameter": "stage_diameters[1]",
+      "actual": 30.61,
+      "predicted": 25.356508837903135,
+      "absolute_error": 5.253491162096864,
+      "percentage_error": 17.162663058140687,
+      "reason": null
+    },
+    {
+      "parameter": "stage_lengths[0]",
+      "actual": 18.59,
+      "predicted": 15.476601599728742,
+      "absolute_error": 3.113398400271258,
+      "percentage_error": 16.747705219318224,
+      "reason": null
+    },
+    {
+      "parameter": "stage_lengths[1]",
+      "actual": 20.16,
+      "predicted": 17.365764236315346,
+      "absolute_error": 2.7942357636846538,
+      "percentage_error": 13.860296446848482,
+      "reason": null
+    },
+    {
+      "parameter": "total_length",
+      "actual": 38.75,
+      "predicted": 32.84236583604409,
+      "absolute_error": 5.907634163955912,
+      "percentage_error": 15.245507519886225,
+      "reason": null
+    }
+  ],
+  "reference_notes": null,
+  "reference_issue": null,
+  "solver": "analytical",
+  "feature_counts": [
+    {
+      "parameter": "stage_count",
+      "actual": 2,
+      "predicted": 2,
+      "absolute_error": 0,
+      "percentage_error": 0.0,
+      "reason": null
+    }
+  ],
+  "dimension_scores": {
+    "references": 5,
+    "matched": 5,
+    "mae": 4.162142984748092,
+    "rmse": 4.33595535897845,
+    "mape": 16.061603611252565,
+    "mape_n": 5
+  },
+  "count_scores": {
+    "references": 1,
+    "matched": 1,
+    "mae": 0.0,
+    "exact_accuracy": 1.0
+  },
+  "segmentation": {
+    "views": 8,
+    "reference_views": {
+      "object": 8,
+      "semantic": 8
+    },
+    "tp": 156268,
+    "fp": 585,
+    "fn": 8058,
+    "object_iou": 0.947589912134424,
+    "dice_f1": 0.9730897723699246,
+    "precision": 0.9962703932981837,
+    "recall": 0.9509633289923688,
+    "semantic_miou": 0.04792097472302784,
+    "semantic_classes": 13,
+    "issues": [],
+    "undefined_reason": "No usable reference pixels or zero metric denominator"
+  },
+  "reconstruction": {
+    "geometry_solver_success": true,
+    "cad_solver_success": true,
+    "step_exported": true,
+    "step_reimport_valid": true,
+    "stl_exported": true,
+    "topology_valid": true,
+    "valid_solid_count": 1,
+    "volume": 12663.08201372615,
+    "positive_volume": true,
+    "volume_units": "mm^3",
+    "status": "complete",
+    "assumptions": [],
+    "unresolved": [],
+    "diagnostics": []
+  },
+  "geometry": {
+    "normalized": {
+      "volumetric_iou": 0.9456946782338469,
+      "chamfer": 0.01567200720004903,
+      "volume_absolute_relative_error": 0.04030520032217789,
+      "bounding_dimension_mae": 0.011831870839595027
+    },
+    "physical_mm": {
+      "volumetric_iou": 0.5486410256410257,
+      "chamfer": 2.6409012236237643,
+      "volume_absolute_relative_error": 0.4157195913672258,
+      "bounding_dimension_mae": 5.467950320848601
+    }
+  },
+  "silhouette_self_consistency": {
+    "iou": {
+      "stepped_shaft-00085-v00.webp": 0.7079646017699115,
+      "stepped_shaft-00085-v01.webp": 0.7192817858298285,
+      "stepped_shaft-00085-v02.webp": 0.6920300258419131,
+      "stepped_shaft-00085-v03.webp": 0.6866927361061738,
+      "stepped_shaft-00085-v04.webp": 0.6881458142765187,
+      "stepped_shaft-00085-v05.webp": 0.6937984496124031,
+      "stepped_shaft-00085-v06.webp": 0.664140046922938,
+      "stepped_shaft-00085-v07.webp": 0.6377300358064785
+    },
+    "issues": {}
+  },
+  "inference_seconds": 0.2735735999958706,
+  "reconstruction_export_seconds": 0.061667099995247554,
+  "total_seconds": 0.5436641999986023,
+  "device": "cuda",
+  "subtype_correct": true,
+  "feature_presence": {
+    "stage": true,
+    "groove": true,
+    "keyway": true
+  },
+  "calibration_observations": [
+    {
+      "view": 0,
+      "scenario": "a4",
+      "scale_mm": null,
+      "uncertainty_mm": null,
+      "image_to_paper_mm": [
+        [
+          1.44747349537442,
+          0.1670341847986129,
+          -100.84973217917917
+        ],
+        [
+          0.1670341768694465,
+          -1.447473532488626,
+          311.75601724525575
+        ],
+        [
+          -2.957537864676836e-11,
+          1.2643970307654339e-10,
+          1.0
+        ]
+      ],
+      "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+    },
+    {
+      "view": 1,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 2,
+      "scenario": "manual",
+      "scale_mm": 32.13475371838482,
+      "uncertainty_mm": null,
+      "method": "manual_surface_chord",
+      "feature": "surface_chord",
+      "value_mm": 36.24515661300968,
+      "reference_origin": "user_provided",
+      "used_for_scale": true
+    },
+    {
+      "view": 3,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 4,
+      "scenario": "manual",
+      "scale_mm": 33.549977953703355,
+      "uncertainty_mm": null,
+      "method": "manual_surface_chord",
+      "feature": "surface_chord",
+      "value_mm": 35.807486250183985,
+      "reference_origin": "user_provided",
+      "used_for_scale": true
+    },
+    {
+      "view": 5,
+      "scenario": "a4",
+      "scale_mm": null,
+      "uncertainty_mm": null,
+      "image_to_paper_mm": [
+        [
+          1.4068184673086093,
+          1.851418224838449,
+          -310.42519485757674
+        ],
+        [
+          0.7264056966564568,
+          -2.248027994496274,
+          342.50682129202653
+        ],
+        [
+          -1.2859330926222167e-10,
+          -1.101621728253567e-09,
+          1.0
+        ]
+      ],
+      "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+    },
+    {
+      "view": 6,
+      "scenario": "manual",
+      "scale_mm": 42.3235853210287,
+      "uncertainty_mm": null,
+      "method": "manual_surface_chord",
+      "feature": "surface_chord",
+      "value_mm": 45.09375281099622,
+      "reference_origin": "user_provided",
+      "used_for_scale": false
+    },
+    {
+      "view": 7,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "feature_iou": {
+    "background": 0.9842656765676567,
+    "teeth": null,
+    "gear_face": 0.0,
+    "bore": null,
+    "hub": 0.0,
+    "keyway": null,
+    "hole": null,
+    "flange_face": 0.0,
+    "rim": 0.0,
+    "raised_face": null,
+    "stage": 0.6229726713993619,
+    "groove": null,
+    "base": 0.0,
+    "upright": 0.0,
+    "gusset": 0.0,
+    "slot": null,
+    "inner_ring": 0.0,
+    "outer_ring": 0.0,
+    "ball": null,
+    "shield": 0.0,
+    "plate_surface": 0.0,
+    "body": 0.0,
+    "damage": null
+  }
+}

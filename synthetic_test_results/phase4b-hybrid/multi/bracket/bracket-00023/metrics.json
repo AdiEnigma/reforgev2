@@ -1,0 +1,325 @@
+{
+  "component": "bracket-00023",
+  "images": [
+    "bracket-00023-v00.webp",
+    "bracket-00023-v01.webp",
+    "bracket-00023-v02.webp",
+    "bracket-00023-v03.webp",
+    "bracket-00023-v04.webp",
+    "bracket-00023-v05.webp",
+    "bracket-00023-v06.webp",
+    "bracket-00023-v07.webp"
+  ],
+  "view_count": 8,
+  "checkpoint": "D:\\reforge-ai-v2\\ml\\checkpoints\\phase4b-hybrid\\best.pt",
+  "sha256": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+  "expected": "bracket",
+  "predicted": "bracket",
+  "confidence": 0.6435442566871643,
+  "top_3": [
+    [
+      "bracket",
+      0.6435442566871643
+    ],
+    [
+      "plate_with_holes",
+      0.2469233274459839
+    ],
+    [
+      "unknown",
+      0.034037817269563675
+    ]
+  ],
+  "correct": true,
+  "view_agreement": 0.75,
+  "calibration": [
+    "a4",
+    "manual",
+    "uncalibrated"
+  ],
+  "scale": "calibrated",
+  "dimensions_mm": [
+    {
+      "parameter": "height",
+      "actual": 28.28,
+      "predicted": 39.845248763344905,
+      "absolute_error": 11.565248763344904,
+      "percentage_error": 40.89550482088014,
+      "reason": null
+    },
+    {
+      "parameter": "hole_centers[0].x",
+      "actual": 0.0,
+      "predicted": -0.036859204679685134,
+      "absolute_error": 0.036859204679685134,
+      "percentage_error": null,
+      "reason": "Zero reference, percentage undefined"
+    },
+    {
+      "parameter": "hole_centers[0].y",
+      "actual": -9.412,
+      "predicted": -9.794940132401008,
+      "absolute_error": 0.3829401324010071,
+      "percentage_error": 4.06863719083093,
+      "reason": null
+    },
+    {
+      "parameter": "hole_centers[1].x",
+      "actual": 0.0,
+      "predicted": 0.021391443990866336,
+      "absolute_error": 0.021391443990866336,
+      "percentage_error": null,
+      "reason": "Zero reference, percentage undefined"
+    },
+    {
+      "parameter": "hole_centers[1].y",
+      "actual": 9.412,
+      "predicted": 9.572511542945271,
+      "absolute_error": 0.1605115429452706,
+      "percentage_error": 1.7053925089807753,
+      "reason": null
+    },
+    {
+      "parameter": "hole_diameter",
+      "actual": 5.43,
+      "predicted": 6.0337199253135,
+      "absolute_error": 0.6037199253135004,
+      "percentage_error": 11.118230668756913,
+      "reason": null
+    },
+    {
+      "parameter": "length",
+      "actual": 70.33,
+      "predicted": 72.33615973937589,
+      "absolute_error": 2.0061597393758888,
+      "percentage_error": 2.8524950083547402,
+      "reason": null
+    },
+    {
+      "parameter": "slot_length",
+      "actual": 17.5825,
+      "predicted": 18.633113726739985,
+      "absolute_error": 1.0506137267399858,
+      "percentage_error": 5.97533756143885,
+      "reason": null
+    },
+    {
+      "parameter": "slot_width",
+      "actual": 4.344,
+      "predicted": 5.118252165133121,
+      "absolute_error": 0.7742521651331211,
+      "percentage_error": 17.823484464390447,
+      "reason": null
+    },
+    {
+      "parameter": "thickness",
+      "actual": 4.67,
+      "predicted": 4.700093164385206,
+      "absolute_error": 0.030093164385205817,
+      "percentage_error": 0.6443932416532295,
+      "reason": null
+    },
+    {
+      "parameter": "width",
+      "actual": 36.2,
+      "predicted": 37.47194512753265,
+      "absolute_error": 1.2719451275326463,
+      "percentage_error": 3.5136605732946027,
+      "reason": null
+    }
+  ],
+  "reference_notes": null,
+  "reference_issue": null,
+  "solver": "analytical",
+  "feature_counts": [
+    {
+      "parameter": "hole_count",
+      "actual": 2,
+      "predicted": 2,
+      "absolute_error": 0,
+      "percentage_error": 0.0,
+      "reason": null
+    }
+  ],
+  "dimension_scores": {
+    "references": 11,
+    "matched": 11,
+    "mae": 1.6276122668947346,
+    "rmse": 3.5883696288458493,
+    "mape": 9.844126226508958,
+    "mape_n": 9
+  },
+  "count_scores": {
+    "references": 1,
+    "matched": 1,
+    "mae": 0.0,
+    "exact_accuracy": 1.0
+  },
+  "segmentation": {
+    "views": 8,
+    "reference_views": {
+      "object": 8,
+      "semantic": 8
+    },
+    "tp": 80077,
+    "fp": 2461,
+    "fn": 39233,
+    "object_iou": 0.6576032060178532,
+    "dice_f1": 0.7934386270857279,
+    "precision": 0.9701834306622404,
+    "recall": 0.6711675467270136,
+    "semantic_miou": 0.07207516644667372,
+    "semantic_classes": 16,
+    "issues": [],
+    "undefined_reason": "No usable reference pixels or zero metric denominator"
+  },
+  "reconstruction": {
+    "geometry_solver_success": true,
+    "cad_solver_success": true,
+    "step_exported": true,
+    "step_reimport_valid": true,
+    "stl_exported": true,
+    "topology_valid": true,
+    "valid_solid_count": 1,
+    "volume": 18239.184986491975,
+    "positive_volume": true,
+    "volume_units": "mm^3",
+    "status": "approximate",
+    "assumptions": [],
+    "unresolved": [
+      "height",
+      "thickness"
+    ],
+    "diagnostics": []
+  },
+  "geometry": {
+    "normalized": {
+      "volumetric_iou": 0.8268054110301769,
+      "chamfer": 0.015128640301594132,
+      "volume_absolute_relative_error": 0.09372347510549185,
+      "bounding_dimension_mae": 0.050679610073842606
+    },
+    "physical_mm": {
+      "volumetric_iou": 0.748947346479343,
+      "chamfer": 1.2856294611955432,
+      "volume_absolute_relative_error": 0.1900138820504303,
+      "bounding_dimension_mae": 4.947784543412998
+    }
+  },
+  "silhouette_self_consistency": {
+    "iou": {
+      "bracket-00023-v00.webp": 0.8827930174563591,
+      "bracket-00023-v01.webp": 0.68988737023528,
+      "bracket-00023-v02.webp": 0.7505523197429202,
+      "bracket-00023-v03.webp": 0.0930142361744844,
+      "bracket-00023-v04.webp": 0.6246428085453803,
+      "bracket-00023-v05.webp": 0.8487940630797773,
+      "bracket-00023-v06.webp": 0.8598032661636902,
+      "bracket-00023-v07.webp": 0.8237208370882146
+    },
+    "issues": {}
+  },
+  "inference_seconds": 0.3106188000019756,
+  "reconstruction_export_seconds": 0.17714089999935823,
+  "total_seconds": 0.8150249999962398,
+  "device": "cuda",
+  "subtype_correct": true,
+  "feature_presence": {
+    "base": true,
+    "upright": true,
+    "hole": true,
+    "slot": true,
+    "gusset": true
+  },
+  "calibration_observations": [
+    {
+      "view": 1,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 2,
+      "scenario": "manual",
+      "scale_mm": 70.66487401547329,
+      "uncertainty_mm": null,
+      "method": "manual_surface_chord",
+      "feature": "surface_chord",
+      "value_mm": 75.80281854918061,
+      "reference_origin": "user_provided",
+      "used_for_scale": true
+    },
+    {
+      "view": 3,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 5,
+      "scenario": "a4",
+      "scale_mm": null,
+      "uncertainty_mm": null,
+      "image_to_paper_mm": [
+        [
+          1.3573577091203561,
+          1.6719720002147727,
+          -281.23953789149203
+        ],
+        [
+          0.9215685931149139,
+          -1.9287913946615194,
+          276.92090631423554
+        ],
+        [
+          1.6363822396269772e-10,
+          -4.933115264451991e-10,
+          1.0
+        ]
+      ],
+      "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+    },
+    {
+      "view": 6,
+      "scenario": "manual",
+      "scale_mm": 74.02653961988878,
+      "uncertainty_mm": null,
+      "method": "manual_surface_chord",
+      "feature": "surface_chord",
+      "value_mm": 84.00301958858384,
+      "reference_origin": "user_provided",
+      "used_for_scale": true
+    },
+    {
+      "view": 7,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "feature_iou": {
+    "background": 0.9179473684210526,
+    "teeth": 0.0,
+    "gear_face": 0.0,
+    "bore": 0.0,
+    "hub": null,
+    "keyway": null,
+    "hole": 0.5026833631484794,
+    "flange_face": 0.0,
+    "rim": 0.0,
+    "raised_face": 0.0,
+    "stage": 0.0,
+    "groove": null,
+    "base": 0.08072307262929647,
+    "upright": 0.4539021876339043,
+    "gusset": 0.0,
+    "slot": 0.11589403973509933,
+    "inner_ring": null,
+    "outer_ring": 0.0,
+    "ball": null,
+    "shield": 0.0,
+    "plate_surface": 0.0,
+    "body": 0.0,
+    "damage": null
+  }
+}

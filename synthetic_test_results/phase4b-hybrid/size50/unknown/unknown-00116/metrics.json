@@ -1,0 +1,147 @@
+{
+  "component": "unknown-00116",
+  "images": [
+    "front.png"
+  ],
+  "view_count": 1,
+  "checkpoint": "D:\\reforge-ai-v2\\ml\\checkpoints\\phase4b-hybrid\\best.pt",
+  "sha256": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+  "expected": "unknown",
+  "predicted": "flange",
+  "confidence": 0.5786170363426208,
+  "top_3": [
+    [
+      "flange",
+      0.5786170363426208
+    ],
+    [
+      "stepped_shaft",
+      0.3107491433620453
+    ],
+    [
+      "unknown",
+      0.09149588644504547
+    ]
+  ],
+  "correct": false,
+  "view_agreement": 1.0,
+  "calibration": [
+    "uncalibrated"
+  ],
+  "scale": "relative",
+  "dimensions_mm": [],
+  "reference_notes": null,
+  "reference_issue": null,
+  "solver": "analytical",
+  "feature_counts": [],
+  "dimension_scores": {
+    "references": 0,
+    "matched": 0,
+    "mae": null,
+    "rmse": null,
+    "mape": null,
+    "mape_n": 0
+  },
+  "count_scores": {
+    "references": 0,
+    "matched": 0,
+    "mae": null,
+    "exact_accuracy": null
+  },
+  "segmentation": {
+    "views": 1,
+    "reference_views": {
+      "object": 1,
+      "semantic": 1
+    },
+    "tp": 5447,
+    "fp": 1271,
+    "fn": 6339,
+    "object_iou": 0.4171708662020372,
+    "dice_f1": 0.58873757025508,
+    "precision": 0.8108067877344448,
+    "recall": 0.46215849312743934,
+    "semantic_miou": 0.0004806740747024062,
+    "semantic_classes": 9,
+    "issues": [],
+    "undefined_reason": "No usable reference pixels or zero metric denominator"
+  },
+  "reconstruction": {
+    "geometry_solver_success": false,
+    "cad_solver_success": false,
+    "step_exported": false,
+    "step_reimport_valid": null,
+    "stl_exported": false,
+    "topology_valid": null,
+    "valid_solid_count": null,
+    "volume": null,
+    "positive_volume": null,
+    "volume_units": "nominal CAD units^3",
+    "status": "insufficient_evidence",
+    "assumptions": [],
+    "unresolved": [
+      "outer_diameter",
+      "thickness",
+      "hub_diameter",
+      "hub_height"
+    ],
+    "diagnostics": [
+      "Image-fused recipe: Unavailable or invalid hole_count",
+      "Neural fallback recipe: Unavailable or invalid hole_count",
+      "outer_diameter",
+      "thickness",
+      "hub_diameter",
+      "hub_height"
+    ]
+  },
+  "geometry": {
+    "normalized": null,
+    "physical_mm": null,
+    "reason": "No verified reconstruction"
+  },
+  "silhouette_self_consistency": {
+    "iou": {},
+    "reason": "No verified reconstruction"
+  },
+  "inference_seconds": 0.041616599999542814,
+  "reconstruction_export_seconds": 8.299997716676444e-06,
+  "total_seconds": 0.09533519999968121,
+  "device": "cuda",
+  "subtype_correct": false,
+  "feature_presence": {
+    "body": null
+  },
+  "calibration_observations": [
+    {
+      "view": 0,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "feature_iou": {
+    "background": 0.8686030428769018,
+    "teeth": null,
+    "gear_face": 0.0,
+    "bore": null,
+    "hub": null,
+    "keyway": null,
+    "hole": 0.0,
+    "flange_face": 0.0,
+    "rim": null,
+    "raised_face": null,
+    "stage": 0.0,
+    "groove": null,
+    "base": 0.0,
+    "upright": 0.0,
+    "gusset": null,
+    "slot": null,
+    "inner_ring": null,
+    "outer_ring": null,
+    "ball": null,
+    "shield": 0.0,
+    "plate_surface": 0.0,
+    "body": 0.004326066672321656,
+    "damage": null
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "component": "flange-00147",
+  "images": [
+    "front.png"
+  ],
+  "view_count": 1,
+  "checkpoint": "D:\\reforge-ai-v2\\ml\\checkpoints\\phase2b-lite\\best.pt",
+  "sha256": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+  "expected": "flange",
+  "predicted": "flange",
+  "confidence": 0.9474927186965942,
+  "top_3": [
+    [
+      "flange",
+      0.9474927186965942
+    ],
+    [
+      "bearing",
+      0.016141843050718307
+    ],
+    [
+      "stepped_shaft",
+      0.015367991290986538
+    ]
+  ],
+  "correct": true,
+  "view_agreement": 1.0,
+  "calibration": [
+    "uncalibrated"
+  ],
+  "scale": "relative",
+  "dimensions_mm": [
+    {
+      "parameter": "bore_diameter",
+      "actual": 15.9898,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "hole_diameter",
+      "actual": 4.1264,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "outer_diameter",
+      "actual": 51.58,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "pitch_circle_diameter",
+      "actual": 37.6534,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "thickness",
+      "actual": 8.22,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    }
+  ],
+  "reference_notes": null,
+  "reference_issue": null,
+  "solver": "analytical",
+  "feature_counts": [
+    {
+      "parameter": "hole_count",
+      "actual": 5,
+      "predicted": 8,
+      "absolute_error": 3,
+      "percentage_error": 60.0,
+      "reason": null
+    }
+  ],
+  "dimension_scores": {
+    "references": 5,
+    "matched": 0,
+    "mae": null,
+    "rmse": null,
+    "mape": null,
+    "mape_n": 0
+  },
+  "count_scores": {
+    "references": 1,
+    "matched": 1,
+    "mae": 3.0,
+    "exact_accuracy": 0.0
+  },
+  "segmentation": {
+    "views": 1,
+    "reference_views": {
+      "object": 1,
+      "semantic": 1
+    },
+    "tp": 22510,
+    "fp": 3193,
+    "fn": 5731,
+    "object_iou": 0.7161035821085449,
+    "dice_f1": 0.8345691828562954,
+    "precision": 0.875773256040151,
+    "recall": 0.7970680924896427,
+    "semantic_miou": 0.0339914294459749,
+    "semantic_classes": 11,
+    "issues": [],
+    "undefined_reason": "No usable reference pixels or zero metric denominator"
+  },
+  "reconstruction": {
+    "geometry_solver_success": true,
+    "cad_solver_success": true,
+    "step_exported": true,
+    "step_reimport_valid": true,
+    "stl_exported": true,
+    "topology_valid": true,
+    "valid_solid_count": 1,
+    "volume": 85977.51209023698,
+    "positive_volume": true,
+    "volume_units": "nominal CAD units^3",
+    "status": "approximate",
+    "assumptions": [
+      "Regular bolt circle assumed from the neural recipe parameters",
+      "Relative STEP uses a nominal 100 mm bounding dimension."
+    ],
+    "unresolved": [
+      "thickness",
+      "hole_diameter",
+      "pitch_circle_diameter",
+      "hole_count",
+      "bolt_layout",
+      "recipe_scale"
+    ],
+    "diagnostics": []
+  },
+  "geometry": {
+    "normalized": {
+      "volumetric_iou": 0.7838335032581232,
+      "chamfer": 0.017922773599428253,
+      "volume_absolute_relative_error": 0.16411680124469688,
+      "bounding_dimension_mae": 0.0071108529100711955
+    },
+    "physical_mm": null,
+    "reason": "Physical scale unavailable"
+  },
+  "silhouette_self_consistency": {
+    "iou": {},
+    "reason": "Requires calibrated CAD and registered camera poses in its frame"
+  },
+  "inference_seconds": 0.05604359999415465,
+  "reconstruction_export_seconds": 0.21992719999980181,
+  "total_seconds": 0.5551800999965053,
+  "device": "cuda",
+  "subtype_correct": true,
+  "feature_presence": {
+    "flange_face": true,
+    "rim": true,
+    "bore": true,
+    "hole": true,
+    "raised_face": true,
+    "hub": true
+  },
+  "calibration_observations": [
+    {
+      "view": 0,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "feature_iou": {
+    "background": 0.780748141830145,
+    "teeth": null,
+    "gear_face": 0.0,
+    "bore": 0.0,
+    "hub": null,
+    "keyway": null,
+    "hole": 0.0,
+    "flange_face": 0.3739057239057239,
+    "rim": null,
+    "raised_face": null,
+    "stage": 0.0,
+    "groove": null,
+    "base": 0.0,
+    "upright": 0.0,
+    "gusset": null,
+    "slot": null,
+    "inner_ring": null,
+    "outer_ring": 0.0,
+    "ball": null,
+    "shield": 0.0,
+    "plate_surface": 0.0,
+    "body": 0.0,
+    "damage": null
+  }
+}

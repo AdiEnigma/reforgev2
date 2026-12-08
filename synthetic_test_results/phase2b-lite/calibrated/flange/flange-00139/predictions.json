@@ -1,0 +1,2611 @@
+{
+  "per_image": {
+    "flange-00139-v00.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "flange",
+      "category_probabilities": {
+        "spur_gear": 0.0012385259615257382,
+        "flange": 0.9204787015914917,
+        "stepped_shaft": 0.023160420358181,
+        "bracket": 3.3810629247454926e-05,
+        "bearing": 0.042206406593322754,
+        "plate_with_holes": 0.00011284912761766464,
+        "unknown": 0.01276926789432764
+      },
+      "predicted_subtype": "hubbed",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "a4"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "a4",
+          "scale_mm": null,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.3418842720454913,
+              0.060649892793714806,
+              -73.82310102874895
+            ],
+            [
+              0.06064992457504389,
+              -1.341884202651449,
+              311.8573753669747
+            ],
+            [
+              8.999641379618127e-11,
+              2.2976990822051565e-10,
+              1.0
+            ]
+          ],
+          "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 0.9722288846969604,
+        "thickness": 0.14297601580619812,
+        "hole_diameter": 0.13581718577929328,
+        "pitch_circle_diameter": 0.7360678575333972,
+        "bore_diameter": 0.24287310337013573
+      },
+      "discrete_parameters": {
+        "hole_count": 4
+      },
+      "physical_parameters": {},
+      "feature_presence": {
+        "flange_face": 0.9999957084655762,
+        "rim": 0.9999957084655762,
+        "bore": 0.9999973177909851,
+        "hole": 0.999896764755249,
+        "raised_face": 0.05637241154909134,
+        "hub": 0.5133365392684937
+      },
+      "feature_visibility": {
+        "flange_face": 0.9973253011703491,
+        "rim": 0.46953141689300537,
+        "bore": 0.3928261697292328,
+        "hole": 0.5694395899772644,
+        "raised_face": 0.04215903952717781,
+        "hub": 0.49434158205986023
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.9722288846969604,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9204787015914917,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "thickness",
+          "value": 0.14297601580619812,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9204787015914917,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 0.13581718577929328,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.7619500267217205,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_circle_diameter",
+          "value": 0.7360678575333972,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.7619500267217205,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.24287310337013573,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.7,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_count",
+          "value": 4,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.7143324591346143,
+          "uncertainty": null
+        }
+      ],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Image-fused recipe: Unavailable or invalid hub_height",
+        "Neural fallback recipe: Unavailable or invalid bore_diameter",
+        "thickness"
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 38.932159423828125,
+          "ratios": {
+            "bore_diameter": 0.24981062298497564,
+            "hole_diameter": 0.13969671948352666,
+            "pitch_circle_diameter": 0.757093179516906
+          },
+          "counts": {
+            "hole_count": 4
+          },
+          "details": {
+            "angular_spacing_degrees": [
+              90.07255989864088,
+              89.99175820584762,
+              90.19997725077447,
+              89.73570464473704
+            ],
+            "face_aspect": 0.9988924959768101,
+            "major_axis": [
+              0.0,
+              1.0
+            ],
+            "transverse_extent_px": 39.0
+          }
+        }
+      ],
+      "unresolved_features": [
+        "thickness"
+      ],
+      "confidence": 0.9204787015914917,
+      "top_3": [
+        [
+          "flange",
+          0.9204787015914917
+        ],
+        [
+          "bearing",
+          0.042206406593322754
+        ],
+        [
+          "stepped_shaft",
+          0.023160420358181
+        ]
+      ]
+    },
+    "flange-00139-v01.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "flange",
+      "category_probabilities": {
+        "spur_gear": 0.00031412290991283953,
+        "flange": 0.998581051826477,
+        "stepped_shaft": 0.00013032561400905252,
+        "bracket": 3.786435263464227e-05,
+        "bearing": 0.0004881781351286918,
+        "plate_with_holes": 0.00027902910369448364,
+        "unknown": 0.000169391802046448
+      },
+      "predicted_subtype": "plain",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0203351974487305,
+        "thickness": 0.10472822189331055,
+        "hole_diameter": 0.09879097049352151,
+        "pitch_circle_diameter": 0.7412178137405004,
+        "bore_diameter": 0.21994119392793965
+      },
+      "discrete_parameters": {
+        "hole_count": 8
+      },
+      "physical_parameters": {},
+      "feature_presence": {
+        "flange_face": 0.9999996423721313,
+        "rim": 0.9999996423721313,
+        "bore": 0.9999997615814209,
+        "hole": 0.9999964237213135,
+        "raised_face": 0.17342136800289154,
+        "hub": 0.01269525196403265
+      },
+      "feature_visibility": {
+        "flange_face": 0.9983367919921875,
+        "rim": 0.5129326581954956,
+        "bore": 0.2900000214576721,
+        "hole": 0.6068221926689148,
+        "raised_face": 0.1587897092103958,
+        "hub": 0.008560062386095524
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0203351974487305,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.998581051826477,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "thickness",
+          "value": 0.10472822189331055,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.998581051826477,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 0.09879097049352151,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.8415330884666758,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_circle_diameter",
+          "value": 0.7412178137405004,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.8415330884666758,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.21994119392793965,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.7149840416786475,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_count",
+          "value": 8,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "recipe_scale",
+          "value": 100.0,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "flange",
+        "subtype": "plain",
+        "parameters": {
+          "hole_count": 8,
+          "outer_diameter": 102.03351974487305,
+          "bore_diameter": 21.994119392793966,
+          "thickness": 10.472822189331055,
+          "pitch_circle_diameter": 74.12178137405004,
+          "hole_diameter": 9.87909704935215,
+          "hole_centers": [
+            [
+              37.06089068702502,
+              0.0
+            ],
+            [
+              26.20600712160876,
+              26.20600712160876
+            ],
+            [
+              2.2693250576707575e-15,
+              37.06089068702502
+            ],
+            [
+              -26.206007121608756,
+              26.20600712160876
+            ],
+            [
+              -37.06089068702502,
+              4.538650115341515e-15
+            ],
+            [
+              -26.206007121608764,
+              -26.206007121608756
+            ],
+            [
+              -6.8079751730122716e-15,
+              -37.06089068702502
+            ],
+            [
+              26.206007121608753,
+              -26.206007121608764
+            ]
+          ],
+          "hub_height": 0.0,
+          "raised_face_height": 0.0
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 228.56430053710938,
+          "ratios": {
+            "bore_diameter": 0.21555778383210308,
+            "hole_diameter": 0.09682207449134433,
+            "pitch_circle_diameter": 0.7264454030340799
+          },
+          "counts": {
+            "hole_count": 8
+          },
+          "details": {
+            "angular_spacing_degrees": [
+              44.99283360489537,
+              45.10590922367519,
+              44.74834165155688,
+              45.042326893948754,
+              45.091988297769994,
+              44.95290477803343,
+              45.00099501356384,
+              45.06470053655655
+            ],
+            "face_aspect": 0.9988997402396258,
+            "major_axis": [
+              -0.9549136239018123,
+              -0.29688376662712296
+            ],
+            "transverse_extent_px": 232.57990119803958
+          }
+        }
+      ],
+      "unresolved_features": [
+        "thickness",
+        "recipe_scale"
+      ],
+      "confidence": 0.998581051826477,
+      "top_3": [
+        [
+          "flange",
+          0.998581051826477
+        ],
+        [
+          "bearing",
+          0.0004881781351286918
+        ],
+        [
+          "spur_gear",
+          0.00031412290991283953
+        ]
+      ]
+    },
+    "flange-00139-v02.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 0.0020040255039930344,
+        "flange": 0.33911362290382385,
+        "stepped_shaft": 0.000701768381986767,
+        "bracket": 0.00022536859614774585,
+        "bearing": 0.6459782719612122,
+        "plate_with_holes": 0.011171753518283367,
+        "unknown": 0.0008051740005612373
+      },
+      "predicted_subtype": "shielded",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "manual"
+      ],
+      "scale_mm": 54.29549713154709,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "manual",
+          "scale_mm": 54.29549713154709,
+          "uncertainty_mm": null,
+          "method": "manual_surface_chord",
+          "feature": "surface_chord",
+          "value_mm": 53.76172719475337,
+          "reference_origin": "user_provided",
+          "used_for_scale": true
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0067685842514038,
+        "inner_diameter": 0.47985371947288513,
+        "width": 0.22677546739578247
+      },
+      "discrete_parameters": {},
+      "physical_parameters": {
+        "outer_diameter": 54.66300077835382,
+        "inner_diameter": 26.053896249202236,
+        "width": 12.312886739492956
+      },
+      "feature_presence": {
+        "inner_ring": 0.9999905824661255,
+        "outer_ring": 0.9999974370002747,
+        "ball": 0.9999433755874634,
+        "shield": 0.31825774908065796
+      },
+      "feature_visibility": {
+        "inner_ring": 0.6893319487571716,
+        "outer_ring": 0.9999974370002747,
+        "ball": 0.005903827026486397,
+        "shield": 0.20313048362731934
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0067685842514038,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.6459782719612122,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 0.47985371947288513,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.4452934610658126,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.22677546739578247,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.6459782719612122,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 54.66300077835382,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.6459782719612122,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 26.053896249202236,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.4452934610658126,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 12.312886739492956,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.6459782719612122,
+          "uncertainty": null
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "bearing",
+        "subtype": "exterior_only",
+        "parameters": {
+          "inner_diameter": 26.053896249202236,
+          "outer_diameter": 54.66300077835382,
+          "width": 12.312886739492956
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "exterior_only",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "Internal bearing assembly",
+        "outer_diameter",
+        "inner_diameter",
+        "width"
+      ],
+      "confidence": 0.6459782719612122,
+      "top_3": [
+        [
+          "bearing",
+          0.6459782719612122
+        ],
+        [
+          "flange",
+          0.33911362290382385
+        ],
+        [
+          "plate_with_holes",
+          0.011171753518283367
+        ]
+      ]
+    },
+    "flange-00139-v03.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "flange",
+      "category_probabilities": {
+        "spur_gear": 6.242357358132722e-06,
+        "flange": 0.9916087985038757,
+        "stepped_shaft": 5.70351176065742e-06,
+        "bracket": 2.383923174420488e-06,
+        "bearing": 0.008098243735730648,
+        "plate_with_holes": 0.00020475407654885203,
+        "unknown": 7.3903203883674e-05
+      },
+      "predicted_subtype": "raised_face",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 0.993502140045166,
+        "thickness": 0.1762806624174118,
+        "hole_diameter": 0.09337641298770905,
+        "pitch_circle_diameter": 0.715701699256897,
+        "raised_face_diameter": 0.5509940385818481,
+        "raised_face_height": 0.02403043583035469
+      },
+      "discrete_parameters": {
+        "hole_count": 5
+      },
+      "physical_parameters": {},
+      "feature_presence": {
+        "flange_face": 0.9999996423721313,
+        "rim": 1.0,
+        "bore": 0.9999995231628418,
+        "hole": 0.998943030834198,
+        "raised_face": 0.9908186793327332,
+        "hub": 0.000987492734566331
+      },
+      "feature_visibility": {
+        "flange_face": 0.34666699171066284,
+        "rim": 0.9996747970581055,
+        "bore": 0.44852346181869507,
+        "hole": 0.6008206605911255,
+        "raised_face": 0.9917056560516357,
+        "hub": 0.000876437989063561
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.993502140045166,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9916087985038757,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "thickness",
+          "value": 0.1762806624174118,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9916087985038757,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 0.09337641298770905,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.5957790533650709,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_circle_diameter",
+          "value": 0.715701699256897,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.5957790533650709,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_diameter",
+          "value": 0.5509940385818481,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9833840540668604,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_height",
+          "value": 0.02403043583035469,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9833840540668604,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_count",
+          "value": 5,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.3114427924156189,
+          "uncertainty": null
+        }
+      ],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Image-fused recipe: Unavailable or invalid bore_diameter",
+        "Neural fallback recipe: Unavailable or invalid bore_diameter",
+        "outer_diameter",
+        "thickness",
+        "hole_diameter",
+        "pitch_circle_diameter",
+        "raised_face_diameter",
+        "raised_face_height",
+        "hole_count"
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "outer_diameter",
+        "thickness",
+        "hole_diameter",
+        "pitch_circle_diameter",
+        "raised_face_diameter",
+        "raised_face_height",
+        "hole_count"
+      ],
+      "confidence": 0.9916087985038757,
+      "top_3": [
+        [
+          "flange",
+          0.9916087985038757
+        ],
+        [
+          "bearing",
+          0.008098243735730648
+        ],
+        [
+          "plate_with_holes",
+          0.00020475407654885203
+        ]
+      ]
+    },
+    "flange-00139-v04.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "flange",
+      "category_probabilities": {
+        "spur_gear": 8.701634214958176e-06,
+        "flange": 0.9827345013618469,
+        "stepped_shaft": 1.104276907426538e-05,
+        "bracket": 4.389145760796964e-05,
+        "bearing": 0.007207097485661507,
+        "plate_with_holes": 0.009984243661165237,
+        "unknown": 1.0542712516325992e-05
+      },
+      "predicted_subtype": "raised_face",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "manual"
+      ],
+      "scale_mm": 52.44531680293978,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "manual",
+          "scale_mm": 52.44531680293978,
+          "uncertainty_mm": null,
+          "method": "manual_surface_chord",
+          "feature": "surface_chord",
+          "value_mm": 54.0918728590963,
+          "reference_origin": "user_provided",
+          "used_for_scale": true
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0021686553955078,
+        "bore_diameter": 0.2895435094833374,
+        "thickness": 0.1792033165693283,
+        "hole_diameter": 0.09963466227054596,
+        "pitch_circle_diameter": 0.7220023274421692,
+        "raised_face_diameter": 0.5527969598770142,
+        "raised_face_height": 0.03447158634662628
+      },
+      "discrete_parameters": {
+        "hole_count": 6
+      },
+      "physical_parameters": {
+        "outer_diameter": 52.55905262219359,
+        "bore_diameter": 15.185201083088629,
+        "thickness": 9.398374709615931,
+        "hole_diameter": 5.225371427332694,
+        "pitch_circle_diameter": 37.865640795164424,
+        "raised_face_diameter": 28.991611688451997,
+        "raised_face_height": 1.8078732666487087
+      },
+      "feature_presence": {
+        "flange_face": 0.9999992847442627,
+        "rim": 0.9999998807907104,
+        "bore": 0.9999986886978149,
+        "hole": 0.9995357990264893,
+        "raised_face": 0.641785740852356,
+        "hub": 0.0017899946542456746
+      },
+      "feature_visibility": {
+        "flange_face": 0.3619367480278015,
+        "rim": 0.9994805455207825,
+        "bore": 0.5578226447105408,
+        "hole": 0.765243649482727,
+        "raised_face": 0.6617634892463684,
+        "hub": 0.0016314579406753182
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0021686553955078,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9827345013618469,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.2895435094833374,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.54819155859796,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "thickness",
+          "value": 0.1792033165693283,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9827345013618469,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 0.09963466227054596,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.7520313362947277,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_circle_diameter",
+          "value": 0.7220023274421692,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.7520313362947277,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_diameter",
+          "value": 0.5527969598770142,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.6503378126240058,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_height",
+          "value": 0.03447158634662628,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.6503378126240058,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_count",
+          "value": 6,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.34119364619255066,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 52.55905262219359,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9827345013618469,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 15.185201083088629,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.54819155859796,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "thickness",
+          "value": 9.398374709615931,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9827345013618469,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 5.225371427332694,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.7520313362947277,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_circle_diameter",
+          "value": 37.865640795164424,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.7520313362947277,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_diameter",
+          "value": 28.991611688451997,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.6503378126240058,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_height",
+          "value": 1.8078732666487087,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.6503378126240058,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bolt_layout",
+          "value": "regular",
+          "units": "1",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Regular bolt circle assumed from the neural recipe parameters"
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "flange",
+        "subtype": "raised_face",
+        "parameters": {
+          "hole_count": 6,
+          "outer_diameter": 52.55905262219359,
+          "bore_diameter": 15.185201083088629,
+          "thickness": 9.398374709615931,
+          "pitch_circle_diameter": 37.865640795164424,
+          "hole_diameter": 5.225371427332694,
+          "hole_centers": [
+            [
+              18.932820397582212,
+              0.0
+            ],
+            [
+              9.466410198791108,
+              16.39630342959439
+            ],
+            [
+              -9.466410198791102,
+              16.396303429594393
+            ],
+            [
+              -18.932820397582212,
+              2.3186017898730773e-15
+            ],
+            [
+              -9.466410198791115,
+              -16.39630342959439
+            ],
+            [
+              9.466410198791108,
+              -16.39630342959439
+            ]
+          ],
+          "hub_height": 0.0,
+          "raised_face_height": 1.8078732666487087,
+          "raised_face_diameter": 28.991611688451997
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Regular bolt circle assumed from the neural recipe parameters"
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Regular bolt circle assumed from the neural recipe parameters"
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "outer_diameter",
+        "bore_diameter",
+        "thickness",
+        "hole_diameter",
+        "pitch_circle_diameter",
+        "raised_face_diameter",
+        "raised_face_height",
+        "hole_count",
+        "bolt_layout"
+      ],
+      "confidence": 0.9827345013618469,
+      "top_3": [
+        [
+          "flange",
+          0.9827345013618469
+        ],
+        [
+          "plate_with_holes",
+          0.009984243661165237
+        ],
+        [
+          "bearing",
+          0.007207097485661507
+        ]
+      ]
+    },
+    "flange-00139-v05.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "flange",
+      "category_probabilities": {
+        "spur_gear": 2.6942925615003332e-05,
+        "flange": 0.9990541338920593,
+        "stepped_shaft": 0.00023408766719512641,
+        "bracket": 8.883727673492103e-07,
+        "bearing": 0.0004977933713234961,
+        "plate_with_holes": 0.00016145879635587335,
+        "unknown": 2.4687933546374552e-05
+      },
+      "predicted_subtype": "plain",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "a4"
+      ],
+      "scale_mm": 53.33948462782208,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "a4",
+          "scale_mm": 53.33948462782208,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.438348545636846,
+              2.0848230105023395,
+              -344.20439236604204
+            ],
+            [
+              0.8455464328282919,
+              -2.412238927644898,
+              348.25327081116177
+            ],
+            [
+              8.875339594838273e-11,
+              -1.4391517977820263e-09,
+              1.0
+            ]
+          ],
+          "feature": "outer_diameter",
+          "value_mm": 53.16641092690714,
+          "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet",
+          "method": "a4_oblique_affine",
+          "used_for_scale": true
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 0.9967552423477173,
+        "bore_diameter": 0.27411943674087524,
+        "thickness": 0.17920316755771637,
+        "hole_diameter": 0.09923399984836578,
+        "pitch_circle_diameter": 0.7201513648033142
+      },
+      "discrete_parameters": {
+        "hole_count": 8
+      },
+      "physical_parameters": {
+        "outer_diameter": 53.16641092690714,
+        "bore_diameter": 14.621389482227162,
+        "thickness": 9.558604601201838,
+        "hole_diameter": 5.2930904094692055,
+        "pitch_circle_diameter": 38.41250265263147
+      },
+      "feature_presence": {
+        "flange_face": 0.9999992847442627,
+        "rim": 0.9999996423721313,
+        "bore": 0.9999995231628418,
+        "hole": 0.9999982118606567,
+        "raised_face": 0.38417375087738037,
+        "hub": 0.004569810349494219
+      },
+      "feature_visibility": {
+        "flange_face": 0.9973358511924744,
+        "rim": 0.9976671934127808,
+        "bore": 0.9794986844062805,
+        "hole": 0.9938876032829285,
+        "raised_face": 0.3737031817436218,
+        "hub": 0.004504247102886438
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.9967552423477173,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9990541338920593,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.27411943674087524,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9785722097979281,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "thickness",
+          "value": 0.17920316755771637,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9990541338920593,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 0.09923399984836578,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9929475186838808,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_circle_diameter",
+          "value": 0.7201513648033142,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9929475186838808,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_count",
+          "value": 8,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9965854287147522,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 53.16641092690714,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "weak-perspective circular diameter parallel to oblique A4 sheet",
+          "confidence": 0.9990541338920593,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 14.621389482227162,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9785722097979281,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "thickness",
+          "value": 9.558604601201838,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9990541338920593,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 5.2930904094692055,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9929475186838808,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_circle_diameter",
+          "value": 38.41250265263147,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9929475186838808,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bolt_layout",
+          "value": "regular",
+          "units": "1",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Regular bolt circle assumed from the neural recipe parameters"
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "flange",
+        "subtype": "plain",
+        "parameters": {
+          "hole_count": 8,
+          "outer_diameter": 53.16641092690714,
+          "bore_diameter": 14.621389482227162,
+          "thickness": 9.558604601201838,
+          "pitch_circle_diameter": 38.41250265263147,
+          "hole_diameter": 5.2930904094692055,
+          "hole_centers": [
+            [
+              19.206251326315734,
+              0.0
+            ],
+            [
+              13.580870554010978,
+              13.580870554010978
+            ],
+            [
+              1.1760437105196085e-15,
+              19.206251326315734
+            ],
+            [
+              -13.580870554010977,
+              13.580870554010978
+            ],
+            [
+              -19.206251326315734,
+              2.352087421039217e-15
+            ],
+            [
+              -13.58087055401098,
+              -13.580870554010977
+            ],
+            [
+              -3.5281311315588252e-15,
+              -19.206251326315734
+            ],
+            [
+              13.580870554010975,
+              -13.58087055401098
+            ]
+          ],
+          "hub_height": 0.0,
+          "raised_face_height": 0.0
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Regular bolt circle assumed from the neural recipe parameters"
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Regular bolt circle assumed from the neural recipe parameters"
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 33.78525161743164,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.6422432262670521,
+            "major_axis": [
+              -0.9934286510287051,
+              0.11445311404801181
+            ],
+            "transverse_extent_px": 32.59088863125464
+          }
+        }
+      ],
+      "unresolved_features": [
+        "bore_diameter",
+        "thickness",
+        "hole_diameter",
+        "pitch_circle_diameter",
+        "hole_count",
+        "bolt_layout"
+      ],
+      "confidence": 0.9990541338920593,
+      "top_3": [
+        [
+          "flange",
+          0.9990541338920593
+        ],
+        [
+          "bearing",
+          0.0004977933713234961
+        ],
+        [
+          "stepped_shaft",
+          0.00023408766719512641
+        ]
+      ]
+    },
+    "flange-00139-v06.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "flange",
+      "category_probabilities": {
+        "spur_gear": 0.00012867596524301916,
+        "flange": 0.9805708527565002,
+        "stepped_shaft": 0.001747892121784389,
+        "bracket": 2.8106656827731058e-05,
+        "bearing": 0.017206542193889618,
+        "plate_with_holes": 0.00029274544795043766,
+        "unknown": 2.5245612050639465e-05
+      },
+      "predicted_subtype": "raised_face",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "manual"
+      ],
+      "scale_mm": 52.67910301417895,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "manual",
+          "scale_mm": 52.67910301417895,
+          "uncertainty_mm": null,
+          "method": "manual_surface_chord",
+          "feature": "surface_chord",
+          "value_mm": 52.99252975094358,
+          "reference_origin": "user_provided",
+          "used_for_scale": true
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.018086314201355,
+        "bore_diameter": 0.2855795621871948,
+        "thickness": 0.15129947662353516,
+        "hole_diameter": 0.09616968035697937,
+        "pitch_circle_diameter": 0.7384108304977417,
+        "raised_face_diameter": 0.5535951852798462,
+        "raised_face_height": 0.03526251018047333
+      },
+      "discrete_parameters": {
+        "hole_count": 8
+      },
+      "physical_parameters": {
+        "outer_diameter": 53.63187382313894,
+        "bore_diameter": 15.044075175203359,
+        "thickness": 7.970320715042568,
+        "hole_diameter": 5.066132498365978,
+        "pitch_circle_diameter": 38.89882020657597,
+        "raised_face_diameter": 29.1628977935105,
+        "raised_face_height": 1.8575974063356884
+      },
+      "feature_presence": {
+        "flange_face": 0.9999982118606567,
+        "rim": 0.9999994039535522,
+        "bore": 0.9999988079071045,
+        "hole": 0.9999921321868896,
+        "raised_face": 0.8951930403709412,
+        "hub": 0.054352130740880966
+      },
+      "feature_visibility": {
+        "flange_face": 0.990885853767395,
+        "rim": 0.9992639422416687,
+        "bore": 0.9782174825668335,
+        "hole": 0.9928975105285645,
+        "raised_face": 0.9038141965866089,
+        "hub": 0.04818589985370636
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.018086314201355,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9805708527565002,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.2855795621871948,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9592115510618768,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "thickness",
+          "value": 0.15129947662353516,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9805708527565002,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 0.09616968035697937,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9736063585988006,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_circle_diameter",
+          "value": 0.7384108304977417,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9736063585988006,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_diameter",
+          "value": 0.5535951852798462,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.8862538574803622,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_height",
+          "value": 0.03526251018047333,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.8862538574803622,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_count",
+          "value": 8,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9793530702590942,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 53.63187382313894,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9805708527565002,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 15.044075175203359,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9592115510618768,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "thickness",
+          "value": 7.970320715042568,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9805708527565002,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 5.066132498365978,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9736063585988006,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_circle_diameter",
+          "value": 38.89882020657597,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9736063585988006,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_diameter",
+          "value": 29.1628977935105,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.8862538574803622,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_height",
+          "value": 1.8575974063356884,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.8862538574803622,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bolt_layout",
+          "value": "regular",
+          "units": "1",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Regular bolt circle assumed from the neural recipe parameters"
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "flange",
+        "subtype": "raised_face",
+        "parameters": {
+          "hole_count": 8,
+          "outer_diameter": 53.63187382313894,
+          "bore_diameter": 15.044075175203359,
+          "thickness": 7.970320715042568,
+          "pitch_circle_diameter": 38.89882020657597,
+          "hole_diameter": 5.066132498365978,
+          "hole_centers": [
+            [
+              19.449410103287985,
+              0.0
+            ],
+            [
+              13.752809774113084,
+              13.752809774113084
+            ],
+            [
+              1.1909328914147911e-15,
+              19.449410103287985
+            ],
+            [
+              -13.752809774113082,
+              13.752809774113084
+            ],
+            [
+              -19.449410103287985,
+              2.3818657828295823e-15
+            ],
+            [
+              -13.752809774113087,
+              -13.752809774113082
+            ],
+            [
+              -3.572798674244373e-15,
+              -19.449410103287985
+            ],
+            [
+              13.75280977411308,
+              -13.752809774113087
+            ]
+          ],
+          "hub_height": 0.0,
+          "raised_face_height": 1.8575974063356884,
+          "raised_face_diameter": 29.1628977935105
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Regular bolt circle assumed from the neural recipe parameters"
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Regular bolt circle assumed from the neural recipe parameters"
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 186.25660705566406,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.6331442484843952,
+            "major_axis": [
+              -0.9961103522209075,
+              -0.08811450617429376
+            ],
+            "transverse_extent_px": 179.80169965250542
+          }
+        }
+      ],
+      "unresolved_features": [
+        "bore_diameter",
+        "thickness",
+        "hole_diameter",
+        "pitch_circle_diameter",
+        "raised_face_diameter",
+        "raised_face_height",
+        "hole_count",
+        "bolt_layout"
+      ],
+      "confidence": 0.9805708527565002,
+      "top_3": [
+        [
+          "flange",
+          0.9805708527565002
+        ],
+        [
+          "bearing",
+          0.017206542193889618
+        ],
+        [
+          "stepped_shaft",
+          0.001747892121784389
+        ]
+      ]
+    },
+    "flange-00139-v07.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "flange",
+      "category_probabilities": {
+        "spur_gear": 2.3062413674779236e-05,
+        "flange": 0.9991266131401062,
+        "stepped_shaft": 1.8811562767950818e-05,
+        "bracket": 1.4151942195894662e-06,
+        "bearing": 0.0007414995925500989,
+        "plate_with_holes": 7.5182193540968e-05,
+        "unknown": 1.343047188129276e-05
+      },
+      "predicted_subtype": "raised_face",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0452343225479126,
+        "bore_diameter": 0.30561739206314087,
+        "thickness": 0.16889604926109314,
+        "hole_diameter": 0.09945033490657806,
+        "pitch_circle_diameter": 0.7567782998085022,
+        "raised_face_diameter": 0.5726849436759949,
+        "raised_face_height": 0.02858102321624756
+      },
+      "discrete_parameters": {
+        "hole_count": 8
+      },
+      "physical_parameters": {},
+      "feature_presence": {
+        "flange_face": 0.9999997615814209,
+        "rim": 0.9999998807907104,
+        "bore": 0.9999997615814209,
+        "hole": 0.9999996423721313,
+        "raised_face": 0.9499914646148682,
+        "hub": 0.0015788775635883212
+      },
+      "feature_visibility": {
+        "flange_face": 0.9991705417633057,
+        "rim": 0.9995181560516357,
+        "bore": 0.9937939643859863,
+        "hole": 0.9988460540771484,
+        "raised_face": 0.9435956478118896,
+        "hub": 0.0013288762420415878
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0452343225479126,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9991266131401062,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.30561739206314087,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9929259977960498,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "thickness",
+          "value": 0.16889604926109314,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9991266131401062,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 0.09945033490657806,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9979736750584607,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_circle_diameter",
+          "value": 0.7567782998085022,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9979736750584607,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_diameter",
+          "value": 0.5726849436759949,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9427715237720378,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "raised_face_height",
+          "value": 0.02858102321624756,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9427715237720378,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_count",
+          "value": 8,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9790746569633484,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bolt_layout",
+          "value": "regular",
+          "units": "1",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Regular bolt circle assumed from the neural recipe parameters"
+        },
+        {
+          "version": "1",
+          "parameter": "recipe_scale",
+          "value": 100.0,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "flange",
+        "subtype": "raised_face",
+        "parameters": {
+          "hole_count": 8,
+          "outer_diameter": 104.52343225479126,
+          "bore_diameter": 30.561739206314087,
+          "thickness": 16.889604926109314,
+          "pitch_circle_diameter": 75.67782998085022,
+          "hole_diameter": 9.945033490657806,
+          "hole_centers": [
+            [
+              37.83891499042511,
+              0.0
+            ],
+            [
+              26.756153382470902,
+              26.756153382470902
+            ],
+            [
+              2.3169653063116456e-15,
+              37.83891499042511
+            ],
+            [
+              -26.7561533824709,
+              26.756153382470902
+            ],
+            [
+              -37.83891499042511,
+              4.633930612623291e-15
+            ],
+            [
+              -26.756153382470906,
+              -26.7561533824709
+            ],
+            [
+              -6.950895918934936e-15,
+              -37.83891499042511
+            ],
+            [
+              26.756153382470895,
+              -26.756153382470906
+            ]
+          ],
+          "hub_height": 0.0,
+          "raised_face_height": 2.858102321624756,
+          "raised_face_diameter": 57.26849436759949
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Regular bolt circle assumed from the neural recipe parameters",
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Regular bolt circle assumed from the neural recipe parameters",
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "outer_diameter",
+        "bore_diameter",
+        "thickness",
+        "hole_diameter",
+        "pitch_circle_diameter",
+        "raised_face_diameter",
+        "raised_face_height",
+        "hole_count",
+        "bolt_layout",
+        "recipe_scale"
+      ],
+      "confidence": 0.9991266131401062,
+      "top_3": [
+        [
+          "flange",
+          0.9991266131401062
+        ],
+        [
+          "bearing",
+          0.0007414995925500989
+        ],
+        [
+          "plate_with_holes",
+          7.5182193540968e-05
+        ]
+      ]
+    }
+  },
+  "fused": {
+    "version": "1",
+    "component_id": "input",
+    "model_version": "2.0",
+    "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+    "input_image_count": 8,
+    "predicted_category": "flange",
+    "category_probabilities": {
+      "spur_gear": 0.00046878744615241885,
+      "flange": 0.9014084935188293,
+      "stepped_shaft": 0.0032512564212083817,
+      "bracket": 4.671614806284197e-05,
+      "bearing": 0.09030300378799438,
+      "plate_with_holes": 0.0027852521743625402,
+      "unknown": 0.0017364553641527891
+    },
+    "predicted_subtype": "raised_face",
+    "unknown_rejected": false,
+    "scale_status": "calibrated",
+    "calibration_mode": [
+      "a4",
+      "manual",
+      "uncalibrated"
+    ],
+    "scale_mm": 52.56220990855937,
+    "scale_observations": [
+      {
+        "view": 0,
+        "scenario": "a4",
+        "scale_mm": null,
+        "uncertainty_mm": null,
+        "image_to_paper_mm": [
+          [
+            1.3418842720454913,
+            0.060649892793714806,
+            -73.82310102874895
+          ],
+          [
+            0.06064992457504389,
+            -1.341884202651449,
+            311.8573753669747
+          ],
+          [
+            8.999641379618127e-11,
+            2.2976990822051565e-10,
+            1.0
+          ]
+        ],
+        "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+      },
+      {
+        "view": 1,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "view": 3,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "view": 4,
+        "scenario": "manual",
+        "scale_mm": 52.44531680293978,
+        "uncertainty_mm": null,
+        "method": "manual_surface_chord",
+        "feature": "surface_chord",
+        "value_mm": 54.0918728590963,
+        "reference_origin": "user_provided",
+        "used_for_scale": true
+      },
+      {
+        "view": 5,
+        "scenario": "a4",
+        "scale_mm": 53.05136080705389,
+        "uncertainty_mm": null,
+        "image_to_paper_mm": [
+          [
+            1.438348545636846,
+            2.0848230105023395,
+            -344.20439236604204
+          ],
+          [
+            0.8455464328282919,
+            -2.412238927644898,
+            348.25327081116177
+          ],
+          [
+            8.875339594838273e-11,
+            -1.4391517977820263e-09,
+            1.0
+          ]
+        ],
+        "feature": "outer_diameter",
+        "value_mm": 53.16641092690714,
+        "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet",
+        "method": "a4_oblique_affine",
+        "used_for_scale": false
+      },
+      {
+        "view": 6,
+        "scenario": "manual",
+        "scale_mm": 52.67910301417895,
+        "uncertainty_mm": null,
+        "method": "manual_surface_chord",
+        "feature": "surface_chord",
+        "value_mm": 52.99252975094358,
+        "reference_origin": "user_provided",
+        "used_for_scale": true
+      },
+      {
+        "view": 7,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      }
+    ],
+    "ratio_parameters": {
+      "outer_diameter": 1.0021686553955078,
+      "bore_diameter": 0.2331888152617107,
+      "thickness": 0.16889604926109314,
+      "hole_diameter": 0.1185158608667818,
+      "pitch_circle_diameter": 0.7433779332512396,
+      "raised_face_diameter": 0.5509940385818481,
+      "raised_face_height": 0.03317587450146675
+    },
+    "discrete_parameters": {
+      "hole_count": 8
+    },
+    "physical_parameters": {
+      "outer_diameter": 52.676199228677376,
+      "bore_diameter": 12.25691945611431,
+      "thickness": 8.877549593987961,
+      "hole_diameter": 6.229455556373401,
+      "pitch_circle_diameter": 39.07358696894269,
+      "raised_face_diameter": 28.96146431430396,
+      "raised_face_height": 1.7437972794461176
+    },
+    "feature_presence": {
+      "flange_face": 0.9999988675117493,
+      "rim": 0.9999992847442627,
+      "bore": 0.9999991655349731,
+      "hole": 0.9997653961181641,
+      "raised_face": 0.5891960859298706,
+      "hub": 0.07965041697025299
+    },
+    "feature_visibility": {
+      "flange_face": 0.8120752573013306,
+      "rim": 0.8575370907783508,
+      "bore": 0.6657065153121948,
+      "hole": 0.7919577956199646,
+      "raised_face": 0.5869291424751282,
+      "hub": 0.07554087042808533
+    },
+    "estimates": [
+      {
+        "version": "1",
+        "parameter": "outer_diameter",
+        "value": 1.0021686553955078,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.8872849937251639,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "bore_diameter",
+        "value": 0.2331888152617107,
+        "units": "1",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations",
+        "confidence": 0.6575547869750896,
+        "uncertainty": 0.017163560878656448
+      },
+      {
+        "version": "1",
+        "parameter": "thickness",
+        "value": 0.16889604926109314,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.8922122236341572,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "hole_diameter",
+        "value": 0.1185158608667818,
+        "units": "1",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations",
+        "confidence": 0.7116966176628272,
+        "uncertainty": 0.02148381266118755
+      },
+      {
+        "version": "1",
+        "parameter": "pitch_circle_diameter",
+        "value": 0.7433779332512396,
+        "units": "1",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations",
+        "confidence": 0.7855139671740741,
+        "uncertainty": 0.015357120474327962
+      },
+      {
+        "version": "1",
+        "parameter": "raised_face_diameter",
+        "value": 0.5509940385818481,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.5247524738235239,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "raised_face_height",
+        "value": 0.03317587450146675,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.5279612513366316,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "hole_count",
+        "value": 8,
+        "units": "1",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations",
+        "confidence": 0.5799822863914584,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "outer_diameter",
+        "value": 52.676199228677376,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Phase 2B fused prediction scaled by reference",
+        "confidence": 0.8872849937251639,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "bore_diameter",
+        "value": 12.25691945611431,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations scaled by reference",
+        "confidence": 0.6575547869750896,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "thickness",
+        "value": 8.877549593987961,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Phase 2B fused prediction scaled by reference",
+        "confidence": 0.8922122236341572,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "hole_diameter",
+        "value": 6.229455556373401,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations scaled by reference",
+        "confidence": 0.7116966176628272,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "pitch_circle_diameter",
+        "value": 39.07358696894269,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations scaled by reference",
+        "confidence": 0.7855139671740741,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "raised_face_diameter",
+        "value": 28.96146431430396,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Phase 2B fused prediction scaled by reference",
+        "confidence": 0.5247524738235239,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "raised_face_height",
+        "value": 1.7437972794461176,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Phase 2B fused prediction scaled by reference",
+        "confidence": 0.5279612513366316,
+        "uncertainty": null
+      }
+    ],
+    "recipe": {
+      "version": "1",
+      "category": "flange",
+      "subtype": "raised_face",
+      "parameters": {
+        "hole_count": 8,
+        "outer_diameter": 52.676199228677376,
+        "bore_diameter": 12.25691945611431,
+        "thickness": 8.877549593987961,
+        "pitch_circle_diameter": 39.07358696894269,
+        "hole_diameter": 6.229455556373401,
+        "hole_centers": [
+          [
+            19.536793484471346,
+            0.0
+          ],
+          [
+            13.814599155510848,
+            13.814599155510848
+          ],
+          [
+            1.196283580318035e-15,
+            19.536793484471346
+          ],
+          [
+            -13.814599155510846,
+            13.814599155510848
+          ],
+          [
+            -19.536793484471346,
+            2.39256716063607e-15
+          ],
+          [
+            -13.81459915551085,
+            -13.814599155510846
+          ],
+          [
+            -3.588850740954105e-15,
+            -19.536793484471346
+          ],
+          [
+            13.814599155510844,
+            -13.81459915551085
+          ]
+        ],
+        "hub_height": 0.0,
+        "raised_face_height": 1.7437972794461176,
+        "raised_face_diameter": 28.96146431430396
+      }
+    },
+    "status": "partial",
+    "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+    "reconstruction_status": "approximate",
+    "recipe_assumptions": [],
+    "reconstruction_diagnostics": [],
+    "warnings": [
+      "View categories disagree with the fused decision."
+    ],
+    "solver_mode": "analytical",
+    "fallback_recipe": null,
+    "complete_eligible": false,
+    "observations": [
+      {
+        "view": 0,
+        "anchor": "outer_diameter",
+        "pixels": 38.932159423828125,
+        "ratios": {
+          "bore_diameter": 0.24981062298497564,
+          "hole_diameter": 0.13969671948352666,
+          "pitch_circle_diameter": 0.757093179516906
+        },
+        "counts": {
+          "hole_count": 4
+        },
+        "details": {
+          "angular_spacing_degrees": [
+            90.07255989864088,
+            89.99175820584762,
+            90.19997725077447,
+            89.73570464473704
+          ],
+          "face_aspect": 0.9988924959768101,
+          "major_axis": [
+            0.0,
+            1.0
+          ],
+          "transverse_extent_px": 39.0
+        }
+      },
+      {
+        "view": 1,
+        "anchor": "outer_diameter",
+        "pixels": 228.56430053710938,
+        "ratios": {
+          "bore_diameter": 0.21555778383210308,
+          "hole_diameter": 0.09682207449134433,
+          "pitch_circle_diameter": 0.7264454030340799
+        },
+        "counts": {
+          "hole_count": 8
+        },
+        "details": {
+          "angular_spacing_degrees": [
+            44.99283360489537,
+            45.10590922367519,
+            44.74834165155688,
+            45.042326893948754,
+            45.091988297769994,
+            44.95290477803343,
+            45.00099501356384,
+            45.06470053655655
+          ],
+          "face_aspect": 0.9988997402396258,
+          "major_axis": [
+            -0.9549136239018123,
+            -0.29688376662712296
+          ],
+          "transverse_extent_px": 232.57990119803958
+        }
+      },
+      {
+        "view": 3,
+        "anchor": null,
+        "pixels": null,
+        "ratios": {},
+        "counts": {},
+        "details": {}
+      },
+      {
+        "view": 4,
+        "anchor": null,
+        "pixels": null,
+        "ratios": {},
+        "counts": {},
+        "details": {}
+      },
+      {
+        "view": 5,
+        "anchor": "outer_diameter",
+        "pixels": 33.78525161743164,
+        "ratios": {},
+        "counts": {},
+        "details": {
+          "face_aspect": 0.6422432262670521,
+          "major_axis": [
+            -0.9934286510287051,
+            0.11445311404801181
+          ],
+          "transverse_extent_px": 32.59088863125464
+        }
+      },
+      {
+        "view": 6,
+        "anchor": "outer_diameter",
+        "pixels": 186.25660705566406,
+        "ratios": {},
+        "counts": {},
+        "details": {
+          "face_aspect": 0.6331442484843952,
+          "major_axis": [
+            -0.9961103522209075,
+            -0.08811450617429376
+          ],
+          "transverse_extent_px": 179.80169965250542
+        }
+      },
+      {
+        "view": 7,
+        "anchor": null,
+        "pixels": null,
+        "ratios": {},
+        "counts": {},
+        "details": {}
+      }
+    ],
+    "unresolved_features": [
+      "thickness",
+      "raised_face_diameter",
+      "raised_face_height"
+    ],
+    "confidence": 0.9014084935188293,
+    "top_3": [
+      [
+        "flange",
+        0.9014084935188293
+      ],
+      [
+        "bearing",
+        0.09030300378799438
+      ],
+      [
+        "stepped_shaft",
+        0.0032512564212083817
+      ]
+    ],
+    "exported_recipe": {
+      "version": "1",
+      "category": "flange",
+      "subtype": "raised_face",
+      "parameters": {
+        "hole_count": 8,
+        "outer_diameter": 52.676199228677376,
+        "bore_diameter": 12.25691945611431,
+        "thickness": 8.877549593987961,
+        "pitch_circle_diameter": 39.07358696894269,
+        "hole_diameter": 6.229455556373401,
+        "hole_centers": [
+          [
+            19.536793484471346,
+            0.0
+          ],
+          [
+            13.814599155510848,
+            13.814599155510848
+          ],
+          [
+            1.196283580318035e-15,
+            19.536793484471346
+          ],
+          [
+            -13.814599155510846,
+            13.814599155510848
+          ],
+          [
+            -19.536793484471346,
+            2.39256716063607e-15
+          ],
+          [
+            -13.81459915551085,
+            -13.814599155510846
+          ],
+          [
+            -3.588850740954105e-15,
+            -19.536793484471346
+          ],
+          [
+            13.814599155510844,
+            -13.81459915551085
+          ]
+        ],
+        "hub_height": 0.0,
+        "raised_face_height": 1.7437972794461176,
+        "raised_face_diameter": 28.96146431430396
+      }
+    },
+    "export_metadata": {
+      "reconstruction_status": "approximate",
+      "assumptions": [],
+      "scale_status": "calibrated",
+      "solid_count": 1
+    }
+  }
+}

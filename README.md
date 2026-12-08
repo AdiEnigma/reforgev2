@@ -31,3 +31,13 @@ Include `--damage-count 3` on a generation run for a separate chipped-tooth diag
 .\.venv\Scripts\python.exe scripts\render_diagnostic.py spur_gear-00000 --view 6 --resolution 768 --output "$env:TEMP\reforge-gear.png"
 ```
 
+## Evaluate custom component photographs
+
+Place each physical component's views in its own folder under `test_images/<category>/`.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\evaluate_custom_images.py --input test_images
+```
+
+The [custom image guide](docs/custom_images/README.md) covers calibration, independent reference files, checkpoint comparison, metric denominators and the reproducible STEP smoke test.
+

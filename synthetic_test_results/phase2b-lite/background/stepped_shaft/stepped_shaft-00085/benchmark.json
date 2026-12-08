@@ -1,0 +1,190 @@
+{
+  "component": "stepped_shaft-00085",
+  "images": [
+    "front.png"
+  ],
+  "view_count": 1,
+  "checkpoint": "D:\\reforge-ai-v2\\ml\\checkpoints\\phase2b-lite\\best.pt",
+  "sha256": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+  "expected": "stepped_shaft",
+  "predicted": "unknown",
+  "confidence": 0.4599399268627167,
+  "top_3": [
+    [
+      "unknown",
+      0.4599399268627167
+    ],
+    [
+      "stepped_shaft",
+      0.27617695927619934
+    ],
+    [
+      "bearing",
+      0.14543111622333527
+    ]
+  ],
+  "correct": false,
+  "view_agreement": 1.0,
+  "calibration": [
+    "uncalibrated"
+  ],
+  "scale": "relative",
+  "dimensions_mm": [
+    {
+      "parameter": "stage_diameters[0]",
+      "actual": 21.64,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "stage_diameters[1]",
+      "actual": 30.61,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "stage_lengths[0]",
+      "actual": 18.59,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "stage_lengths[1]",
+      "actual": 20.16,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "total_length",
+      "actual": 38.75,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    }
+  ],
+  "reference_notes": null,
+  "reference_issue": null,
+  "solver": "analytical",
+  "feature_counts": [
+    {
+      "parameter": "stage_count",
+      "actual": 2,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    }
+  ],
+  "dimension_scores": {
+    "references": 5,
+    "matched": 0,
+    "mae": null,
+    "rmse": null,
+    "mape": null,
+    "mape_n": 0
+  },
+  "count_scores": {
+    "references": 1,
+    "matched": 0,
+    "mae": null,
+    "exact_accuracy": null
+  },
+  "segmentation": {
+    "views": 1,
+    "reference_views": {
+      "object": 1,
+      "semantic": 1
+    },
+    "tp": 3456,
+    "fp": 49411,
+    "fn": 10131,
+    "object_iou": 0.054858884409028856,
+    "dice_f1": 0.10401179763445391,
+    "precision": 0.06537159286511435,
+    "recall": 0.2543607860454847,
+    "semantic_miou": 0.0009518832356564262,
+    "semantic_classes": 14,
+    "issues": [],
+    "undefined_reason": "No usable reference pixels or zero metric denominator"
+  },
+  "reconstruction": {
+    "geometry_solver_success": false,
+    "cad_solver_success": false,
+    "step_exported": false,
+    "step_reimport_valid": null,
+    "stl_exported": false,
+    "topology_valid": null,
+    "valid_solid_count": null,
+    "volume": null,
+    "positive_volume": null,
+    "volume_units": "nominal CAD units^3",
+    "status": "insufficient_evidence",
+    "assumptions": [],
+    "unresolved": [
+      "component category"
+    ],
+    "diagnostics": [
+      "Component category was rejected by the classifier."
+    ]
+  },
+  "geometry": {
+    "normalized": null,
+    "physical_mm": null,
+    "reason": "No verified reconstruction"
+  },
+  "silhouette_self_consistency": {
+    "iou": {},
+    "reason": "No verified reconstruction"
+  },
+  "inference_seconds": 0.04543240000202786,
+  "reconstruction_export_seconds": 1.5400000847876072e-05,
+  "total_seconds": 0.06201590000273427,
+  "device": "cuda",
+  "subtype_correct": false,
+  "feature_presence": {
+    "stage": null,
+    "groove": null,
+    "keyway": null
+  },
+  "calibration_observations": [
+    {
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "feature_iou": {
+    "background": 0.023149743236370198,
+    "teeth": null,
+    "gear_face": 0.0,
+    "bore": 0.0,
+    "hub": 0.0,
+    "keyway": null,
+    "hole": null,
+    "flange_face": 0.0,
+    "rim": null,
+    "raised_face": 0.0,
+    "stage": 0.013326365299189966,
+    "groove": 0.0,
+    "base": 0.0,
+    "upright": 0.0,
+    "gusset": null,
+    "slot": null,
+    "inner_ring": 0.0,
+    "outer_ring": 0.0,
+    "ball": 0.0,
+    "shield": null,
+    "plate_surface": 0.0,
+    "body": 0.0,
+    "damage": null
+  }
+}

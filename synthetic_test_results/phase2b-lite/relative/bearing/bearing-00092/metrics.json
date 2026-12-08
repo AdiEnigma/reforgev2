@@ -1,0 +1,245 @@
+{
+  "component": "bearing-00092",
+  "images": [
+    "bearing-00092-v00.webp",
+    "bearing-00092-v01.webp",
+    "bearing-00092-v02.webp",
+    "bearing-00092-v03.webp",
+    "bearing-00092-v04.webp",
+    "bearing-00092-v05.webp",
+    "bearing-00092-v06.webp",
+    "bearing-00092-v07.webp"
+  ],
+  "view_count": 8,
+  "checkpoint": "D:\\reforge-ai-v2\\ml\\checkpoints\\phase2b-lite\\best.pt",
+  "sha256": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+  "expected": "bearing",
+  "predicted": "bearing",
+  "confidence": 0.5694382786750793,
+  "top_3": [
+    [
+      "bearing",
+      0.5694382786750793
+    ],
+    [
+      "unknown",
+      0.3477068245410919
+    ],
+    [
+      "bracket",
+      0.06011185795068741
+    ]
+  ],
+  "correct": true,
+  "view_agreement": 0.625,
+  "calibration": [
+    "uncalibrated"
+  ],
+  "scale": "relative",
+  "dimensions_mm": [
+    {
+      "parameter": "inner_diameter",
+      "actual": 24.4536,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "inner_ring_od",
+      "actual": 32.34786,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "outer_diameter",
+      "actual": 53.16,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "outer_ring_id",
+      "actual": 45.26574,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "pitch_diameter",
+      "actual": 38.8068,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "rolling_element_diameter",
+      "actual": 7.463664,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "width",
+      "actual": 12.2268002,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    }
+  ],
+  "reference_notes": null,
+  "reference_issue": null,
+  "solver": "analytical",
+  "feature_counts": [
+    {
+      "parameter": "rolling_element_count",
+      "actual": 12,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    }
+  ],
+  "dimension_scores": {
+    "references": 7,
+    "matched": 0,
+    "mae": null,
+    "rmse": null,
+    "mape": null,
+    "mape_n": 0
+  },
+  "count_scores": {
+    "references": 1,
+    "matched": 0,
+    "mae": null,
+    "exact_accuracy": null
+  },
+  "segmentation": {
+    "views": 8,
+    "reference_views": {
+      "object": 8,
+      "semantic": 8
+    },
+    "tp": 100653,
+    "fp": 6843,
+    "fn": 1123,
+    "object_iou": 0.9266610813945995,
+    "dice_f1": 0.9619347069842119,
+    "precision": 0.9363418173699487,
+    "recall": 0.9889659644709952,
+    "semantic_miou": 0.13015554337296611,
+    "semantic_classes": 16,
+    "issues": [],
+    "undefined_reason": "No usable reference pixels or zero metric denominator"
+  },
+  "reconstruction": {
+    "geometry_solver_success": true,
+    "cad_solver_success": true,
+    "step_exported": true,
+    "step_reimport_valid": true,
+    "stl_exported": true,
+    "topology_valid": true,
+    "valid_solid_count": 1,
+    "volume": 148551.28959734875,
+    "positive_volume": true,
+    "volume_units": "nominal CAD units^3",
+    "status": "exterior_only",
+    "assumptions": [
+      "Relative STEP uses a nominal 100 mm bounding dimension."
+    ],
+    "unresolved": [
+      "Internal bearing assembly",
+      "recipe_scale"
+    ],
+    "diagnostics": []
+  },
+  "geometry": {
+    "normalized": {
+      "volumetric_iou": 0.6231932983245811,
+      "chamfer": 0.029303812042784008,
+      "volume_absolute_relative_error": 0.5725313058987179,
+      "bounding_dimension_mae": 0.0025868916030690006
+    },
+    "physical_mm": null,
+    "reason": "Physical scale unavailable"
+  },
+  "silhouette_self_consistency": {
+    "iou": {},
+    "reason": "Requires calibrated CAD and registered camera poses in its frame"
+  },
+  "inference_seconds": 0.2329877999945893,
+  "reconstruction_export_seconds": 0.07397130000026664,
+  "total_seconds": 1.345867600000929,
+  "device": "cuda",
+  "subtype_correct": true,
+  "feature_presence": {
+    "inner_ring": true,
+    "outer_ring": true,
+    "ball": true,
+    "shield": true
+  },
+  "calibration_observations": [
+    {
+      "view": 1,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 2,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 3,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 6,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 7,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "feature_iou": {
+    "background": 0.9770338680758482,
+    "teeth": 0.0,
+    "gear_face": 0.0,
+    "bore": null,
+    "hub": 0.0,
+    "keyway": null,
+    "hole": null,
+    "flange_face": 0.0,
+    "rim": 0.0,
+    "raised_face": 0.0,
+    "stage": 0.0,
+    "groove": 0.0,
+    "base": 0.0,
+    "upright": 0.0,
+    "gusset": null,
+    "slot": null,
+    "inner_ring": 0.5934120133873525,
+    "outer_ring": 0.764062088194088,
+    "ball": 0.7250145923860173,
+    "shield": 0.0,
+    "plate_surface": 0.0,
+    "body": 0.0,
+    "damage": null
+  }
+}

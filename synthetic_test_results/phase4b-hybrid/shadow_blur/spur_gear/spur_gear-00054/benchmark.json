@@ -1,0 +1,199 @@
+{
+  "component": "spur_gear-00054",
+  "images": [
+    "front.png"
+  ],
+  "view_count": 1,
+  "checkpoint": "D:\\reforge-ai-v2\\ml\\checkpoints\\phase4b-hybrid\\best.pt",
+  "sha256": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+  "expected": "spur_gear",
+  "predicted": "spur_gear",
+  "confidence": 0.7550593614578247,
+  "top_3": [
+    [
+      "spur_gear",
+      0.7550593614578247
+    ],
+    [
+      "plate_with_holes",
+      0.114786297082901
+    ],
+    [
+      "unknown",
+      0.08324375003576279
+    ]
+  ],
+  "correct": true,
+  "view_agreement": 1.0,
+  "calibration": [
+    "uncalibrated"
+  ],
+  "scale": "relative",
+  "dimensions_mm": [
+    {
+      "parameter": "bore_diameter",
+      "actual": 7.5,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "face_width",
+      "actual": 8.5,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "keyway_depth",
+      "actual": 0.6749999999999998,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "keyway_width",
+      "actual": 1.35,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "outer_diameter",
+      "actual": 33.75,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    }
+  ],
+  "reference_notes": null,
+  "reference_issue": null,
+  "solver": "analytical",
+  "feature_counts": [
+    {
+      "parameter": "tooth_count",
+      "actual": 25,
+      "predicted": 31,
+      "absolute_error": 6,
+      "percentage_error": 24.0,
+      "reason": null
+    }
+  ],
+  "dimension_scores": {
+    "references": 5,
+    "matched": 0,
+    "mae": null,
+    "rmse": null,
+    "mape": null,
+    "mape_n": 0
+  },
+  "count_scores": {
+    "references": 1,
+    "matched": 1,
+    "mae": 6.0,
+    "exact_accuracy": 0.0
+  },
+  "segmentation": {
+    "views": 1,
+    "reference_views": {
+      "object": 1,
+      "semantic": 1
+    },
+    "tp": 8364,
+    "fp": 7756,
+    "fn": 2698,
+    "object_iou": 0.4444680624933574,
+    "dice_f1": 0.6154072548009712,
+    "precision": 0.5188585607940447,
+    "recall": 0.7561019707105406,
+    "semantic_miou": 0.00046704084558974146,
+    "semantic_classes": 11,
+    "issues": [],
+    "undefined_reason": "No usable reference pixels or zero metric denominator"
+  },
+  "reconstruction": {
+    "geometry_solver_success": false,
+    "cad_solver_success": false,
+    "step_exported": false,
+    "step_reimport_valid": null,
+    "stl_exported": false,
+    "topology_valid": null,
+    "valid_solid_count": null,
+    "volume": null,
+    "positive_volume": null,
+    "volume_units": "nominal CAD units^3",
+    "status": "insufficient_evidence",
+    "assumptions": [],
+    "unresolved": [
+      "outer_diameter",
+      "face_width",
+      "tooth_count"
+    ],
+    "diagnostics": [
+      "Image-fused recipe: Unavailable or invalid bore_diameter",
+      "outer_diameter",
+      "face_width",
+      "tooth_count"
+    ]
+  },
+  "geometry": {
+    "normalized": null,
+    "physical_mm": null,
+    "reason": "No verified reconstruction"
+  },
+  "silhouette_self_consistency": {
+    "iou": {},
+    "reason": "No verified reconstruction"
+  },
+  "inference_seconds": 0.04886359999363776,
+  "reconstruction_export_seconds": 9.800001862458885e-06,
+  "total_seconds": 0.06348109999817098,
+  "device": "cuda",
+  "subtype_correct": false,
+  "feature_presence": {
+    "gear_face": true,
+    "teeth": true,
+    "bore": true,
+    "hub": true,
+    "keyway": false,
+    "hole": false
+  },
+  "calibration_observations": [
+    {
+      "view": 0,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "feature_iou": {
+    "background": 0.7139135520229677,
+    "teeth": null,
+    "gear_face": 0.005137449301487156,
+    "bore": null,
+    "hub": null,
+    "keyway": null,
+    "hole": null,
+    "flange_face": 0.0,
+    "rim": 0.0,
+    "raised_face": null,
+    "stage": 0.0,
+    "groove": null,
+    "base": 0.0,
+    "upright": 0.0,
+    "gusset": null,
+    "slot": null,
+    "inner_ring": 0.0,
+    "outer_ring": 0.0,
+    "ball": null,
+    "shield": 0.0,
+    "plate_surface": 0.0,
+    "body": 0.0,
+    "damage": null
+  }
+}

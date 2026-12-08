@@ -1,0 +1,392 @@
+{
+  "per_image": {
+    "front.png": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+      "input_image_count": 1,
+      "predicted_category": "spur_gear",
+      "category_probabilities": {
+        "spur_gear": 0.976776659488678,
+        "flange": 0.0019024988869205117,
+        "stepped_shaft": 0.0003858498530462384,
+        "bracket": 1.0190658031206112e-05,
+        "bearing": 0.005192860960960388,
+        "plate_with_holes": 0.013487444259226322,
+        "unknown": 0.002244438510388136
+      },
+      "predicted_subtype": "webbed",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 0.8960537314414978,
+        "bore_diameter": 0.2391487506294091,
+        "face_width": 0.08499428629875183,
+        "hole_diameter": 0.03919341915616597,
+        "web_pitch_circle_diameter": 0.803470937641852
+      },
+      "discrete_parameters": {
+        "tooth_count": 37,
+        "hole_count": 4
+      },
+      "physical_parameters": {},
+      "feature_presence": {
+        "teeth": 0.9999867677688599,
+        "gear_face": 0.999988317489624,
+        "bore": 0.9999936819076538,
+        "hub": 0.24849987030029297,
+        "keyway": 0.004111549351364374,
+        "hole": 0.75419682264328
+      },
+      "feature_visibility": {
+        "teeth": 0.9455651640892029,
+        "gear_face": 0.975246250629425,
+        "bore": 0.7538203001022339,
+        "hub": 0.19277316331863403,
+        "keyway": 0.0037180769722908735,
+        "hole": 0.21299853920936584
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.8960537314414978,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.976776659488678,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.2391487506294091,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.8805916255286519,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 0.08499428629875183,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.976776659488678,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 0.03919341915616597,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.7,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "web_pitch_circle_diameter",
+          "value": 0.803470937641852,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.7,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_count",
+          "value": 37,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.13461421430110931,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_count",
+          "value": 4,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.976776659488678,
+          "uncertainty": null
+        }
+      ],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Image-fused recipe: Web hole clearance violated",
+        "face_width",
+        "tooth_count"
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 126.33221567407509,
+          "ratios": {
+            "bore_diameter": 0.2668910827977762,
+            "hole_diameter": 0.04374003230042333,
+            "web_pitch_circle_diameter": 0.896677185138545
+          },
+          "counts": {
+            "hole_count": 4
+          },
+          "details": {
+            "angular_spacing_degrees": [
+              90.00060283274152,
+              89.9999015650277,
+              90.00005873591223,
+              89.99943686631855
+            ],
+            "face_aspect": 0.9999859064156259,
+            "major_axis": [
+              -0.8113027701317667,
+              0.584626218345125
+            ],
+            "transverse_extent_px": 127.9362441585437
+          }
+        }
+      ],
+      "unresolved_features": [
+        "face_width",
+        "tooth_count"
+      ],
+      "confidence": 0.976776659488678,
+      "top_3": [
+        [
+          "spur_gear",
+          0.976776659488678
+        ],
+        [
+          "plate_with_holes",
+          0.013487444259226322
+        ],
+        [
+          "bearing",
+          0.005192860960960388
+        ]
+      ]
+    }
+  },
+  "fused": {
+    "version": "1",
+    "component_id": "input",
+    "model_version": "2.0",
+    "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+    "input_image_count": 1,
+    "predicted_category": "spur_gear",
+    "category_probabilities": {
+      "spur_gear": 0.976776659488678,
+      "flange": 0.0019024988869205117,
+      "stepped_shaft": 0.0003858498530462384,
+      "bracket": 1.0190658031206112e-05,
+      "bearing": 0.005192860960960388,
+      "plate_with_holes": 0.013487444259226322,
+      "unknown": 0.002244438510388136
+    },
+    "predicted_subtype": "webbed",
+    "unknown_rejected": false,
+    "scale_status": "relative",
+    "calibration_mode": [
+      "uncalibrated"
+    ],
+    "scale_mm": null,
+    "scale_observations": [
+      {
+        "view": 0,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      }
+    ],
+    "ratio_parameters": {
+      "outer_diameter": 0.8960537314414978,
+      "bore_diameter": 0.2391487506294091,
+      "face_width": 0.08499428629875183,
+      "hole_diameter": 0.03919341915616597,
+      "web_pitch_circle_diameter": 0.803470937641852
+    },
+    "discrete_parameters": {
+      "tooth_count": 37,
+      "hole_count": 4
+    },
+    "physical_parameters": {},
+    "feature_presence": {
+      "teeth": 0.9999867677688599,
+      "gear_face": 0.999988317489624,
+      "bore": 0.9999936819076538,
+      "hub": 0.24849987030029297,
+      "keyway": 0.004111549351364374,
+      "hole": 0.75419682264328
+    },
+    "feature_visibility": {
+      "teeth": 0.9455651640892029,
+      "gear_face": 0.975246250629425,
+      "bore": 0.7538203001022339,
+      "hub": 0.19277316331863403,
+      "keyway": 0.0037180769722908735,
+      "hole": 0.21299853920936584
+    },
+    "estimates": [
+      {
+        "version": "1",
+        "parameter": "outer_diameter",
+        "value": 0.8960537314414978,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.976776659488678,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "bore_diameter",
+        "value": 0.2391487506294091,
+        "units": "1",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations",
+        "confidence": 0.8805916255286519,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "face_width",
+        "value": 0.08499428629875183,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.976776659488678,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "hole_diameter",
+        "value": 0.03919341915616597,
+        "units": "1",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations",
+        "confidence": 0.7,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "web_pitch_circle_diameter",
+        "value": 0.803470937641852,
+        "units": "1",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations",
+        "confidence": 0.7,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "tooth_count",
+        "value": 37,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.13461421430110931,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "hole_count",
+        "value": 4,
+        "units": "1",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations",
+        "confidence": 0.976776659488678,
+        "uncertainty": null
+      }
+    ],
+    "recipe": null,
+    "status": "partial",
+    "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+    "reconstruction_status": "insufficient_evidence",
+    "recipe_assumptions": [],
+    "reconstruction_diagnostics": [
+      "Image-fused recipe: Web hole clearance violated",
+      "face_width",
+      "tooth_count"
+    ],
+    "warnings": [],
+    "solver_mode": "analytical",
+    "fallback_recipe": null,
+    "complete_eligible": false,
+    "observations": [
+      {
+        "view": 0,
+        "anchor": "outer_diameter",
+        "pixels": 126.33221567407509,
+        "ratios": {
+          "bore_diameter": 0.2668910827977762,
+          "hole_diameter": 0.04374003230042333,
+          "web_pitch_circle_diameter": 0.896677185138545
+        },
+        "counts": {
+          "hole_count": 4
+        },
+        "details": {
+          "angular_spacing_degrees": [
+            90.00060283274152,
+            89.9999015650277,
+            90.00005873591223,
+            89.99943686631855
+          ],
+          "face_aspect": 0.9999859064156259,
+          "major_axis": [
+            -0.8113027701317667,
+            0.584626218345125
+          ],
+          "transverse_extent_px": 127.9362441585437
+        }
+      }
+    ],
+    "unresolved_features": [
+      "face_width",
+      "tooth_count"
+    ],
+    "confidence": 0.976776659488678,
+    "top_3": [
+      [
+        "spur_gear",
+        0.976776659488678
+      ],
+      [
+        "plate_with_holes",
+        0.013487444259226322
+      ],
+      [
+        "bearing",
+        0.005192860960960388
+      ]
+    ]
+  }
+}

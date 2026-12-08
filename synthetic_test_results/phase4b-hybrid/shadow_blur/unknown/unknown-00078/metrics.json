@@ -1,0 +1,148 @@
+{
+  "component": "unknown-00078",
+  "images": [
+    "front.png"
+  ],
+  "view_count": 1,
+  "checkpoint": "D:\\reforge-ai-v2\\ml\\checkpoints\\phase4b-hybrid\\best.pt",
+  "sha256": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+  "expected": "unknown",
+  "predicted": "bearing",
+  "confidence": 0.7229071259498596,
+  "top_3": [
+    [
+      "bearing",
+      0.7229071259498596
+    ],
+    [
+      "stepped_shaft",
+      0.14839430153369904
+    ],
+    [
+      "unknown",
+      0.08037948608398438
+    ]
+  ],
+  "correct": false,
+  "view_agreement": 1.0,
+  "calibration": [
+    "uncalibrated"
+  ],
+  "scale": "relative",
+  "dimensions_mm": [],
+  "reference_notes": null,
+  "reference_issue": null,
+  "solver": "analytical",
+  "feature_counts": [],
+  "dimension_scores": {
+    "references": 0,
+    "matched": 0,
+    "mae": null,
+    "rmse": null,
+    "mape": null,
+    "mape_n": 0
+  },
+  "count_scores": {
+    "references": 0,
+    "matched": 0,
+    "mae": null,
+    "exact_accuracy": null
+  },
+  "segmentation": {
+    "views": 1,
+    "reference_views": {
+      "object": 1,
+      "semantic": 1
+    },
+    "tp": 4883,
+    "fp": 5108,
+    "fn": 8000,
+    "object_iou": 0.2714134845200378,
+    "dice_f1": 0.4269476261257323,
+    "precision": 0.48873986587929136,
+    "recall": 0.379026624233486,
+    "semantic_miou": 0.03442424242424243,
+    "semantic_classes": 5,
+    "issues": [],
+    "undefined_reason": "No usable reference pixels or zero metric denominator"
+  },
+  "reconstruction": {
+    "geometry_solver_success": true,
+    "cad_solver_success": true,
+    "step_exported": true,
+    "step_reimport_valid": true,
+    "stl_exported": true,
+    "topology_valid": true,
+    "valid_solid_count": 1,
+    "volume": 76648.11236067016,
+    "positive_volume": true,
+    "volume_units": "nominal CAD units^3",
+    "status": "exterior_only",
+    "assumptions": [
+      "Relative STEP uses a nominal 100 mm bounding dimension."
+    ],
+    "unresolved": [
+      "Internal bearing assembly",
+      "outer_diameter",
+      "inner_diameter",
+      "width",
+      "recipe_scale"
+    ],
+    "diagnostics": []
+  },
+  "geometry": {
+    "normalized": {
+      "volumetric_iou": 0.4160621761658031,
+      "chamfer": 0.04521278438010427,
+      "volume_absolute_relative_error": 0.1282941189149955,
+      "bounding_dimension_mae": 0.04979755277558926
+    },
+    "physical_mm": null,
+    "reason": "Physical scale unavailable"
+  },
+  "silhouette_self_consistency": {
+    "iou": {},
+    "reason": "Requires calibrated CAD and registered camera poses in its frame"
+  },
+  "inference_seconds": 0.03930209999816725,
+  "reconstruction_export_seconds": 0.05848790000163717,
+  "total_seconds": 0.1997306999983266,
+  "device": "cuda",
+  "subtype_correct": false,
+  "feature_presence": {
+    "body": null
+  },
+  "calibration_observations": [
+    {
+      "view": 0,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "feature_iou": {
+    "background": 0.6663196696132974,
+    "teeth": null,
+    "gear_face": null,
+    "bore": null,
+    "hub": null,
+    "keyway": null,
+    "hole": null,
+    "flange_face": null,
+    "rim": null,
+    "raised_face": null,
+    "stage": 0.0,
+    "groove": null,
+    "base": null,
+    "upright": 0.0,
+    "gusset": null,
+    "slot": null,
+    "inner_ring": 0.0,
+    "outer_ring": 0.0,
+    "ball": null,
+    "shield": null,
+    "plate_surface": null,
+    "body": 0.17212121212121212,
+    "damage": null
+  }
+}

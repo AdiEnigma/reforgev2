@@ -1,0 +1,326 @@
+{
+  "component": "spur_gear-00054",
+  "images": [
+    "spur_gear-00054-v00.webp",
+    "spur_gear-00054-v01.webp",
+    "spur_gear-00054-v02.webp",
+    "spur_gear-00054-v03.webp",
+    "spur_gear-00054-v04.webp",
+    "spur_gear-00054-v05.webp",
+    "spur_gear-00054-v06.webp",
+    "spur_gear-00054-v07.webp"
+  ],
+  "view_count": 8,
+  "checkpoint": "D:\\reforge-ai-v2\\ml\\checkpoints\\phase4b-hybrid\\best.pt",
+  "sha256": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+  "expected": "spur_gear",
+  "predicted": "spur_gear",
+  "confidence": 0.9996059536933899,
+  "top_3": [
+    [
+      "spur_gear",
+      0.9996059536933899
+    ],
+    [
+      "stepped_shaft",
+      0.00018278040806762874
+    ],
+    [
+      "bearing",
+      0.0001557677605887875
+    ]
+  ],
+  "correct": true,
+  "view_agreement": 1.0,
+  "calibration": [
+    "a4",
+    "manual",
+    "uncalibrated"
+  ],
+  "scale": "calibrated",
+  "dimensions_mm": [
+    {
+      "parameter": "bore_diameter",
+      "actual": 7.5,
+      "predicted": 7.838247375817883,
+      "absolute_error": 0.33824737581788256,
+      "percentage_error": 4.509965010905101,
+      "reason": null
+    },
+    {
+      "parameter": "face_width",
+      "actual": 8.5,
+      "predicted": 8.570448659541071,
+      "absolute_error": 0.07044865954107138,
+      "percentage_error": 0.8288077593067221,
+      "reason": null
+    },
+    {
+      "parameter": "keyway_depth",
+      "actual": 0.6749999999999998,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "keyway_width",
+      "actual": 1.35,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "outer_diameter",
+      "actual": 33.75,
+      "predicted": 33.54434929655268,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "Calibration feature excluded from independent errors"
+    }
+  ],
+  "reference_notes": null,
+  "reference_issue": null,
+  "solver": "analytical",
+  "feature_counts": [
+    {
+      "parameter": "tooth_count",
+      "actual": 25,
+      "predicted": 25,
+      "absolute_error": 0,
+      "percentage_error": 0.0,
+      "reason": null
+    }
+  ],
+  "dimension_scores": {
+    "references": 5,
+    "matched": 2,
+    "mae": 0.20434801767947697,
+    "rmse": 0.24430953816707368,
+    "mape": 2.6693863851059114,
+    "mape_n": 2
+  },
+  "count_scores": {
+    "references": 1,
+    "matched": 1,
+    "mae": 0.0,
+    "exact_accuracy": 1.0
+  },
+  "segmentation": {
+    "views": 8,
+    "reference_views": {
+      "object": 8,
+      "semantic": 8
+    },
+    "tp": 103427,
+    "fp": 2682,
+    "fn": 5223,
+    "object_iou": 0.9289961556425825,
+    "dice_f1": 0.9631912981528131,
+    "precision": 0.9747241044586228,
+    "recall": 0.9519282098481362,
+    "semantic_miou": 0.145069596761933,
+    "semantic_classes": 16,
+    "issues": [],
+    "undefined_reason": "No usable reference pixels or zero metric denominator"
+  },
+  "reconstruction": {
+    "geometry_solver_success": true,
+    "cad_solver_success": true,
+    "step_exported": true,
+    "step_reimport_valid": true,
+    "stl_exported": true,
+    "topology_valid": true,
+    "valid_solid_count": 1,
+    "volume": 5953.6681849904935,
+    "positive_volume": true,
+    "volume_units": "mm^3",
+    "status": "approximate",
+    "assumptions": [
+      "Standard unshifted full-depth external spur geometry assumed",
+      "Pressure angle assumed 20 degrees",
+      "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway",
+      "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway",
+      "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+    ],
+    "unresolved": [
+      "tooth_profile",
+      "pressure_angle",
+      "keyway_width",
+      "keyway_depth",
+      "gear_feature_index"
+    ],
+    "diagnostics": []
+  },
+  "geometry": {
+    "normalized": {
+      "volumetric_iou": 0.9786803678338879,
+      "chamfer": 0.013353467280966754,
+      "volume_absolute_relative_error": 0.0072860250796581445,
+      "bounding_dimension_mae": 0.0012155269797980983
+    },
+    "physical_mm": {
+      "volumetric_iou": 0.9640287320424734,
+      "chamfer": 0.4478548493282851,
+      "volume_absolute_relative_error": 0.011015255867722843,
+      "bounding_dimension_mae": 0.16036932054991127
+    }
+  },
+  "silhouette_self_consistency": {
+    "iou": {
+      "spur_gear-00054-v00.webp": 0.8194842406876791,
+      "spur_gear-00054-v01.webp": 0.9115598682868549,
+      "spur_gear-00054-v02.webp": 0.9815582876610872,
+      "spur_gear-00054-v03.webp": 0.9708065314200891,
+      "spur_gear-00054-v04.webp": 0.9512030960794212,
+      "spur_gear-00054-v05.webp": 0.9188191881918819,
+      "spur_gear-00054-v06.webp": 0.9526246285902938,
+      "spur_gear-00054-v07.webp": 0.8340765874939409
+    },
+    "issues": {}
+  },
+  "inference_seconds": 0.3054019000046537,
+  "reconstruction_export_seconds": 1.2725531999967643,
+  "total_seconds": 3.111354000000574,
+  "device": "cuda",
+  "subtype_correct": true,
+  "feature_presence": {
+    "gear_face": true,
+    "teeth": true,
+    "bore": true,
+    "hub": true,
+    "keyway": false,
+    "hole": true
+  },
+  "calibration_observations": [
+    {
+      "view": 0,
+      "scenario": "a4",
+      "scale_mm": null,
+      "uncertainty_mm": null,
+      "image_to_paper_mm": [
+        [
+          1.4517165260862726,
+          0.23416634420001997,
+          -109.95006296847754
+        ],
+        [
+          0.2341663753393202,
+          -1.4517164555472943,
+          303.73763945950907
+        ],
+        [
+          1.2554475131271521e-10,
+          4.1583445690213195e-11,
+          1.0
+        ]
+      ],
+      "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+    },
+    {
+      "view": 1,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 2,
+      "scenario": "manual",
+      "scale_mm": 33.8400877255271,
+      "uncertainty_mm": null,
+      "method": "manual_surface_chord",
+      "feature": "surface_chord",
+      "value_mm": 34.69766280938409,
+      "reference_origin": "user_provided",
+      "used_for_scale": true
+    },
+    {
+      "view": 3,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 4,
+      "scenario": "manual",
+      "scale_mm": 33.07433437772701,
+      "uncertainty_mm": null,
+      "method": "manual_surface_chord",
+      "feature": "surface_chord",
+      "value_mm": 34.78250702978981,
+      "reference_origin": "user_provided",
+      "used_for_scale": true
+    },
+    {
+      "view": 5,
+      "scenario": "a4",
+      "scale_mm": 32.92007079363103,
+      "uncertainty_mm": null,
+      "image_to_paper_mm": [
+        [
+          1.3436922186103428,
+          1.8393396328445346,
+          -300.83653655181826
+        ],
+        [
+          1.014343805262788,
+          -1.9727829996891786,
+          270.70101281274935
+        ],
+        [
+          -2.267038999426752e-11,
+          1.379627077793935e-09,
+          1.0
+        ]
+      ],
+      "feature": "outer_diameter",
+      "value_mm": 32.63237266184129,
+      "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet",
+      "method": "a4_oblique_affine",
+      "used_for_scale": false
+    },
+    {
+      "view": 6,
+      "scenario": "manual",
+      "scale_mm": 34.87265351671987,
+      "uncertainty_mm": null,
+      "method": "manual_surface_chord",
+      "feature": "surface_chord",
+      "value_mm": 34.04984242665537,
+      "reference_origin": "user_provided",
+      "used_for_scale": true
+    },
+    {
+      "view": 7,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "feature_iou": {
+    "background": 0.9797527051596407,
+    "teeth": 0.9229081388059152,
+    "gear_face": 0.5991997275668313,
+    "bore": 0.7990056818181818,
+    "hub": 0.0,
+    "keyway": 0.0,
+    "hole": 0.0,
+    "flange_face": 0.0,
+    "rim": null,
+    "raised_face": 0.0,
+    "stage": 0.0,
+    "groove": null,
+    "base": 0.0,
+    "upright": 0.0,
+    "gusset": null,
+    "slot": 0.0,
+    "inner_ring": null,
+    "outer_ring": 0.0,
+    "ball": null,
+    "shield": 0.0,
+    "plate_surface": 0.0,
+    "body": 0.0,
+    "damage": null
+  }
+}

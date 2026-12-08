@@ -1,0 +1,332 @@
+{
+  "component": "bearing-00130",
+  "images": [
+    "bearing-00130-v00.webp",
+    "bearing-00130-v01.webp",
+    "bearing-00130-v02.webp",
+    "bearing-00130-v03.webp",
+    "bearing-00130-v04.webp",
+    "bearing-00130-v05.webp",
+    "bearing-00130-v06.webp",
+    "bearing-00130-v07.webp"
+  ],
+  "view_count": 8,
+  "checkpoint": "D:\\reforge-ai-v2\\ml\\checkpoints\\phase2b-lite\\best.pt",
+  "sha256": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+  "expected": "bearing",
+  "predicted": "bearing",
+  "confidence": 0.932117760181427,
+  "top_3": [
+    [
+      "bearing",
+      0.932117760181427
+    ],
+    [
+      "unknown",
+      0.029202667996287346
+    ],
+    [
+      "flange",
+      0.01921875588595867
+    ]
+  ],
+  "correct": true,
+  "view_agreement": 1.0,
+  "calibration": [
+    "a4",
+    "manual",
+    "uncalibrated"
+  ],
+  "scale": "calibrated",
+  "dimensions_mm": [
+    {
+      "parameter": "inner_diameter",
+      "actual": 21.9078,
+      "predicted": 23.439768649421143,
+      "absolute_error": 1.5319686494211417,
+      "percentage_error": 6.992800050306931,
+      "reason": null
+    },
+    {
+      "parameter": "inner_ring_od",
+      "actual": 27.039905,
+      "predicted": 26.346629277272193,
+      "absolute_error": 0.6932757227278081,
+      "percentage_error": 2.5638985149090137,
+      "reason": null
+    },
+    {
+      "parameter": "outer_diameter",
+      "actual": 40.57,
+      "predicted": 41.87325756045988,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "Calibration feature excluded from independent errors"
+    },
+    {
+      "parameter": "outer_ring_id",
+      "actual": 35.437895,
+      "predicted": 35.982730026086884,
+      "absolute_error": 0.5448350260868864,
+      "percentage_error": 1.5374361995453918,
+      "reason": null
+    },
+    {
+      "parameter": "pitch_diameter",
+      "actual": 31.2389,
+      "predicted": 31.947323981323006,
+      "absolute_error": 0.7084239813230049,
+      "percentage_error": 2.267762249384597,
+      "reason": null
+    },
+    {
+      "parameter": "rolling_element_diameter",
+      "actual": 4.852172,
+      "predicted": 5.122455492425987,
+      "absolute_error": 0.27028349242598626,
+      "percentage_error": 5.570360911072119,
+      "reason": null
+    },
+    {
+      "parameter": "width",
+      "actual": 11.765300199999999,
+      "predicted": 12.278287754464799,
+      "absolute_error": 0.5129875544648002,
+      "percentage_error": 4.360173950043367,
+      "reason": null
+    }
+  ],
+  "reference_notes": null,
+  "reference_issue": null,
+  "solver": "analytical",
+  "feature_counts": [
+    {
+      "parameter": "rolling_element_count",
+      "actual": 9,
+      "predicted": 9,
+      "absolute_error": 0,
+      "percentage_error": 0.0,
+      "reason": null
+    }
+  ],
+  "dimension_scores": {
+    "references": 7,
+    "matched": 6,
+    "mae": 0.7102957377416046,
+    "rmse": 0.8126580165124198,
+    "mape": 3.8820719792102363,
+    "mape_n": 6
+  },
+  "count_scores": {
+    "references": 1,
+    "matched": 1,
+    "mae": 0.0,
+    "exact_accuracy": 1.0
+  },
+  "segmentation": {
+    "views": 8,
+    "reference_views": {
+      "object": 8,
+      "semantic": 8
+    },
+    "tp": 103898,
+    "fp": 7230,
+    "fn": 3146,
+    "object_iou": 0.9092006930710398,
+    "dice_f1": 0.9524411931870268,
+    "precision": 0.9349398891368512,
+    "recall": 0.9706102163596279,
+    "semantic_miou": 0.09661458461064823,
+    "semantic_classes": 20,
+    "issues": [],
+    "undefined_reason": "No usable reference pixels or zero metric denominator"
+  },
+  "reconstruction": {
+    "geometry_solver_success": true,
+    "cad_solver_success": true,
+    "step_exported": true,
+    "step_reimport_valid": true,
+    "stl_exported": true,
+    "topology_valid": true,
+    "valid_solid_count": 11,
+    "volume": 6297.01306744201,
+    "positive_volume": true,
+    "volume_units": "mm^3",
+    "status": "approximate",
+    "assumptions": [],
+    "unresolved": [
+      "inner_ring_od",
+      "outer_ring_id",
+      "rolling_element_diameter"
+    ],
+    "diagnostics": []
+  },
+  "geometry": {
+    "normalized": {
+      "volumetric_iou": 0.7869711718457506,
+      "chamfer": 0.017142703556465737,
+      "volume_absolute_relative_error": 0.09572354802049506,
+      "bounding_dimension_mae": 0.0011744660396723245
+    },
+    "physical_mm": {
+      "volumetric_iou": 0.6384395604395604,
+      "chamfer": 0.8026882739948438,
+      "volume_absolute_relative_error": 0.005748067215963023,
+      "bounding_dimension_mae": 1.0437340203620113
+    }
+  },
+  "silhouette_self_consistency": {
+    "iou": {
+      "bearing-00130-v00.webp": 0.620817843866171,
+      "bearing-00130-v01.webp": 0.6065231931384506,
+      "bearing-00130-v02.webp": 0.9275436418084874,
+      "bearing-00130-v03.webp": 0.9272087674198349,
+      "bearing-00130-v04.webp": 0.93209229155742,
+      "bearing-00130-v05.webp": 0.8908382066276803,
+      "bearing-00130-v06.webp": 0.8280374549082815,
+      "bearing-00130-v07.webp": 0.8508116270290675
+    },
+    "issues": {}
+  },
+  "inference_seconds": 0.25939479999942705,
+  "reconstruction_export_seconds": 0.29921740000281716,
+  "total_seconds": 2.798757399999886,
+  "device": "cuda",
+  "subtype_correct": true,
+  "feature_presence": {
+    "inner_ring": true,
+    "outer_ring": true,
+    "ball": true,
+    "shield": true
+  },
+  "calibration_observations": [
+    {
+      "view": 0,
+      "scenario": "a4",
+      "scale_mm": null,
+      "uncertainty_mm": null,
+      "image_to_paper_mm": [
+        [
+          1.311474424307178,
+          0.007515653860894062,
+          -63.17124266080692
+        ],
+        [
+          0.007515572091569247,
+          -1.3114744849883528,
+          314.7547565574185
+        ],
+        [
+          -2.366858328552767e-10,
+          -2.712840294246566e-12,
+          1.0
+        ]
+      ],
+      "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+    },
+    {
+      "view": 1,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 2,
+      "scenario": "manual",
+      "scale_mm": 42.111919657009615,
+      "uncertainty_mm": null,
+      "method": "manual_surface_chord",
+      "feature": "surface_chord",
+      "value_mm": 41.314130316030436,
+      "reference_origin": "user_provided",
+      "used_for_scale": true
+    },
+    {
+      "view": 3,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 4,
+      "scenario": "manual",
+      "scale_mm": 43.27942589197451,
+      "uncertainty_mm": null,
+      "method": "manual_surface_chord",
+      "feature": "surface_chord",
+      "value_mm": 41.61969404713714,
+      "reference_origin": "user_provided",
+      "used_for_scale": true
+    },
+    {
+      "view": 5,
+      "scenario": "a4",
+      "scale_mm": 40.60375984375892,
+      "uncertainty_mm": null,
+      "image_to_paper_mm": [
+        [
+          1.3413750516454728,
+          1.6289189759854845,
+          -273.7124822671166
+        ],
+        [
+          0.8380432156769513,
+          -2.0053449279674904,
+          297.3309627466236
+        ],
+        [
+          1.375089455813151e-10,
+          -8.102884708356868e-11,
+          1.0
+        ]
+      ],
+      "feature": "outer_diameter",
+      "value_mm": 40.37364498480591,
+      "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet",
+      "method": "a4_oblique_affine",
+      "used_for_scale": false
+    },
+    {
+      "view": 6,
+      "scenario": "manual",
+      "scale_mm": 39.72221054375618,
+      "uncertainty_mm": null,
+      "method": "manual_surface_chord",
+      "feature": "surface_chord",
+      "value_mm": 40.17766645478941,
+      "reference_origin": "user_provided",
+      "used_for_scale": true
+    },
+    {
+      "view": 7,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "feature_iou": {
+    "background": 0.9709197808433431,
+    "teeth": 0.0,
+    "gear_face": 0.0,
+    "bore": 0.0,
+    "hub": 0.0,
+    "keyway": null,
+    "hole": 0.0,
+    "flange_face": 0.0,
+    "rim": 0.0,
+    "raised_face": 0.0,
+    "stage": 0.0,
+    "groove": 0.0,
+    "base": 0.0,
+    "upright": 0.0,
+    "gusset": 0.0,
+    "slot": 0.0,
+    "inner_ring": 0.5647808528768848,
+    "outer_ring": 0.7162089002779081,
+    "ball": 0.6513019390581718,
+    "shield": 0.0,
+    "plate_surface": 0.0,
+    "body": 0.0,
+    "damage": null
+  }
+}

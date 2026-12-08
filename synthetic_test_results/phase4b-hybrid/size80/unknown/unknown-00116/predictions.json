@@ -1,0 +1,461 @@
+{
+  "per_image": {
+    "front.png": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+      "input_image_count": 1,
+      "predicted_category": "stepped_shaft",
+      "category_probabilities": {
+        "spur_gear": 0.012291064485907555,
+        "flange": 0.061726149171590805,
+        "stepped_shaft": 0.8382401466369629,
+        "bracket": 1.8247514162794687e-05,
+        "bearing": 0.022031350061297417,
+        "plate_with_holes": 0.004180592019110918,
+        "unknown": 0.061512406915426254
+      },
+      "predicted_subtype": "three_stage",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "total_length": 0.7284628748893738,
+        "stage_diameters[0]": 0.24174383282661438,
+        "stage_diameters[1]": 0.44763636589050293,
+        "stage_diameters[2]": 0.2719433009624481,
+        "stage_lengths[0]": 0.18389269808273484,
+        "stage_lengths[1]": 0.3380063639211532,
+        "stage_lengths[2]": 0.20656381288548575
+      },
+      "discrete_parameters": {
+        "stage_count": 3
+      },
+      "physical_parameters": {},
+      "feature_presence": {
+        "stage": 0.9999700784683228,
+        "groove": 0.00678356783464551,
+        "keyway": 0.005415435414761305
+      },
+      "feature_visibility": {
+        "stage": 0.9999828338623047,
+        "groove": 0.0037213321775197983,
+        "keyway": 0.003231856506317854
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "total_length",
+          "value": 0.7284628748893738,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.8382401466369629,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "stage_diameters[0]",
+          "value": 0.24174383282661438,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.838225757291184,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "stage_diameters[1]",
+          "value": 0.44763636589050293,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.838225757291184,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "stage_diameters[2]",
+          "value": 0.2719433009624481,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.838225757291184,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "stage_lengths[0]",
+          "value": 0.18389269808273484,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.838225757291184,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "stage_lengths[1]",
+          "value": 0.3380063639211532,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.838225757291184,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "stage_lengths[2]",
+          "value": 0.20656381288548575,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.838225757291184,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "stage_count",
+          "value": 3,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.6208961009979248,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "recipe_scale",
+          "value": 100.0,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "stepped_shaft",
+        "subtype": "three_stage",
+        "parameters": {
+          "stage_count": 3,
+          "stage_lengths": [
+            18.389269808273482,
+            33.800636392115315,
+            20.656381288548577
+          ],
+          "stage_diameters": [
+            24.174383282661438,
+            44.76363658905029,
+            27.194330096244812
+          ],
+          "total_length": 72.84628748893738
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "total_length",
+        "stage_diameters[0]",
+        "stage_diameters[1]",
+        "stage_diameters[2]",
+        "stage_lengths[0]",
+        "stage_lengths[1]",
+        "stage_lengths[2]",
+        "stage_count",
+        "recipe_scale"
+      ],
+      "confidence": 0.8382401466369629,
+      "top_3": [
+        [
+          "stepped_shaft",
+          0.8382401466369629
+        ],
+        [
+          "flange",
+          0.061726149171590805
+        ],
+        [
+          "unknown",
+          0.061512406915426254
+        ]
+      ]
+    }
+  },
+  "fused": {
+    "version": "1",
+    "component_id": "input",
+    "model_version": "2.0",
+    "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+    "input_image_count": 1,
+    "predicted_category": "stepped_shaft",
+    "category_probabilities": {
+      "spur_gear": 0.012291064485907555,
+      "flange": 0.061726149171590805,
+      "stepped_shaft": 0.8382401466369629,
+      "bracket": 1.8247514162794687e-05,
+      "bearing": 0.022031350061297417,
+      "plate_with_holes": 0.004180592019110918,
+      "unknown": 0.061512406915426254
+    },
+    "predicted_subtype": "three_stage",
+    "unknown_rejected": false,
+    "scale_status": "relative",
+    "calibration_mode": [
+      "uncalibrated"
+    ],
+    "scale_mm": null,
+    "scale_observations": [
+      {
+        "view": 0,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      }
+    ],
+    "ratio_parameters": {
+      "total_length": 0.7284628748893738,
+      "stage_diameters[0]": 0.24174383282661438,
+      "stage_diameters[1]": 0.44763636589050293,
+      "stage_diameters[2]": 0.2719433009624481,
+      "stage_lengths[0]": 0.18389269808273484,
+      "stage_lengths[1]": 0.3380063639211532,
+      "stage_lengths[2]": 0.20656381288548575
+    },
+    "discrete_parameters": {
+      "stage_count": 3
+    },
+    "physical_parameters": {},
+    "feature_presence": {
+      "stage": 0.9999700784683228,
+      "groove": 0.00678356783464551,
+      "keyway": 0.005415435414761305
+    },
+    "feature_visibility": {
+      "stage": 0.9999828338623047,
+      "groove": 0.0037213321775197983,
+      "keyway": 0.003231856506317854
+    },
+    "estimates": [
+      {
+        "version": "1",
+        "parameter": "total_length",
+        "value": 0.7284628748893738,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.8382401466369629,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "stage_diameters[0]",
+        "value": 0.24174383282661438,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.838225757291184,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "stage_diameters[1]",
+        "value": 0.44763636589050293,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.838225757291184,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "stage_diameters[2]",
+        "value": 0.2719433009624481,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.838225757291184,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "stage_lengths[0]",
+        "value": 0.18389269808273484,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.838225757291184,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "stage_lengths[1]",
+        "value": 0.3380063639211532,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.838225757291184,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "stage_lengths[2]",
+        "value": 0.20656381288548575,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.838225757291184,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "stage_count",
+        "value": 3,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.6208961009979248,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "recipe_scale",
+        "value": 100.0,
+        "units": "mm",
+        "origin": "assumed",
+        "confidence": 0.0,
+        "uncertainty": null,
+        "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+      }
+    ],
+    "recipe": {
+      "version": "1",
+      "category": "stepped_shaft",
+      "subtype": "three_stage",
+      "parameters": {
+        "stage_count": 3,
+        "stage_lengths": [
+          18.389269808273482,
+          33.800636392115315,
+          20.656381288548577
+        ],
+        "stage_diameters": [
+          24.174383282661438,
+          44.76363658905029,
+          27.194330096244812
+        ],
+        "total_length": 72.84628748893738
+      }
+    },
+    "status": "partial",
+    "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+    "reconstruction_status": "approximate",
+    "recipe_assumptions": [
+      "Relative STEP uses a nominal 100 mm bounding dimension."
+    ],
+    "reconstruction_diagnostics": [],
+    "warnings": [
+      "Relative STEP uses a nominal 100 mm bounding dimension."
+    ],
+    "solver_mode": "analytical",
+    "fallback_recipe": null,
+    "complete_eligible": false,
+    "observations": [
+      {
+        "view": 0,
+        "anchor": null,
+        "pixels": null,
+        "ratios": {},
+        "counts": {},
+        "details": {}
+      }
+    ],
+    "unresolved_features": [
+      "total_length",
+      "stage_diameters[0]",
+      "stage_diameters[1]",
+      "stage_diameters[2]",
+      "stage_lengths[0]",
+      "stage_lengths[1]",
+      "stage_lengths[2]",
+      "stage_count",
+      "recipe_scale"
+    ],
+    "confidence": 0.8382401466369629,
+    "top_3": [
+      [
+        "stepped_shaft",
+        0.8382401466369629
+      ],
+      [
+        "flange",
+        0.061726149171590805
+      ],
+      [
+        "unknown",
+        0.061512406915426254
+      ]
+    ],
+    "exported_recipe": {
+      "version": "1",
+      "category": "stepped_shaft",
+      "subtype": "three_stage",
+      "parameters": {
+        "stage_count": 3,
+        "stage_lengths": [
+          18.389269808273482,
+          33.800636392115315,
+          20.656381288548577
+        ],
+        "stage_diameters": [
+          24.174383282661438,
+          44.76363658905029,
+          27.194330096244812
+        ],
+        "total_length": 72.84628748893738
+      }
+    },
+    "export_metadata": {
+      "reconstruction_status": "approximate",
+      "assumptions": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "scale_status": "relative",
+      "solid_count": 1
+    }
+  }
+}

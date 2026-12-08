@@ -1,0 +1,859 @@
+{
+  "per_image": {
+    "unknown-00047-v00.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "spur_gear",
+      "category_probabilities": {
+        "spur_gear": 0.34681370854377747,
+        "flange": 0.025040971115231514,
+        "stepped_shaft": 0.026089278981089592,
+        "bracket": 0.21346834301948547,
+        "bearing": 0.02567656710743904,
+        "plate_with_holes": 0.2001383900642395,
+        "unknown": 0.1627727448940277
+      },
+      "predicted_subtype": "webbed",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 0.930640459060669,
+        "bore_diameter": 0.19416826963424683,
+        "face_width": 0.140704944729805,
+        "hole_diameter": 0.07519347220659256,
+        "web_pitch_circle_diameter": 0.5201630592346191
+      },
+      "discrete_parameters": {
+        "tooth_count": 37,
+        "hole_count": 5
+      },
+      "physical_parameters": {},
+      "feature_presence": {
+        "teeth": 0.9999473094940186,
+        "gear_face": 0.9999651312828064,
+        "bore": 0.9999839067459106,
+        "hub": 0.1350419819355011,
+        "keyway": 0.01845090091228485,
+        "hole": 0.9608215689659119
+      },
+      "feature_visibility": {
+        "teeth": 0.945318877696991,
+        "gear_face": 0.9471012353897095,
+        "bore": 0.8642174005508423,
+        "hub": 0.11251770704984665,
+        "keyway": 0.01928899437189102,
+        "hole": 0.7257604002952576
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.930640459060669,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.34681370854377747,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.19416826963424683,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.2997224416731008,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 0.140704944729805,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.34681370854377747,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_diameter",
+          "value": 0.07519347220659256,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.2517036559406147,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "web_pitch_circle_diameter",
+          "value": 0.5201630592346191,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.2517036559406147,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_count",
+          "value": 37,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.07372929155826569,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hole_count",
+          "value": 5,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.346714586019516,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_profile",
+          "value": "standard_unshifted_full_depth_involute",
+          "units": "1",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Standard unshifted full-depth external spur geometry assumed"
+        },
+        {
+          "version": "1",
+          "parameter": "pressure_angle",
+          "value": 20.0,
+          "units": "deg",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Pressure angle assumed 20 degrees"
+        },
+        {
+          "version": "1",
+          "parameter": "gear_feature_index",
+          "value": 0.0,
+          "units": "deg",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        },
+        {
+          "version": "1",
+          "parameter": "recipe_scale",
+          "value": 100.0,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "spur_gear",
+        "subtype": "webbed",
+        "parameters": {
+          "tooth_count": 37,
+          "outer_diameter": 93.0640459060669,
+          "pressure_angle": 20.0,
+          "module": 2.3862575873350487,
+          "pitch_diameter": 88.2915307313968,
+          "base_diameter": 82.96689990618584,
+          "root_diameter": 82.32588676305917,
+          "bore_diameter": 19.416826963424683,
+          "face_width": 14.0704944729805,
+          "hub_length": 0.0,
+          "hole_count": 5,
+          "web_pitch_circle_diameter": 52.016305923461914,
+          "hole_diameter": 7.519347220659256,
+          "hole_centers": [
+            [
+              26.008152961730957,
+              0.0
+            ],
+            [
+              8.036961257477987,
+              24.735223351055325
+            ],
+            [
+              -21.041037738343462,
+              15.287208750272265
+            ],
+            [
+              -21.041037738343466,
+              -15.28720875027226
+            ],
+            [
+              8.036961257477982,
+              -24.735223351055325
+            ]
+          ]
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees",
+        "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention",
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees",
+        "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention",
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "outer_diameter",
+        "bore_diameter",
+        "face_width",
+        "hole_diameter",
+        "web_pitch_circle_diameter",
+        "tooth_count",
+        "hole_count",
+        "tooth_profile",
+        "pressure_angle",
+        "gear_feature_index",
+        "recipe_scale"
+      ],
+      "confidence": 0.34681370854377747,
+      "top_3": [
+        [
+          "spur_gear",
+          0.34681370854377747
+        ],
+        [
+          "bracket",
+          0.21346834301948547
+        ],
+        [
+          "plate_with_holes",
+          0.2001383900642395
+        ]
+      ]
+    },
+    "unknown-00047-v01.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "unknown",
+      "category_probabilities": {
+        "spur_gear": 9.131860133493319e-05,
+        "flange": 0.0001700863940641284,
+        "stepped_shaft": 6.888561620144174e-05,
+        "bracket": 1.606659452590975e-06,
+        "bearing": 1.26319200717262e-05,
+        "plate_with_holes": 6.415712505258853e-06,
+        "unknown": 0.9996490478515625
+      },
+      "predicted_subtype": "spring",
+      "unknown_rejected": true,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {},
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "body": 0.9999998807907104
+      },
+      "feature_visibility": {
+        "body": 0.9999998807907104
+      },
+      "estimates": [],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Component category was rejected by the classifier."
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "unresolved_features": [
+        "component category"
+      ],
+      "confidence": 0.9996490478515625,
+      "top_3": [
+        [
+          "unknown",
+          0.9996490478515625
+        ],
+        [
+          "flange",
+          0.0001700863940641284
+        ],
+        [
+          "spur_gear",
+          9.131860133493319e-05
+        ]
+      ]
+    },
+    "unknown-00047-v02.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "unknown",
+      "category_probabilities": {
+        "spur_gear": 3.1877651053946465e-05,
+        "flange": 9.880298603093252e-05,
+        "stepped_shaft": 0.00013209453027229756,
+        "bracket": 2.370211404922884e-05,
+        "bearing": 1.2521788448793814e-05,
+        "plate_with_holes": 1.3908555047237314e-05,
+        "unknown": 0.9996870756149292
+      },
+      "predicted_subtype": "spring",
+      "unknown_rejected": true,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {},
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "body": 0.9999996423721313
+      },
+      "feature_visibility": {
+        "body": 0.9999997615814209
+      },
+      "estimates": [],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Component category was rejected by the classifier."
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "unresolved_features": [
+        "component category"
+      ],
+      "confidence": 0.9996870756149292,
+      "top_3": [
+        [
+          "unknown",
+          0.9996870756149292
+        ],
+        [
+          "stepped_shaft",
+          0.00013209453027229756
+        ],
+        [
+          "flange",
+          9.880298603093252e-05
+        ]
+      ]
+    },
+    "unknown-00047-v03.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "unknown",
+      "category_probabilities": {
+        "spur_gear": 5.893309207749553e-06,
+        "flange": 0.00024208429385907948,
+        "stepped_shaft": 7.223523425636813e-05,
+        "bracket": 2.1619694052787963e-06,
+        "bearing": 2.5644865672802553e-05,
+        "plate_with_holes": 2.2114551029517315e-05,
+        "unknown": 0.9996298551559448
+      },
+      "predicted_subtype": "spring",
+      "unknown_rejected": true,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {},
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "body": 0.9999996423721313
+      },
+      "feature_visibility": {
+        "body": 0.9999996423721313
+      },
+      "estimates": [],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Component category was rejected by the classifier."
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "unresolved_features": [
+        "component category"
+      ],
+      "confidence": 0.9996298551559448,
+      "top_3": [
+        [
+          "unknown",
+          0.9996298551559448
+        ],
+        [
+          "flange",
+          0.00024208429385907948
+        ],
+        [
+          "stepped_shaft",
+          7.223523425636813e-05
+        ]
+      ]
+    },
+    "unknown-00047-v04.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "unknown",
+      "category_probabilities": {
+        "spur_gear": 2.4597279661975335e-06,
+        "flange": 9.732778562465683e-05,
+        "stepped_shaft": 3.623546263042954e-06,
+        "bracket": 7.266830834851135e-07,
+        "bearing": 4.748068022308871e-06,
+        "plate_with_holes": 2.0808693079743534e-06,
+        "unknown": 0.9998891353607178
+      },
+      "predicted_subtype": "spring",
+      "unknown_rejected": true,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {},
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "body": 1.0
+      },
+      "feature_visibility": {
+        "body": 1.0
+      },
+      "estimates": [],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Component category was rejected by the classifier."
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "unresolved_features": [
+        "component category"
+      ],
+      "confidence": 0.9998891353607178,
+      "top_3": [
+        [
+          "unknown",
+          0.9998891353607178
+        ],
+        [
+          "flange",
+          9.732778562465683e-05
+        ],
+        [
+          "bearing",
+          4.748068022308871e-06
+        ]
+      ]
+    },
+    "unknown-00047-v05.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "unknown",
+      "category_probabilities": {
+        "spur_gear": 9.08996953512542e-05,
+        "flange": 1.7594153177924454e-05,
+        "stepped_shaft": 7.419766916427761e-05,
+        "bracket": 0.01861179620027542,
+        "bearing": 3.378845940460451e-05,
+        "plate_with_holes": 0.02948802523314953,
+        "unknown": 0.9516836404800415
+      },
+      "predicted_subtype": "bolt",
+      "unknown_rejected": true,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {},
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "body": 0.9999991655349731
+      },
+      "feature_visibility": {
+        "body": 0.999998927116394
+      },
+      "estimates": [],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Component category was rejected by the classifier."
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "unresolved_features": [
+        "component category"
+      ],
+      "confidence": 0.9516836404800415,
+      "top_3": [
+        [
+          "unknown",
+          0.9516836404800415
+        ],
+        [
+          "plate_with_holes",
+          0.02948802523314953
+        ],
+        [
+          "bracket",
+          0.01861179620027542
+        ]
+      ]
+    },
+    "unknown-00047-v06.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "unknown",
+      "category_probabilities": {
+        "spur_gear": 0.00034226890420541167,
+        "flange": 0.0002066220622509718,
+        "stepped_shaft": 0.002281959168612957,
+        "bracket": 0.0002649367961566895,
+        "bearing": 1.3826928807247896e-05,
+        "plate_with_holes": 4.026439637527801e-05,
+        "unknown": 0.9968500733375549
+      },
+      "predicted_subtype": "spring",
+      "unknown_rejected": true,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {},
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "body": 0.999998927116394
+      },
+      "feature_visibility": {
+        "body": 0.9999990463256836
+      },
+      "estimates": [],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Component category was rejected by the classifier."
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "unresolved_features": [
+        "component category"
+      ],
+      "confidence": 0.9968500733375549,
+      "top_3": [
+        [
+          "unknown",
+          0.9968500733375549
+        ],
+        [
+          "stepped_shaft",
+          0.002281959168612957
+        ],
+        [
+          "spur_gear",
+          0.00034226890420541167
+        ]
+      ]
+    },
+    "unknown-00047-v07.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "unknown",
+      "category_probabilities": {
+        "spur_gear": 1.8658756744116545e-05,
+        "flange": 1.4391361219168175e-05,
+        "stepped_shaft": 0.00010511362052056938,
+        "bracket": 1.6804518963908777e-05,
+        "bearing": 4.803815500054043e-06,
+        "plate_with_holes": 2.949041800093255e-06,
+        "unknown": 0.9998372793197632
+      },
+      "predicted_subtype": "spring",
+      "unknown_rejected": true,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {},
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "body": 0.999998927116394
+      },
+      "feature_visibility": {
+        "body": 0.9999990463256836
+      },
+      "estimates": [],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Component category was rejected by the classifier."
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "unresolved_features": [
+        "component category"
+      ],
+      "confidence": 0.9998372793197632,
+      "top_3": [
+        [
+          "unknown",
+          0.9998372793197632
+        ],
+        [
+          "stepped_shaft",
+          0.00010511362052056938
+        ],
+        [
+          "spur_gear",
+          1.8658756744116545e-05
+        ]
+      ]
+    }
+  },
+  "fused": {
+    "version": "1",
+    "component_id": "input",
+    "model_version": "2.0",
+    "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+    "input_image_count": 8,
+    "predicted_category": "unknown",
+    "category_probabilities": {
+      "spur_gear": 0.043424639850854874,
+      "flange": 0.003235984593629837,
+      "stepped_shaft": 0.0036034234799444675,
+      "bracket": 0.02904876321554184,
+      "bearing": 0.003223066683858633,
+      "plate_with_holes": 0.028714269399642944,
+      "unknown": 0.8887498378753662
+    },
+    "predicted_subtype": "spring",
+    "unknown_rejected": true,
+    "scale_status": "relative",
+    "calibration_mode": [
+      "uncalibrated"
+    ],
+    "scale_mm": null,
+    "scale_observations": [
+      {
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      }
+    ],
+    "ratio_parameters": {},
+    "discrete_parameters": {},
+    "physical_parameters": {},
+    "feature_presence": {
+      "body": 0.9999995231628418
+    },
+    "feature_visibility": {
+      "body": 0.9999995231628418
+    },
+    "estimates": [],
+    "recipe": null,
+    "status": "partial",
+    "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+    "reconstruction_status": "insufficient_evidence",
+    "recipe_assumptions": [],
+    "reconstruction_diagnostics": [
+      "Component category was rejected by the classifier."
+    ],
+    "warnings": [
+      "View categories disagree with the fused decision."
+    ],
+    "solver_mode": "analytical",
+    "unresolved_features": [
+      "component category"
+    ],
+    "confidence": 0.8887498378753662,
+    "top_3": [
+      [
+        "unknown",
+        0.8887498378753662
+      ],
+      [
+        "spur_gear",
+        0.043424639850854874
+      ],
+      [
+        "bracket",
+        0.02904876321554184
+      ]
+    ]
+  }
+}

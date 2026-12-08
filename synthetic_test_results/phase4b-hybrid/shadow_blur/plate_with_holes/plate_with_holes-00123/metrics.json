@@ -1,0 +1,275 @@
+{
+  "component": "plate_with_holes-00123",
+  "images": [
+    "front.png"
+  ],
+  "view_count": 1,
+  "checkpoint": "D:\\reforge-ai-v2\\ml\\checkpoints\\phase4b-hybrid\\best.pt",
+  "sha256": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+  "expected": "plate_with_holes",
+  "predicted": "plate_with_holes",
+  "confidence": 0.6252208948135376,
+  "top_3": [
+    [
+      "plate_with_holes",
+      0.6252208948135376
+    ],
+    [
+      "unknown",
+      0.1291065514087677
+    ],
+    [
+      "bearing",
+      0.12737295031547546
+    ]
+  ],
+  "correct": true,
+  "view_agreement": 1.0,
+  "calibration": [
+    "uncalibrated"
+  ],
+  "scale": "relative",
+  "dimensions_mm": [
+    {
+      "parameter": "hole_centers[0].x",
+      "actual": -19.5832,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "hole_centers[0].y",
+      "actual": -9.4059,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "hole_centers[1].x",
+      "actual": 16.0862,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "hole_centers[1].y",
+      "actual": -8.5101,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "hole_centers[2].x",
+      "actual": -20.2826,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "hole_centers[2].y",
+      "actual": 9.8538,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "hole_centers[3].x",
+      "actual": 16.0862,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "hole_centers[3].y",
+      "actual": 8.958,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "hole_diameter",
+      "actual": 4.14,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "length",
+      "actual": 69.94,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "thickness",
+      "actual": 4.37,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    },
+    {
+      "parameter": "width",
+      "actual": 44.79,
+      "predicted": null,
+      "absolute_error": null,
+      "percentage_error": null,
+      "reason": "No matching prediction at the required scale or feature"
+    }
+  ],
+  "reference_notes": null,
+  "reference_issue": null,
+  "solver": "analytical",
+  "feature_counts": [
+    {
+      "parameter": "hole_count",
+      "actual": 4,
+      "predicted": 8,
+      "absolute_error": 4,
+      "percentage_error": 100.0,
+      "reason": null
+    }
+  ],
+  "dimension_scores": {
+    "references": 12,
+    "matched": 0,
+    "mae": null,
+    "rmse": null,
+    "mape": null,
+    "mape_n": 0
+  },
+  "count_scores": {
+    "references": 1,
+    "matched": 1,
+    "mae": 4.0,
+    "exact_accuracy": 0.0
+  },
+  "segmentation": {
+    "views": 1,
+    "reference_views": {
+      "object": 1,
+      "semantic": 1
+    },
+    "tp": 8478,
+    "fp": 5221,
+    "fn": 1766,
+    "object_iou": 0.5482056256062076,
+    "dice_f1": 0.7081819320887107,
+    "precision": 0.6188772903131615,
+    "recall": 0.8276064037485358,
+    "semantic_miou": 0.05105678387065356,
+    "semantic_classes": 10,
+    "issues": [],
+    "undefined_reason": "No usable reference pixels or zero metric denominator"
+  },
+  "reconstruction": {
+    "geometry_solver_success": false,
+    "cad_solver_success": false,
+    "step_exported": false,
+    "step_reimport_valid": null,
+    "stl_exported": false,
+    "topology_valid": null,
+    "valid_solid_count": null,
+    "volume": null,
+    "positive_volume": null,
+    "volume_units": "nominal CAD units^3",
+    "status": "insufficient_evidence",
+    "assumptions": [],
+    "unresolved": [
+      "outer_diameter",
+      "thickness",
+      "hole_centers[0].x",
+      "hole_centers[0].y",
+      "hole_centers[1].x",
+      "hole_centers[1].y",
+      "hole_centers[2].x",
+      "hole_centers[2].y",
+      "hole_centers[3].x",
+      "hole_centers[3].y",
+      "corner_radius",
+      "slot_width",
+      "slot_length",
+      "hole_count"
+    ],
+    "diagnostics": [
+      "Image-fused recipe: Missing hole centers",
+      "Neural fallback recipe: Missing hole centers",
+      "outer_diameter",
+      "thickness",
+      "hole_centers[0].x",
+      "hole_centers[0].y",
+      "hole_centers[1].x",
+      "hole_centers[1].y",
+      "hole_centers[2].x",
+      "hole_centers[2].y",
+      "hole_centers[3].x",
+      "hole_centers[3].y",
+      "corner_radius",
+      "slot_width",
+      "slot_length",
+      "hole_count"
+    ]
+  },
+  "geometry": {
+    "normalized": null,
+    "physical_mm": null,
+    "reason": "No verified reconstruction"
+  },
+  "silhouette_self_consistency": {
+    "iou": {},
+    "reason": "No verified reconstruction"
+  },
+  "inference_seconds": 0.04910039999958826,
+  "reconstruction_export_seconds": 1.4000004739500582e-05,
+  "total_seconds": 0.06688700000086101,
+  "device": "cuda",
+  "subtype_correct": false,
+  "feature_presence": {
+    "plate_surface": true,
+    "hole": true,
+    "slot": false
+  },
+  "calibration_observations": [
+    {
+      "view": 0,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "feature_iou": {
+    "background": 0.7557922769640479,
+    "teeth": null,
+    "gear_face": 0.0,
+    "bore": null,
+    "hub": null,
+    "keyway": null,
+    "hole": 0.0,
+    "flange_face": 0.0,
+    "rim": 0.0,
+    "raised_face": null,
+    "stage": 0.0,
+    "groove": null,
+    "base": 0.0,
+    "upright": 0.0,
+    "gusset": null,
+    "slot": null,
+    "inner_ring": null,
+    "outer_ring": 0.0,
+    "ball": null,
+    "shield": null,
+    "plate_surface": 0.5105678387065355,
+    "body": 0.0,
+    "damage": null
+  }
+}

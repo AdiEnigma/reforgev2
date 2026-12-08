@@ -1,0 +1,1151 @@
+{
+  "per_image": {
+    "bearing-00092-v00.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "unknown",
+      "category_probabilities": {
+        "spur_gear": 0.0013276336248964071,
+        "flange": 0.0014245908241719007,
+        "stepped_shaft": 0.050231825560331345,
+        "bracket": 0.02508610486984253,
+        "bearing": 0.002485250821337104,
+        "plate_with_holes": 0.0022116508334875107,
+        "unknown": 0.9172329306602478
+      },
+      "predicted_subtype": "spring",
+      "unknown_rejected": true,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {},
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "body": 0.9999939203262329
+      },
+      "feature_visibility": {
+        "body": 0.9999899864196777
+      },
+      "estimates": [],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Component category was rejected by the classifier."
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "unresolved_features": [
+        "component category"
+      ],
+      "confidence": 0.9172329306602478,
+      "top_3": [
+        [
+          "unknown",
+          0.9172329306602478
+        ],
+        [
+          "stepped_shaft",
+          0.050231825560331345
+        ],
+        [
+          "bracket",
+          0.02508610486984253
+        ]
+      ]
+    },
+    "bearing-00092-v01.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 2.0442434106371365e-05,
+        "flange": 2.1644518710672855e-05,
+        "stepped_shaft": 4.965186235494912e-06,
+        "bracket": 3.3714982237142976e-06,
+        "bearing": 0.999171257019043,
+        "plate_with_holes": 0.00014776525495108217,
+        "unknown": 0.0006304912967607379
+      },
+      "predicted_subtype": "open",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 0.9739701747894287,
+        "inner_diameter": 0.4510688058076788,
+        "width": 0.268729567527771
+      },
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "inner_ring": 0.9999996423721313,
+        "outer_ring": 0.9999998807907104,
+        "ball": 0.9999995231628418,
+        "shield": 0.014404192566871643
+      },
+      "feature_visibility": {
+        "inner_ring": 0.9994913339614868,
+        "outer_ring": 0.9999998807907104,
+        "ball": 0.9880038499832153,
+        "shield": 0.012323708273470402
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.9739701747894287,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.999171257019043,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 0.4510688058076788,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.9986630125339389,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.268729567527771,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.999171257019043,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "recipe_scale",
+          "value": 100.0,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "bearing",
+        "subtype": "exterior_only",
+        "parameters": {
+          "inner_diameter": 45.10688058076788,
+          "outer_diameter": 97.39701747894287,
+          "width": 26.8729567527771
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "exterior_only",
+      "recipe_assumptions": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 224.8172607421875,
+          "ratios": {
+            "inner_diameter": 0.4631238383713335
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 0.9994977474652537,
+            "major_axis": [
+              -0.03740324377894903,
+              0.9993002538550726
+            ],
+            "transverse_extent_px": 225.95406710258325
+          }
+        }
+      ],
+      "unresolved_features": [
+        "Internal bearing assembly",
+        "width",
+        "recipe_scale"
+      ],
+      "confidence": 0.999171257019043,
+      "top_3": [
+        [
+          "bearing",
+          0.999171257019043
+        ],
+        [
+          "unknown",
+          0.0006304912967607379
+        ],
+        [
+          "plate_with_holes",
+          0.00014776525495108217
+        ]
+      ]
+    },
+    "bearing-00092-v02.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 2.507193676137831e-05,
+        "flange": 0.015886344015598297,
+        "stepped_shaft": 6.974163989070803e-05,
+        "bracket": 0.0001413716236129403,
+        "bearing": 0.50193852186203,
+        "plate_with_holes": 0.0036913088988512754,
+        "unknown": 0.47824758291244507
+      },
+      "predicted_subtype": "shielded",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.035552978515625,
+        "width": 0.2434519904222422
+      },
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "inner_ring": 0.999992311000824,
+        "outer_ring": 0.9999978542327881,
+        "ball": 0.9999682903289795,
+        "shield": 0.21315838396549225
+      },
+      "feature_visibility": {
+        "inner_ring": 0.47914987802505493,
+        "outer_ring": 0.999997615814209,
+        "ball": 0.018751803785562515,
+        "shield": 0.14927324652671814
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.035552978515625,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.50193852186203,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.2434519904222422,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.50193852186203,
+          "uncertainty": null
+        }
+      ],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Bearing exterior: Unavailable or invalid inner_diameter",
+        "Internal bearing assembly"
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 218.42515563964844,
+          "ratios": {
+            "width": 0.23509370884260256
+          },
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "Internal bearing assembly"
+      ],
+      "confidence": 0.50193852186203,
+      "top_3": [
+        [
+          "bearing",
+          0.50193852186203
+        ],
+        [
+          "unknown",
+          0.47824758291244507
+        ],
+        [
+          "flange",
+          0.015886344015598297
+        ]
+      ]
+    },
+    "bearing-00092-v03.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 8.43749221530743e-05,
+        "flange": 0.0037442755419760942,
+        "stepped_shaft": 1.2464317478588782e-05,
+        "bracket": 9.261744935429306e-07,
+        "bearing": 0.9957025647163391,
+        "plate_with_holes": 0.00018639463814906776,
+        "unknown": 0.00026892093592323363
+      },
+      "predicted_subtype": "shielded",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0046440362930298,
+        "width": 0.24094471435924966
+      },
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "inner_ring": 0.9999986886978149,
+        "outer_ring": 0.9999998807907104,
+        "ball": 0.9999935626983643,
+        "shield": 0.055950284004211426
+      },
+      "feature_visibility": {
+        "inner_ring": 0.15683692693710327,
+        "outer_ring": 0.9999998807907104,
+        "ball": 0.004245040938258171,
+        "shield": 0.03828277811408043
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0046440362930298,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9957025647163391,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.24094471435924966,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.9957025647163391,
+          "uncertainty": null
+        }
+      ],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Bearing exterior: Unavailable or invalid inner_diameter",
+        "Internal bearing assembly"
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 210.00949096679688,
+          "ratios": {
+            "width": 0.23983093081236592
+          },
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "Internal bearing assembly"
+      ],
+      "confidence": 0.9957025647163391,
+      "top_3": [
+        [
+          "bearing",
+          0.9957025647163391
+        ],
+        [
+          "flange",
+          0.0037442755419760942
+        ],
+        [
+          "unknown",
+          0.00026892093592323363
+        ]
+      ]
+    },
+    "bearing-00092-v04.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "unknown",
+      "category_probabilities": {
+        "spur_gear": 3.163134169881232e-05,
+        "flange": 0.02809053473174572,
+        "stepped_shaft": 0.0002998494601342827,
+        "bracket": 1.7183486988869845e-06,
+        "bearing": 0.057715512812137604,
+        "plate_with_holes": 0.00010374226985732093,
+        "unknown": 0.9137569665908813
+      },
+      "predicted_subtype": "cup",
+      "unknown_rejected": true,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {},
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "body": 0.9999994039535522
+      },
+      "feature_visibility": {
+        "body": 0.9999995231628418
+      },
+      "estimates": [],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Component category was rejected by the classifier."
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "unresolved_features": [
+        "component category"
+      ],
+      "confidence": 0.9137569665908813,
+      "top_3": [
+        [
+          "unknown",
+          0.9137569665908813
+        ],
+        [
+          "bearing",
+          0.057715512812137604
+        ],
+        [
+          "flange",
+          0.02809053473174572
+        ]
+      ]
+    },
+    "bearing-00092-v05.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "unknown",
+      "category_probabilities": {
+        "spur_gear": 0.0025608364958316088,
+        "flange": 0.008921131491661072,
+        "stepped_shaft": 0.0004975387710146606,
+        "bracket": 0.4556553363800049,
+        "bearing": 0.0003018195857293904,
+        "plate_with_holes": 0.062049105763435364,
+        "unknown": 0.4700142741203308
+      },
+      "predicted_subtype": "bolt",
+      "unknown_rejected": true,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {},
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "body": 0.9999929666519165
+      },
+      "feature_visibility": {
+        "body": 0.9999895095825195
+      },
+      "estimates": [],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Component category was rejected by the classifier."
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "unresolved_features": [
+        "component category"
+      ],
+      "confidence": 0.4700142741203308,
+      "top_3": [
+        [
+          "unknown",
+          0.4700142741203308
+        ],
+        [
+          "bracket",
+          0.4556553363800049
+        ],
+        [
+          "plate_with_holes",
+          0.062049105763435364
+        ]
+      ]
+    },
+    "bearing-00092-v06.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 3.5452217161946464e-06,
+        "flange": 0.00010344139445805922,
+        "stepped_shaft": 2.2191418338479707e-06,
+        "bracket": 2.921202394645661e-06,
+        "bearing": 0.9983360171318054,
+        "plate_with_holes": 0.00012349123426247388,
+        "unknown": 0.0014284146018326283
+      },
+      "predicted_subtype": "open",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0042333602905273,
+        "inner_diameter": 0.48131877183914185,
+        "width": 0.2535463571548462
+      },
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "inner_ring": 0.9999997615814209,
+        "outer_ring": 0.9999996423721313,
+        "ball": 0.9999997615814209,
+        "shield": 7.82482820795849e-05
+      },
+      "feature_visibility": {
+        "inner_ring": 0.9999406337738037,
+        "outer_ring": 0.9999995231628418,
+        "ball": 0.9999139308929443,
+        "shield": 7.582438411191106e-05
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0042333602905273,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9983360171318054,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 0.48131877183914185,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9982767496899925,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.2535463571548462,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9983360171318054,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "recipe_scale",
+          "value": 100.0,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "bearing",
+        "subtype": "exterior_only",
+        "parameters": {
+          "inner_diameter": 48.131877183914185,
+          "outer_diameter": 100.42333602905273,
+          "width": 25.35463571548462
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "exterior_only",
+      "recipe_assumptions": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 191.5885467529297,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7345184716055269,
+            "major_axis": [
+              -0.999476350898812,
+              0.032357750138022376
+            ],
+            "transverse_extent_px": 186.38796751924937
+          }
+        }
+      ],
+      "unresolved_features": [
+        "Internal bearing assembly",
+        "inner_diameter",
+        "width",
+        "recipe_scale"
+      ],
+      "confidence": 0.9983360171318054,
+      "top_3": [
+        [
+          "bearing",
+          0.9983360171318054
+        ],
+        [
+          "unknown",
+          0.0014284146018326283
+        ],
+        [
+          "plate_with_holes",
+          0.00012349123426247388
+        ]
+      ]
+    },
+    "bearing-00092-v07.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 1,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 4.948171408614144e-06,
+        "flange": 1.7206666598212905e-05,
+        "stepped_shaft": 2.914885408245027e-05,
+        "bracket": 3.0874343792675063e-06,
+        "bearing": 0.9998552799224854,
+        "plate_with_holes": 1.5088185136846732e-05,
+        "unknown": 7.512532465625554e-05
+      },
+      "predicted_subtype": "open",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0088032484054565,
+        "inner_diameter": 0.4718472361564636,
+        "width": 0.27091658115386963
+      },
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "inner_ring": 0.9999997615814209,
+        "outer_ring": 0.9999996423721313,
+        "ball": 0.9999998807907104,
+        "shield": 0.0005102229188196361
+      },
+      "feature_visibility": {
+        "inner_ring": 0.9999784231185913,
+        "outer_ring": 0.9999996423721313,
+        "ball": 0.9996371269226074,
+        "shield": 0.0004924599197693169
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0088032484054565,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9998552799224854,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 0.4718472361564636,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9998337061636846,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.27091658115386963,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9998552799224854,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "recipe_scale",
+          "value": 100.0,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "bearing",
+        "subtype": "exterior_only",
+        "parameters": {
+          "inner_diameter": 47.18472361564636,
+          "outer_diameter": 100.88032484054565,
+          "width": 27.091658115386963
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "exterior_only",
+      "recipe_assumptions": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 188.72763061523438,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.8173973885499352,
+            "major_axis": [
+              -0.9903316780524928,
+              0.13871974425341796
+            ],
+            "transverse_extent_px": 189.80836229273606
+          }
+        }
+      ],
+      "unresolved_features": [
+        "Internal bearing assembly",
+        "inner_diameter",
+        "width",
+        "recipe_scale"
+      ],
+      "confidence": 0.9998552799224854,
+      "top_3": [
+        [
+          "bearing",
+          0.9998552799224854
+        ],
+        [
+          "unknown",
+          7.512532465625554e-05
+        ],
+        [
+          "stepped_shaft",
+          2.914885408245027e-05
+        ]
+      ]
+    }
+  },
+  "fused": {
+    "version": "1",
+    "component_id": "input",
+    "model_version": "2.0",
+    "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+    "input_image_count": 8,
+    "predicted_category": "bearing",
+    "category_probabilities": {
+      "spur_gear": 0.0005073104985058308,
+      "flange": 0.0072761462070047855,
+      "stepped_shaft": 0.006393469404429197,
+      "bracket": 0.06011185795068741,
+      "bearing": 0.5694382786750793,
+      "plate_with_holes": 0.008566068485379219,
+      "unknown": 0.3477068245410919
+    },
+    "predicted_subtype": "open",
+    "unknown_rejected": false,
+    "scale_status": "relative",
+    "calibration_mode": [
+      "uncalibrated"
+    ],
+    "scale_mm": null,
+    "scale_observations": [
+      {
+        "view": 1,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "view": 2,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "view": 3,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "view": 6,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "view": 7,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      }
+    ],
+    "ratio_parameters": {
+      "outer_diameter": 1.0046440362930298,
+      "inner_diameter": 0.4652746022848972,
+      "width": 0.2385651034589901
+    },
+    "discrete_parameters": {},
+    "physical_parameters": {},
+    "feature_presence": {
+      "inner_ring": 0.9999987483024597,
+      "outer_ring": 0.9999995827674866,
+      "ball": 0.9999948143959045,
+      "shield": 0.039528947323560715
+    },
+    "feature_visibility": {
+      "inner_ring": 0.7549360394477844,
+      "outer_ring": 0.999999463558197,
+      "ball": 0.6670888066291809,
+      "shield": 0.02801462449133396
+    },
+    "estimates": [
+      {
+        "version": "1",
+        "parameter": "outer_diameter",
+        "value": 1.0046440362930298,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.5670796740261588,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "inner_diameter",
+        "value": 0.4652746022848972,
+        "units": "1",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations",
+        "confidence": 0.98,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "width",
+        "value": 0.2385651034589901,
+        "units": "1",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations",
+        "confidence": 0.7414250644886312,
+        "uncertainty": 0.002379610900259543
+      },
+      {
+        "version": "1",
+        "parameter": "recipe_scale",
+        "value": 100.0,
+        "units": "mm",
+        "origin": "assumed",
+        "confidence": 0.0,
+        "uncertainty": null,
+        "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+      }
+    ],
+    "recipe": {
+      "version": "1",
+      "category": "bearing",
+      "subtype": "exterior_only",
+      "parameters": {
+        "inner_diameter": 46.52746022848972,
+        "outer_diameter": 100.46440362930298,
+        "width": 23.85651034589901
+      }
+    },
+    "status": "partial",
+    "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+    "reconstruction_status": "exterior_only",
+    "recipe_assumptions": [
+      "Relative STEP uses a nominal 100 mm bounding dimension."
+    ],
+    "reconstruction_diagnostics": [],
+    "warnings": [
+      "View categories disagree with the fused decision.",
+      "Relative STEP uses a nominal 100 mm bounding dimension."
+    ],
+    "solver_mode": "analytical",
+    "fallback_recipe": null,
+    "complete_eligible": false,
+    "observations": [
+      {
+        "view": 1,
+        "anchor": "outer_diameter",
+        "pixels": 224.8172607421875,
+        "ratios": {
+          "inner_diameter": 0.4631238383713335
+        },
+        "counts": {},
+        "details": {
+          "face_aspect": 0.9994977474652537,
+          "major_axis": [
+            -0.03740324377894903,
+            0.9993002538550726
+          ],
+          "transverse_extent_px": 225.95406710258325
+        }
+      },
+      {
+        "view": 2,
+        "anchor": "outer_diameter",
+        "pixels": 218.42515563964844,
+        "ratios": {
+          "width": 0.23509370884260256
+        },
+        "counts": {},
+        "details": {}
+      },
+      {
+        "view": 3,
+        "anchor": "outer_diameter",
+        "pixels": 210.00949096679688,
+        "ratios": {
+          "width": 0.23983093081236592
+        },
+        "counts": {},
+        "details": {}
+      },
+      {
+        "view": 6,
+        "anchor": "outer_diameter",
+        "pixels": 191.5885467529297,
+        "ratios": {},
+        "counts": {},
+        "details": {
+          "face_aspect": 0.7345184716055269,
+          "major_axis": [
+            -0.999476350898812,
+            0.032357750138022376
+          ],
+          "transverse_extent_px": 186.38796751924937
+        }
+      },
+      {
+        "view": 7,
+        "anchor": "outer_diameter",
+        "pixels": 188.72763061523438,
+        "ratios": {},
+        "counts": {},
+        "details": {
+          "face_aspect": 0.8173973885499352,
+          "major_axis": [
+            -0.9903316780524928,
+            0.13871974425341796
+          ],
+          "transverse_extent_px": 189.80836229273606
+        }
+      }
+    ],
+    "unresolved_features": [
+      "Internal bearing assembly",
+      "recipe_scale"
+    ],
+    "confidence": 0.5694382786750793,
+    "top_3": [
+      [
+        "bearing",
+        0.5694382786750793
+      ],
+      [
+        "unknown",
+        0.3477068245410919
+      ],
+      [
+        "bracket",
+        0.06011185795068741
+      ]
+    ],
+    "exported_recipe": {
+      "version": "1",
+      "category": "bearing",
+      "subtype": "exterior_only",
+      "parameters": {
+        "inner_diameter": 46.52746022848972,
+        "outer_diameter": 100.46440362930298,
+        "width": 23.85651034589901
+      }
+    },
+    "export_metadata": {
+      "reconstruction_status": "exterior_only",
+      "assumptions": [
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "scale_status": "relative",
+      "solid_count": 1
+    }
+  }
+}

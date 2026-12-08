@@ -1,0 +1,2319 @@
+{
+  "per_image": {
+    "spur_gear-00061-v00.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+      "input_image_count": 1,
+      "predicted_category": "spur_gear",
+      "category_probabilities": {
+        "spur_gear": 0.9988571405410767,
+        "flange": 0.00012154448631918058,
+        "stepped_shaft": 3.1295294320443645e-05,
+        "bracket": 6.107935041654855e-05,
+        "bearing": 0.0005858541699126363,
+        "plate_with_holes": 0.00024016902898438275,
+        "unknown": 0.00010288789781043306
+      },
+      "predicted_subtype": "keyway",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "a4"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "a4",
+          "scale_mm": null,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.5047667878463156,
+              0.19374982304214433,
+              -111.56087023343687
+            ],
+            [
+              0.19374980155165897,
+              -1.5047667458701866,
+              315.65466017979816
+            ],
+            [
+              -1.6862953180016638e-10,
+              -1.8969074775799227e-10,
+              1.0
+            ]
+          ],
+          "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0087952613830566,
+        "bore_diameter": 0.3029751817748945,
+        "face_width": 0.16080687940120697
+      },
+      "discrete_parameters": {
+        "tooth_count": 38
+      },
+      "physical_parameters": {},
+      "feature_presence": {
+        "teeth": 0.9999979734420776,
+        "gear_face": 0.9999979734420776,
+        "bore": 0.9999971389770508,
+        "hub": 0.13069817423820496,
+        "keyway": 0.082331083714962,
+        "hole": 0.02467590942978859
+      },
+      "feature_visibility": {
+        "teeth": 0.6824854612350464,
+        "gear_face": 0.9935972690582275,
+        "bore": 0.5646373629570007,
+        "hub": 0.1287188082933426,
+        "keyway": 0.06479819118976593,
+        "hole": 0.00888774637132883
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0087952613830566,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9988571405410767,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.3029751817748945,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.8249111090469996,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 0.16080687940120697,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9988571405410767,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_count",
+          "value": 38,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.35524940490722656,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_profile",
+          "value": "standard_unshifted_full_depth_involute",
+          "units": "1",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Standard unshifted full-depth external spur geometry assumed"
+        },
+        {
+          "version": "1",
+          "parameter": "pressure_angle",
+          "value": 20.0,
+          "units": "deg",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Pressure angle assumed 20 degrees"
+        },
+        {
+          "version": "1",
+          "parameter": "keyway_width",
+          "value": 6.05950363549789,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway"
+        },
+        {
+          "version": "1",
+          "parameter": "keyway_depth",
+          "value": 3.029751817748945,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway"
+        },
+        {
+          "version": "1",
+          "parameter": "gear_feature_index",
+          "value": 90.0,
+          "units": "deg",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        },
+        {
+          "version": "1",
+          "parameter": "recipe_scale",
+          "value": 100.0,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "spur_gear",
+        "subtype": "keyway",
+        "parameters": {
+          "tooth_count": 38,
+          "outer_diameter": 100.87952613830566,
+          "pressure_angle": 20.0,
+          "module": 2.5219881534576416,
+          "pitch_diameter": 95.83554983139038,
+          "base_diameter": 90.05595898551775,
+          "root_diameter": 89.53057944774628,
+          "bore_diameter": 30.29751817748945,
+          "face_width": 16.080687940120697,
+          "hub_length": 0.0,
+          "keyway_width": 6.05950363549789,
+          "keyway_depth": 3.029751817748945
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees",
+        "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway",
+        "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway",
+        "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention",
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees",
+        "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway",
+        "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway",
+        "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention",
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 30.24659288554604,
+          "ratios": {
+            "bore_diameter": 0.30033366865692457
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 1.0,
+            "major_axis": [
+              1.0,
+              0.0
+            ],
+            "transverse_extent_px": 31.0
+          }
+        }
+      ],
+      "unresolved_features": [
+        "face_width",
+        "tooth_count",
+        "tooth_profile",
+        "pressure_angle",
+        "keyway_width",
+        "keyway_depth",
+        "gear_feature_index",
+        "recipe_scale"
+      ],
+      "confidence": 0.9988571405410767,
+      "top_3": [
+        [
+          "spur_gear",
+          0.9988571405410767
+        ],
+        [
+          "bearing",
+          0.0005858541699126363
+        ],
+        [
+          "plate_with_holes",
+          0.00024016902898438275
+        ]
+      ]
+    },
+    "spur_gear-00061-v01.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+      "input_image_count": 1,
+      "predicted_category": "plate_with_holes",
+      "category_probabilities": {
+        "spur_gear": 0.01070321537554264,
+        "flange": 0.021872613579034805,
+        "stepped_shaft": 0.03342795372009277,
+        "bracket": 0.3406740427017212,
+        "bearing": 0.05986766889691353,
+        "plate_with_holes": 0.4516308605670929,
+        "unknown": 0.08182361721992493
+      },
+      "predicted_subtype": "rectangular",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "length": 0.9564059376716614,
+        "width": 0.5299828052520752,
+        "outer_diameter": 0.7389688491821289,
+        "thickness": 0.07600674033164978,
+        "corner_radius": 0.09695728123188019
+      },
+      "discrete_parameters": {},
+      "physical_parameters": {},
+      "feature_presence": {
+        "plate_surface": 0.9997156858444214,
+        "hole": 0.9446452856063843,
+        "slot": 0.10657435655593872
+      },
+      "feature_visibility": {
+        "plate_surface": 0.9997790455818176,
+        "hole": 0.49656832218170166,
+        "slot": 0.07061496376991272
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "length",
+          "value": 0.9564059376716614,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.4516308605670929,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.5299828052520752,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.4516308605670929,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.7389688491821289,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.4516308605670929,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "thickness",
+          "value": 0.07600674033164978,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.4516308605670929,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "corner_radius",
+          "value": 0.09695728123188019,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.4515310707330631,
+          "uncertainty": null
+        }
+      ],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Image-fused recipe: Unavailable or invalid hole_count",
+        "Neural fallback recipe: Unavailable or invalid hole_count",
+        "length",
+        "width",
+        "outer_diameter",
+        "thickness",
+        "corner_radius"
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "length",
+        "width",
+        "outer_diameter",
+        "thickness",
+        "corner_radius"
+      ],
+      "confidence": 0.4516308605670929,
+      "top_3": [
+        [
+          "plate_with_holes",
+          0.4516308605670929
+        ],
+        [
+          "bracket",
+          0.3406740427017212
+        ],
+        [
+          "unknown",
+          0.08182361721992493
+        ]
+      ]
+    },
+    "spur_gear-00061-v02.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+      "input_image_count": 1,
+      "predicted_category": "spur_gear",
+      "category_probabilities": {
+        "spur_gear": 0.9981665015220642,
+        "flange": 0.0004724992613773793,
+        "stepped_shaft": 0.0010066020768135786,
+        "bracket": 4.160751814197283e-06,
+        "bearing": 0.0003293900517746806,
+        "plate_with_holes": 1.698517007753253e-05,
+        "unknown": 3.836085397779243e-06
+      },
+      "predicted_subtype": "hubbed",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "manual"
+      ],
+      "scale_mm": 49.54631142872266,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "manual",
+          "scale_mm": 49.54631142872266,
+          "uncertainty_mm": null,
+          "method": "manual_surface_chord",
+          "feature": "surface_chord",
+          "value_mm": 47.677573956204235,
+          "reference_origin": "user_provided",
+          "used_for_scale": true
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 0.9681129455566406,
+        "face_width": 0.16520480811595917,
+        "hub_diameter": 0.39266255497932434,
+        "hub_length": 0.12534064054489136
+      },
+      "discrete_parameters": {
+        "tooth_count": 26
+      },
+      "physical_parameters": {
+        "outer_diameter": 47.96642549872734,
+        "face_width": 8.185288872435681,
+        "hub_diameter": 19.454981235403537,
+        "hub_length": 6.21016641111277
+      },
+      "feature_presence": {
+        "teeth": 0.9999984502792358,
+        "gear_face": 0.9999967813491821,
+        "bore": 0.9999979734420776,
+        "hub": 0.9809861779212952,
+        "keyway": 0.013797318562865257,
+        "hole": 0.005242657382041216
+      },
+      "feature_visibility": {
+        "teeth": 0.9928076267242432,
+        "gear_face": 0.04467424377799034,
+        "bore": 0.1242288276553154,
+        "hub": 0.9837851524353027,
+        "keyway": 0.007548988331109285,
+        "hole": 0.00626783212646842
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.9681129455566406,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9981665015220642,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 0.16520480811595917,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9981665015220642,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_diameter",
+          "value": 0.39266255497932434,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9819813838556968,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_length",
+          "value": 0.12534064054489136,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9819813838556968,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_count",
+          "value": 26,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.29257503151893616,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 47.96642549872734,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9981665015220642,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 8.185288872435681,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9981665015220642,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_diameter",
+          "value": 19.454981235403537,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9819813838556968,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_length",
+          "value": 6.21016641111277,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9819813838556968,
+          "uncertainty": null
+        }
+      ],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Image-fused recipe: Unavailable or invalid bore_diameter",
+        "outer_diameter",
+        "face_width",
+        "hub_diameter",
+        "hub_length",
+        "tooth_count"
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "outer_diameter",
+        "face_width",
+        "hub_diameter",
+        "hub_length",
+        "tooth_count"
+      ],
+      "confidence": 0.9981665015220642,
+      "top_3": [
+        [
+          "spur_gear",
+          0.9981665015220642
+        ],
+        [
+          "stepped_shaft",
+          0.0010066020768135786
+        ],
+        [
+          "flange",
+          0.0004724992613773793
+        ]
+      ]
+    },
+    "spur_gear-00061-v03.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+      "input_image_count": 1,
+      "predicted_category": "spur_gear",
+      "category_probabilities": {
+        "spur_gear": 0.9997839331626892,
+        "flange": 1.2163480278104544e-05,
+        "stepped_shaft": 0.00016967268311418593,
+        "bracket": 1.1759486824303167e-06,
+        "bearing": 2.47564421442803e-05,
+        "plate_with_holes": 3.150214979541488e-06,
+        "unknown": 5.194960522203473e-06
+      },
+      "predicted_subtype": "hubbed",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0360748767852783,
+        "bore_diameter": 0.19149403274059296,
+        "face_width": 0.14310304820537567,
+        "hub_diameter": 0.4511745572090149,
+        "hub_length": 0.075542151927948
+      },
+      "discrete_parameters": {
+        "tooth_count": 35
+      },
+      "physical_parameters": {},
+      "feature_presence": {
+        "teeth": 0.9999988079071045,
+        "gear_face": 0.9999979734420776,
+        "bore": 0.9999947547912598,
+        "hub": 0.9976786971092224,
+        "keyway": 0.022523721680045128,
+        "hole": 0.0008225677302107215
+      },
+      "feature_visibility": {
+        "teeth": 0.9978833794593811,
+        "gear_face": 0.22864410281181335,
+        "bore": 0.6252386569976807,
+        "hub": 0.9977505803108215,
+        "keyway": 0.018739189952611923,
+        "hole": 0.009939162991940975
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0360748767852783,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9997839331626892,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.19149403274059296,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.6251035636584987,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 0.14310304820537567,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9997839331626892,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_diameter",
+          "value": 0.4511745572090149,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9975349994985088,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_length",
+          "value": 0.075542151927948,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9975349994985088,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_count",
+          "value": 35,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.17830565571784973,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_profile",
+          "value": "standard_unshifted_full_depth_involute",
+          "units": "1",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Standard unshifted full-depth external spur geometry assumed"
+        },
+        {
+          "version": "1",
+          "parameter": "pressure_angle",
+          "value": 20.0,
+          "units": "deg",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Pressure angle assumed 20 degrees"
+        },
+        {
+          "version": "1",
+          "parameter": "recipe_scale",
+          "value": 100.0,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "spur_gear",
+        "subtype": "hubbed",
+        "parameters": {
+          "tooth_count": 35,
+          "outer_diameter": 103.60748767852783,
+          "pressure_angle": 20.0,
+          "module": 2.8002023696899414,
+          "pitch_diameter": 98.00708293914795,
+          "base_diameter": 92.09653262266983,
+          "root_diameter": 91.0065770149231,
+          "bore_diameter": 19.149403274059296,
+          "face_width": 14.310304820537567,
+          "hub_length": 7.5542151927948,
+          "hub_diameter": 45.11745572090149
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees",
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees",
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "outer_diameter",
+        "bore_diameter",
+        "face_width",
+        "hub_diameter",
+        "hub_length",
+        "tooth_count",
+        "tooth_profile",
+        "pressure_angle",
+        "recipe_scale"
+      ],
+      "confidence": 0.9997839331626892,
+      "top_3": [
+        [
+          "spur_gear",
+          0.9997839331626892
+        ],
+        [
+          "stepped_shaft",
+          0.00016967268311418593
+        ],
+        [
+          "bearing",
+          2.47564421442803e-05
+        ]
+      ]
+    },
+    "spur_gear-00061-v04.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+      "input_image_count": 1,
+      "predicted_category": "spur_gear",
+      "category_probabilities": {
+        "spur_gear": 0.9985604882240295,
+        "flange": 0.0005485544097609818,
+        "stepped_shaft": 0.0007427608943544328,
+        "bracket": 2.936774080808391e-06,
+        "bearing": 0.00012322203838266432,
+        "plate_with_holes": 1.8671218640520237e-05,
+        "unknown": 3.3676349175948417e-06
+      },
+      "predicted_subtype": "hubbed",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "manual"
+      ],
+      "scale_mm": 49.25115404896437,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "manual",
+          "scale_mm": 49.25115404896437,
+          "uncertainty_mm": null,
+          "method": "manual_surface_chord",
+          "feature": "surface_chord",
+          "value_mm": 47.677573956207475,
+          "reference_origin": "user_provided",
+          "used_for_scale": true
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 0.9976412057876587,
+        "face_width": 0.1605958491563797,
+        "hub_diameter": 0.4271538555622101,
+        "hub_length": 0.11597418785095215
+      },
+      "discrete_parameters": {
+        "tooth_count": 26
+      },
+      "physical_parameters": {
+        "outer_diameter": 49.134980711842545,
+        "face_width": 7.909530906425102,
+        "hub_diameter": 21.037820342903487,
+        "hub_length": 5.711862591550776
+      },
+      "feature_presence": {
+        "teeth": 0.999997615814209,
+        "gear_face": 0.9999954700469971,
+        "bore": 0.9999974966049194,
+        "hub": 0.9980377554893494,
+        "keyway": 0.010728610679507256,
+        "hole": 0.004107437562197447
+      },
+      "feature_visibility": {
+        "teeth": 0.9975169897079468,
+        "gear_face": 0.04209858924150467,
+        "bore": 0.45140597224235535,
+        "hub": 0.9985148310661316,
+        "keyway": 0.007939852774143219,
+        "hole": 0.01714194379746914
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.9976412057876587,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9985604882240295,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 0.1605958491563797,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9985604882240295,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_diameter",
+          "value": 0.4271538555622101,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9970774572083307,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_length",
+          "value": 0.11597418785095215,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9970774572083307,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_count",
+          "value": 26,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.2186792492866516,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 49.134980711842545,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9985604882240295,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 7.909530906425102,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9985604882240295,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_diameter",
+          "value": 21.037820342903487,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9970774572083307,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_length",
+          "value": 5.711862591550776,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9970774572083307,
+          "uncertainty": null
+        }
+      ],
+      "recipe": null,
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "insufficient_evidence",
+      "recipe_assumptions": [],
+      "reconstruction_diagnostics": [
+        "Image-fused recipe: Unavailable or invalid bore_diameter",
+        "outer_diameter",
+        "face_width",
+        "hub_diameter",
+        "hub_length",
+        "tooth_count"
+      ],
+      "warnings": [],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        }
+      ],
+      "unresolved_features": [
+        "outer_diameter",
+        "face_width",
+        "hub_diameter",
+        "hub_length",
+        "tooth_count"
+      ],
+      "confidence": 0.9985604882240295,
+      "top_3": [
+        [
+          "spur_gear",
+          0.9985604882240295
+        ],
+        [
+          "stepped_shaft",
+          0.0007427608943544328
+        ],
+        [
+          "flange",
+          0.0005485544097609818
+        ]
+      ]
+    },
+    "spur_gear-00061-v05.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+      "input_image_count": 1,
+      "predicted_category": "spur_gear",
+      "category_probabilities": {
+        "spur_gear": 0.9997407793998718,
+        "flange": 0.00023309398966375738,
+        "stepped_shaft": 2.237688204331789e-05,
+        "bracket": 4.039952727907803e-07,
+        "bearing": 6.249484272302652e-07,
+        "plate_with_holes": 1.7363934148306726e-06,
+        "unknown": 9.969147640731535e-07
+      },
+      "predicted_subtype": "hubbed",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "a4"
+      ],
+      "scale_mm": 46.68573793581533,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "a4",
+          "scale_mm": 46.68573793581533,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.2419015073932875,
+              1.805093217730807,
+              -283.4918196562075
+            ],
+            [
+              1.0264768124876695,
+              -1.8573640394680433,
+              254.43813316345793
+            ],
+            [
+              3.898437069531937e-10,
+              -6.93852060686881e-11,
+              1.0
+            ]
+          ],
+          "feature": "outer_diameter",
+          "value_mm": 46.93754883205031,
+          "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet",
+          "method": "a4_oblique_affine",
+          "used_for_scale": true
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0053937435150146,
+        "bore_diameter": 0.21112921833992004,
+        "face_width": 0.16758602857589722,
+        "hub_diameter": 0.44506722688674927,
+        "hub_length": 0.09154735505580902
+      },
+      "discrete_parameters": {
+        "tooth_count": 34
+      },
+      "physical_parameters": {
+        "outer_diameter": 46.93754883205031,
+        "bore_diameter": 9.856723358011044,
+        "face_width": 7.823877411798397,
+        "hub_diameter": 20.77829191825484,
+        "hub_length": 4.273955826852538
+      },
+      "feature_presence": {
+        "teeth": 0.9999998807907104,
+        "gear_face": 0.9999997615814209,
+        "bore": 1.0,
+        "hub": 0.9997232556343079,
+        "keyway": 0.007478875108063221,
+        "hole": 0.0032702225726097822
+      },
+      "feature_visibility": {
+        "teeth": 0.993174135684967,
+        "gear_face": 0.997488260269165,
+        "bore": 0.9790471196174622,
+        "hub": 0.9996888637542725,
+        "keyway": 0.006457267329096794,
+        "hole": 0.008792060427367687
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0053937435150146,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9997407793998718,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.21112921833992004,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9787933304355612,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 0.16758602857589722,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9997407793998718,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_diameter",
+          "value": 0.44506722688674927,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9994297238070686,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_length",
+          "value": 0.09154735505580902,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9994297238070686,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_count",
+          "value": 34,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.1928778737783432,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 46.93754883205031,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "weak-perspective circular diameter parallel to oblique A4 sheet",
+          "confidence": 0.9997407793998718,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 9.856723358011044,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9787933304355612,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 7.823877411798397,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9997407793998718,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_diameter",
+          "value": 20.77829191825484,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9994297238070686,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_length",
+          "value": 4.273955826852538,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9994297238070686,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_profile",
+          "value": "standard_unshifted_full_depth_involute",
+          "units": "1",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Standard unshifted full-depth external spur geometry assumed"
+        },
+        {
+          "version": "1",
+          "parameter": "pressure_angle",
+          "value": 20.0,
+          "units": "deg",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Pressure angle assumed 20 degrees"
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "spur_gear",
+        "subtype": "hubbed",
+        "parameters": {
+          "tooth_count": 34,
+          "outer_diameter": 46.93754883205031,
+          "pressure_angle": 20.0,
+          "module": 1.3038208008902865,
+          "pitch_diameter": 44.32990723026974,
+          "base_diameter": 41.656486704408366,
+          "root_diameter": 41.07035522804402,
+          "bore_diameter": 9.856723358011044,
+          "face_width": 7.823877411798397,
+          "hub_length": 4.273955826852538,
+          "hub_diameter": 20.77829191825484
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees"
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees"
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 30.92361658154633,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.6634010797784169,
+            "major_axis": [
+              -0.9973851724851374,
+              0.072269064659734
+            ],
+            "transverse_extent_px": 29.28551532536764
+          }
+        }
+      ],
+      "unresolved_features": [
+        "bore_diameter",
+        "face_width",
+        "hub_diameter",
+        "hub_length",
+        "tooth_count",
+        "tooth_profile",
+        "pressure_angle"
+      ],
+      "confidence": 0.9997407793998718,
+      "top_3": [
+        [
+          "spur_gear",
+          0.9997407793998718
+        ],
+        [
+          "flange",
+          0.00023309398966375738
+        ],
+        [
+          "stepped_shaft",
+          2.237688204331789e-05
+        ]
+      ]
+    },
+    "spur_gear-00061-v06.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+      "input_image_count": 1,
+      "predicted_category": "spur_gear",
+      "category_probabilities": {
+        "spur_gear": 0.9963799118995667,
+        "flange": 0.0010055165039375424,
+        "stepped_shaft": 7.290254143299535e-05,
+        "bracket": 2.1688296328647994e-05,
+        "bearing": 0.002425553509965539,
+        "plate_with_holes": 8.889011951396242e-05,
+        "unknown": 5.473335477290675e-06
+      },
+      "predicted_subtype": "hubbed",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "manual"
+      ],
+      "scale_mm": 46.00876792656775,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "manual",
+          "scale_mm": 46.00876792656775,
+          "uncertainty_mm": null,
+          "method": "manual_surface_chord",
+          "feature": "surface_chord",
+          "value_mm": 47.31924815934707,
+          "reference_origin": "user_provided",
+          "used_for_scale": true
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0155705213546753,
+        "bore_diameter": 0.23054584860801697,
+        "face_width": 0.12525372207164764,
+        "hub_diameter": 0.44792822003364563,
+        "hub_length": 0.09119360148906708
+      },
+      "discrete_parameters": {
+        "tooth_count": 38
+      },
+      "physical_parameters": {
+        "outer_diameter": 46.725148430070675,
+        "bore_diameter": 10.607130445039875,
+        "face_width": 5.762769430733253,
+        "hub_diameter": 20.608625523288577,
+        "hub_length": 4.19570524729839
+      },
+      "feature_presence": {
+        "teeth": 0.999998927116394,
+        "gear_face": 0.9999985694885254,
+        "bore": 0.9999996423721313,
+        "hub": 0.9981786012649536,
+        "keyway": 0.015026705339550972,
+        "hole": 0.01636137068271637
+      },
+      "feature_visibility": {
+        "teeth": 0.9955641031265259,
+        "gear_face": 0.969032347202301,
+        "bore": 0.9720976948738098,
+        "hub": 0.9979700446128845,
+        "keyway": 0.012559247203171253,
+        "hole": 0.0709051862359047
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0155705213546753,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9963799118995667,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.23054584860801697,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9685786155761384,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 0.12525372207164764,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9963799118995667,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_diameter",
+          "value": 0.44792822003364563,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9943573051297925,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_length",
+          "value": 0.09119360148906708,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9943573051297925,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_count",
+          "value": 38,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.2895946502685547,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 46.725148430070675,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9963799118995667,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 10.607130445039875,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9685786155761384,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 5.762769430733253,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9963799118995667,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_diameter",
+          "value": 20.608625523288577,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9943573051297925,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_length",
+          "value": 4.19570524729839,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9943573051297925,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_profile",
+          "value": "standard_unshifted_full_depth_involute",
+          "units": "1",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Standard unshifted full-depth external spur geometry assumed"
+        },
+        {
+          "version": "1",
+          "parameter": "pressure_angle",
+          "value": 20.0,
+          "units": "deg",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Pressure angle assumed 20 degrees"
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "spur_gear",
+        "subtype": "hubbed",
+        "parameters": {
+          "tooth_count": 38,
+          "outer_diameter": 46.725148430070675,
+          "pressure_angle": 20.0,
+          "module": 1.1681287107517668,
+          "pitch_diameter": 44.38889100856714,
+          "base_diameter": 41.71191332562051,
+          "root_diameter": 41.468569231687724,
+          "bore_diameter": 10.607130445039875,
+          "face_width": 5.762769430733253,
+          "hub_length": 4.19570524729839,
+          "hub_diameter": 20.608625523288577
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees"
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees"
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 195.63175007495974,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.6359737983738903,
+            "major_axis": [
+              -0.9984155197551459,
+              0.056271217438953455
+            ],
+            "transverse_extent_px": 183.38529472445913
+          }
+        }
+      ],
+      "unresolved_features": [
+        "bore_diameter",
+        "face_width",
+        "hub_diameter",
+        "hub_length",
+        "tooth_count",
+        "tooth_profile",
+        "pressure_angle"
+      ],
+      "confidence": 0.9963799118995667,
+      "top_3": [
+        [
+          "spur_gear",
+          0.9963799118995667
+        ],
+        [
+          "bearing",
+          0.002425553509965539
+        ],
+        [
+          "flange",
+          0.0010055165039375424
+        ]
+      ]
+    },
+    "spur_gear-00061-v07.webp": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+      "input_image_count": 1,
+      "predicted_category": "spur_gear",
+      "category_probabilities": {
+        "spur_gear": 0.9993102550506592,
+        "flange": 0.0004990443121641874,
+        "stepped_shaft": 8.984717715065926e-05,
+        "bracket": 2.819972905854229e-06,
+        "bearing": 6.0964561271248385e-05,
+        "plate_with_holes": 3.350661427248269e-05,
+        "unknown": 3.595189355110051e-06
+      },
+      "predicted_subtype": "hubbed",
+      "unknown_rejected": false,
+      "scale_status": "relative",
+      "calibration_mode": [
+        "uncalibrated"
+      ],
+      "scale_mm": null,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.001001238822937,
+        "bore_diameter": 0.21609406173229218,
+        "face_width": 0.10910544544458389,
+        "hub_diameter": 0.4427632987499237,
+        "hub_length": 0.09718716144561768
+      },
+      "discrete_parameters": {
+        "tooth_count": 37
+      },
+      "physical_parameters": {},
+      "feature_presence": {
+        "teeth": 0.9999996423721313,
+        "gear_face": 0.9999994039535522,
+        "bore": 0.9999998807907104,
+        "hub": 0.9992396831512451,
+        "keyway": 0.027926335111260414,
+        "hole": 0.002795939799398184
+      },
+      "feature_visibility": {
+        "teeth": 0.9958767890930176,
+        "gear_face": 0.9931414723396301,
+        "bore": 0.9901277422904968,
+        "hub": 0.999244213104248,
+        "keyway": 0.019786732271313667,
+        "hole": 0.02392142452299595
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.001001238822937,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9993102550506592,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "bore_diameter",
+          "value": 0.21609406173229218,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9894448066810497,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "face_width",
+          "value": 0.10910544544458389,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9993102550506592,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_diameter",
+          "value": 0.4427632987499237,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9985549894551013,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "hub_length",
+          "value": 0.09718716144561768,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9985549894551013,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_count",
+          "value": 37,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.2772897183895111,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "tooth_profile",
+          "value": "standard_unshifted_full_depth_involute",
+          "units": "1",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Standard unshifted full-depth external spur geometry assumed"
+        },
+        {
+          "version": "1",
+          "parameter": "pressure_angle",
+          "value": 20.0,
+          "units": "deg",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Pressure angle assumed 20 degrees"
+        },
+        {
+          "version": "1",
+          "parameter": "recipe_scale",
+          "value": 100.0,
+          "units": "mm",
+          "origin": "assumed",
+          "confidence": 0.0,
+          "uncertainty": null,
+          "provenance": "Relative STEP uses a nominal 100 mm bounding dimension."
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "spur_gear",
+        "subtype": "hubbed",
+        "parameters": {
+          "tooth_count": 37,
+          "outer_diameter": 100.1001238822937,
+          "pressure_angle": 20.0,
+          "module": 2.566669843135736,
+          "pitch_diameter": 94.96678419602223,
+          "base_diameter": 89.23958632876992,
+          "root_diameter": 88.55010958818289,
+          "bore_diameter": 21.609406173229218,
+          "face_width": 10.91054454445839,
+          "hub_length": 9.718716144561768,
+          "hub_diameter": 44.27632987499237
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "recipe_assumptions": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees",
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "reconstruction_diagnostics": [],
+      "warnings": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees",
+        "Relative STEP uses a nominal 100 mm bounding dimension."
+      ],
+      "solver_mode": "analytical",
+      "fallback_recipe": null,
+      "complete_eligible": false,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 190.74981423486682,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.6280461425125841,
+            "major_axis": [
+              -0.9970370993788154,
+              -0.0769221844611706
+            ],
+            "transverse_extent_px": 178.8572030097302
+          }
+        }
+      ],
+      "unresolved_features": [
+        "bore_diameter",
+        "face_width",
+        "hub_diameter",
+        "hub_length",
+        "tooth_count",
+        "tooth_profile",
+        "pressure_angle",
+        "recipe_scale"
+      ],
+      "confidence": 0.9993102550506592,
+      "top_3": [
+        [
+          "spur_gear",
+          0.9993102550506592
+        ],
+        [
+          "flange",
+          0.0004990443121641874
+        ],
+        [
+          "stepped_shaft",
+          8.984717715065926e-05
+        ]
+      ]
+    }
+  },
+  "fused": {
+    "version": "1",
+    "component_id": "input",
+    "model_version": "2.0",
+    "checkpoint_id": "93432a4fee0daf24d5cbfa28b782f69a484e22a78972b7d3db511f0902b6907a",
+    "input_image_count": 8,
+    "predicted_category": "spur_gear",
+    "category_probabilities": {
+      "spur_gear": 0.8751877546310425,
+      "flange": 0.0030956286936998367,
+      "stepped_shaft": 0.004445426631718874,
+      "bracket": 0.04259604215621948,
+      "bearing": 0.007927254773676395,
+      "plate_with_holes": 0.056504249572753906,
+      "unknown": 0.010243621654808521
+    },
+    "predicted_subtype": "hubbed",
+    "unknown_rejected": false,
+    "scale_status": "calibrated",
+    "calibration_mode": [
+      "a4",
+      "manual",
+      "uncalibrated"
+    ],
+    "scale_mm": 49.25115404896437,
+    "scale_observations": [
+      {
+        "view": 0,
+        "scenario": "a4",
+        "scale_mm": null,
+        "uncertainty_mm": null,
+        "image_to_paper_mm": [
+          [
+            1.5047667878463156,
+            0.19374982304214433,
+            -111.56087023343687
+          ],
+          [
+            0.19374980155165897,
+            -1.5047667458701866,
+            315.65466017979816
+          ],
+          [
+            -1.6862953180016638e-10,
+            -1.8969074775799227e-10,
+            1.0
+          ]
+        ],
+        "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+      },
+      {
+        "view": 2,
+        "scenario": "manual",
+        "scale_mm": 49.54631142872266,
+        "uncertainty_mm": null,
+        "method": "manual_surface_chord",
+        "feature": "surface_chord",
+        "value_mm": 47.677573956204235,
+        "reference_origin": "user_provided",
+        "used_for_scale": true
+      },
+      {
+        "view": 3,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      },
+      {
+        "view": 4,
+        "scenario": "manual",
+        "scale_mm": 49.25115404896437,
+        "uncertainty_mm": null,
+        "method": "manual_surface_chord",
+        "feature": "surface_chord",
+        "value_mm": 47.677573956207475,
+        "reference_origin": "user_provided",
+        "used_for_scale": true
+      },
+      {
+        "view": 5,
+        "scenario": "a4",
+        "scale_mm": 46.68573793581533,
+        "uncertainty_mm": null,
+        "image_to_paper_mm": [
+          [
+            1.2419015073932875,
+            1.805093217730807,
+            -283.4918196562075
+          ],
+          [
+            1.0264768124876695,
+            -1.8573640394680433,
+            254.43813316345793
+          ],
+          [
+            3.898437069531937e-10,
+            -6.93852060686881e-11,
+            1.0
+          ]
+        ],
+        "feature": "outer_diameter",
+        "value_mm": 46.93754883205031,
+        "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet",
+        "method": "a4_oblique_affine",
+        "used_for_scale": false
+      },
+      {
+        "view": 6,
+        "scenario": "manual",
+        "scale_mm": 46.00876792656775,
+        "uncertainty_mm": null,
+        "method": "manual_surface_chord",
+        "feature": "surface_chord",
+        "value_mm": 47.31924815934707,
+        "reference_origin": "user_provided",
+        "used_for_scale": true
+      },
+      {
+        "view": 7,
+        "scenario": "uncalibrated",
+        "scale_mm": null,
+        "uncertainty_mm": null
+      }
+    ],
+    "ratio_parameters": {
+      "outer_diameter": 1.0053937435150146,
+      "bore_diameter": 0.3019535914345834,
+      "face_width": 0.1605958491563797,
+      "hub_diameter": 0.44506722688674927,
+      "hub_length": 0.09718716144561768
+    },
+    "discrete_parameters": {
+      "tooth_count": 37
+    },
+    "physical_parameters": {
+      "outer_diameter": 49.51680214172296,
+      "bore_diameter": 14.871562847382716,
+      "face_width": 7.909530906425102,
+      "hub_diameter": 21.920074553544666,
+      "hub_length": 4.786579859939687
+    },
+    "feature_presence": {
+      "teeth": 0.9999987483024597,
+      "gear_face": 0.9999979734420776,
+      "bore": 0.9999980926513672,
+      "hub": 0.8720577359199524,
+      "keyway": 0.025690533220767975,
+      "hole": 0.008177920244634151
+    },
+    "feature_visibility": {
+      "teeth": 0.9507508873939514,
+      "gear_face": 0.609786868095398,
+      "bore": 0.6724081039428711,
+      "hub": 0.8722189664840698,
+      "keyway": 0.019692355766892433,
+      "hole": 0.02081756480038166
+    },
+    "estimates": [
+      {
+        "version": "1",
+        "parameter": "outer_diameter",
+        "value": 1.0053937435150146,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.8684550242907169,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "bore_diameter",
+        "value": 0.3019535914345834,
+        "units": "1",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations",
+        "confidence": 0.8249111090469996,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "face_width",
+        "value": 0.1605958491563797,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.8691125023041903,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "hub_diameter",
+        "value": 0.44506722688674927,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.7587215954179478,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "hub_length",
+        "value": 0.09718716144561768,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.7588074011694184,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "tooth_count",
+        "value": 37,
+        "units": "1",
+        "origin": "model_predicted",
+        "provenance": "Phase 2B fused prediction",
+        "confidence": 0.1400892287492752,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "outer_diameter",
+        "value": 49.51680214172296,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Phase 2B fused prediction scaled by reference",
+        "confidence": 0.8684550242907169,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "bore_diameter",
+        "value": 14.871562847382716,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Image observations scaled by reference",
+        "confidence": 0.8249111090469996,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "face_width",
+        "value": 7.909530906425102,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Phase 2B fused prediction scaled by reference",
+        "confidence": 0.8691125023041903,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "hub_diameter",
+        "value": 21.920074553544666,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Phase 2B fused prediction scaled by reference",
+        "confidence": 0.7587215954179478,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "hub_length",
+        "value": 4.786579859939687,
+        "units": "mm",
+        "origin": "geometrically_derived",
+        "provenance": "Phase 2B fused prediction scaled by reference",
+        "confidence": 0.7588074011694184,
+        "uncertainty": null
+      },
+      {
+        "version": "1",
+        "parameter": "tooth_profile",
+        "value": "standard_unshifted_full_depth_involute",
+        "units": "1",
+        "origin": "assumed",
+        "confidence": 0.0,
+        "uncertainty": null,
+        "provenance": "Standard unshifted full-depth external spur geometry assumed"
+      },
+      {
+        "version": "1",
+        "parameter": "pressure_angle",
+        "value": 20.0,
+        "units": "deg",
+        "origin": "assumed",
+        "confidence": 0.0,
+        "uncertainty": null,
+        "provenance": "Pressure angle assumed 20 degrees"
+      }
+    ],
+    "recipe": {
+      "version": "1",
+      "category": "spur_gear",
+      "subtype": "hubbed",
+      "parameters": {
+        "tooth_count": 37,
+        "outer_diameter": 49.51680214172296,
+        "pressure_angle": 20.0,
+        "module": 1.269661593377512,
+        "pitch_diameter": 46.97747895496794,
+        "base_diameter": 44.14439031710869,
+        "root_diameter": 43.80332497152416,
+        "bore_diameter": 14.871562847382716,
+        "face_width": 7.909530906425102,
+        "hub_length": 4.786579859939687,
+        "hub_diameter": 21.920074553544666
+      }
+    },
+    "status": "partial",
+    "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+    "reconstruction_status": "approximate",
+    "recipe_assumptions": [
+      "Standard unshifted full-depth external spur geometry assumed",
+      "Pressure angle assumed 20 degrees"
+    ],
+    "reconstruction_diagnostics": [],
+    "warnings": [
+      "View categories disagree with the fused decision.",
+      "Standard unshifted full-depth external spur geometry assumed",
+      "Pressure angle assumed 20 degrees"
+    ],
+    "solver_mode": "analytical",
+    "fallback_recipe": null,
+    "complete_eligible": false,
+    "observations": [
+      {
+        "view": 0,
+        "anchor": "outer_diameter",
+        "pixels": 30.24659288554604,
+        "ratios": {
+          "bore_diameter": 0.30033366865692457
+        },
+        "counts": {},
+        "details": {
+          "face_aspect": 1.0,
+          "major_axis": [
+            1.0,
+            0.0
+          ],
+          "transverse_extent_px": 31.0
+        }
+      },
+      {
+        "view": 2,
+        "anchor": null,
+        "pixels": null,
+        "ratios": {},
+        "counts": {},
+        "details": {}
+      },
+      {
+        "view": 3,
+        "anchor": null,
+        "pixels": null,
+        "ratios": {},
+        "counts": {},
+        "details": {}
+      },
+      {
+        "view": 4,
+        "anchor": null,
+        "pixels": null,
+        "ratios": {},
+        "counts": {},
+        "details": {}
+      },
+      {
+        "view": 5,
+        "anchor": "outer_diameter",
+        "pixels": 30.92361658154633,
+        "ratios": {},
+        "counts": {},
+        "details": {
+          "face_aspect": 0.6634010797784169,
+          "major_axis": [
+            -0.9973851724851374,
+            0.072269064659734
+          ],
+          "transverse_extent_px": 29.28551532536764
+        }
+      },
+      {
+        "view": 6,
+        "anchor": "outer_diameter",
+        "pixels": 195.63175007495974,
+        "ratios": {},
+        "counts": {},
+        "details": {
+          "face_aspect": 0.6359737983738903,
+          "major_axis": [
+            -0.9984155197551459,
+            0.056271217438953455
+          ],
+          "transverse_extent_px": 183.38529472445913
+        }
+      },
+      {
+        "view": 7,
+        "anchor": "outer_diameter",
+        "pixels": 190.74981423486682,
+        "ratios": {},
+        "counts": {},
+        "details": {
+          "face_aspect": 0.6280461425125841,
+          "major_axis": [
+            -0.9970370993788154,
+            -0.0769221844611706
+          ],
+          "transverse_extent_px": 178.8572030097302
+        }
+      }
+    ],
+    "unresolved_features": [
+      "face_width",
+      "hub_diameter",
+      "hub_length",
+      "tooth_count",
+      "tooth_profile",
+      "pressure_angle"
+    ],
+    "confidence": 0.8751877546310425,
+    "top_3": [
+      [
+        "spur_gear",
+        0.8751877546310425
+      ],
+      [
+        "plate_with_holes",
+        0.056504249572753906
+      ],
+      [
+        "bracket",
+        0.04259604215621948
+      ]
+    ],
+    "exported_recipe": {
+      "version": "1",
+      "category": "spur_gear",
+      "subtype": "hubbed",
+      "parameters": {
+        "tooth_count": 37,
+        "outer_diameter": 49.51680214172296,
+        "pressure_angle": 20.0,
+        "module": 1.269661593377512,
+        "pitch_diameter": 46.97747895496794,
+        "base_diameter": 44.14439031710869,
+        "root_diameter": 43.80332497152416,
+        "bore_diameter": 14.871562847382716,
+        "face_width": 7.909530906425102,
+        "hub_length": 4.786579859939687,
+        "hub_diameter": 21.920074553544666
+      }
+    },
+    "export_metadata": {
+      "reconstruction_status": "approximate",
+      "assumptions": [
+        "Standard unshifted full-depth external spur geometry assumed",
+        "Pressure angle assumed 20 degrees"
+      ],
+      "scale_status": "calibrated",
+      "solid_count": 1
+    }
+  }
+}
