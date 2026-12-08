@@ -1,0 +1,2707 @@
+[
+  {
+    "truth": "bearing",
+    "prediction": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 8,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 0.003765251487493515,
+        "flange": 0.10990813374519348,
+        "stepped_shaft": 0.008993951603770256,
+        "bracket": 0.029334476217627525,
+        "bearing": 0.7744941711425781,
+        "plate_with_holes": 0.06633158773183823,
+        "unknown": 0.007172420620918274
+      },
+      "predicted_subtype": "shielded",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "a4",
+        "manual",
+        "uncalibrated"
+      ],
+      "scale_mm": 84.01657764403168,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "a4",
+          "scale_mm": null,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.2908926459643617,
+              0.004367916965444413,
+              -60.145712241771044
+            ],
+            [
+              0.004367976036546359,
+              -1.290892571990015,
+              312.5318906614569
+            ],
+            [
+              2.0315034614160399e-10,
+              1.0329948430325232e-10,
+              1.0
+            ]
+          ],
+          "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+        },
+        {
+          "view": 1,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 3,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 4,
+          "scenario": "manual",
+          "scale_mm": 85.8422695851758,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 83.80180100821103,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 5,
+          "scenario": "a4",
+          "scale_mm": 82.19088570288756,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.3507906695279275,
+              1.8760815583811266,
+              -306.42621144180583
+            ],
+            [
+              0.8372649276396857,
+              -2.1855265436226397,
+              320.4033531787289
+            ],
+            [
+              2.2678715669115594e-10,
+              -6.91662608399591e-10,
+              1.0
+            ]
+          ],
+          "feature": "outer_diameter",
+          "value_mm": 81.59479022491577,
+          "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet"
+        },
+        {
+          "view": 7,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 0.99274742603302,
+        "inner_diameter": 0.520264441695634,
+        "width": 0.26490747928619385
+      },
+      "discrete_parameters": {},
+      "physical_parameters": {
+        "outer_diameter": 83.40724120021582,
+        "inner_diameter": 43.71083786115003,
+        "width": 22.25661980193322
+      },
+      "feature_presence": {
+        "inner_ring": 0.9999975562095642,
+        "outer_ring": 0.9999995231628418,
+        "ball": 0.9999873042106628,
+        "shield": 0.6713437438011169
+      },
+      "feature_visibility": {
+        "inner_ring": 0.7180628180503845,
+        "outer_ring": 0.9999994039535522,
+        "ball": 0.3182418644428253,
+        "shield": 0.6598855257034302
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.99274742603302,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.7738433983023972,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 0.520264441695634,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": 0.007308239054373559
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.26490747928619385,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.7706674113647776,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 83.40724120021582,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.7738433983023972,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 43.71083786115003,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 22.25661980193322,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.7706674113647776,
+          "uncertainty": null
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "bearing",
+        "subtype": "exterior_only",
+        "parameters": {
+          "inner_diameter": 43.71083786115003,
+          "outer_diameter": 83.40724120021582,
+          "width": 22.25661980193322
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "exterior_only",
+      "warnings": [
+        "View categories disagree with the fused decision."
+      ],
+      "solver_mode": "analytical",
+      "neural_fallback_recipe": null,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 62.608367919921875,
+          "ratios": {
+            "inner_diameter": 0.5314268936039124
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 0.9993350153128048,
+            "major_axis": [
+              -0.9914716413803258,
+              0.13032261637414466
+            ],
+            "transverse_extent_px": 63.24464910520538
+          }
+        },
+        {
+          "view": 1,
+          "anchor": "outer_diameter",
+          "pixels": 209.1821746826172,
+          "ratios": {
+            "inner_diameter": 0.5167036339656034
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 0.9998257344483313,
+            "major_axis": [
+              -0.7744578493225956,
+              -0.632625512940017
+            ],
+            "transverse_extent_px": 209.9503256514576
+          }
+        },
+        {
+          "view": 3,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 4,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 5,
+          "anchor": "outer_diameter",
+          "pixels": 54.32622528076172,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7126483028859597,
+            "major_axis": [
+              -0.9921409882006446,
+              0.12512497565333777
+            ],
+            "transverse_extent_px": 52.22581508172625
+          }
+        },
+        {
+          "view": 7,
+          "anchor": "outer_diameter",
+          "pixels": 188.40347290039062,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.6292944316975252,
+            "major_axis": [
+              -0.9886209598444764,
+              0.1504280484357425
+            ],
+            "transverse_extent_px": 179.64917939398035
+          }
+        }
+      ],
+      "unresolved_features": [
+        "Internal bearing assembly",
+        "width"
+      ]
+    }
+  },
+  {
+    "truth": "bearing",
+    "prediction": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 8,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 0.00024433061480522156,
+        "flange": 0.019678445532917976,
+        "stepped_shaft": 0.0022458017338067293,
+        "bracket": 0.00021802503033541143,
+        "bearing": 0.9724540710449219,
+        "plate_with_holes": 0.0036075101234018803,
+        "unknown": 0.0015517224092036486
+      },
+      "predicted_subtype": "open",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "a4",
+        "manual",
+        "uncalibrated"
+      ],
+      "scale_mm": 54.08515245382689,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "a4",
+          "scale_mm": null,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.393965188102312,
+              0.010709952775426995,
+              -74.09606886437498
+            ],
+            [
+              0.01071005050810147,
+              -1.3939651194115155,
+              324.8650299160706
+            ],
+            [
+              4.1593984957605145e-10,
+              6.391772263308422e-12,
+              1.0
+            ]
+          ],
+          "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+        },
+        {
+          "view": 1,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 2,
+          "scenario": "manual",
+          "scale_mm": 54.222469830685576,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 52.142127468736234,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 3,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 4,
+          "scenario": "manual",
+          "scale_mm": 53.947835076968204,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 53.093922295051975,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 5,
+          "scenario": "a4",
+          "scale_mm": 51.70421754291104,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.4653719554603946,
+              1.9781031941737095,
+              -334.04305265057445
+            ],
+            [
+              0.7547187426119876,
+              -2.4059886200965956,
+              359.03693421137086
+            ],
+            [
+              7.221512222347396e-10,
+              7.292097436066826e-10,
+              1.0
+            ]
+          ],
+          "feature": "outer_diameter",
+          "value_mm": 51.52190990063186,
+          "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet"
+        },
+        {
+          "view": 6,
+          "scenario": "manual",
+          "scale_mm": 54.327645330743294,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 52.53785143307713,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 7,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 0.996474027633667,
+        "inner_diameter": 0.5113763194340085,
+        "width": 0.2352693871740594,
+        "inner_ring_od": 0.6244113445281982,
+        "outer_ring_id": 0.8541579842567444,
+        "rolling_element_diameter": 0.12817522883415222,
+        "pitch_diameter": 0.7447455001909027
+      },
+      "discrete_parameters": {
+        "rolling_element_count": 12
+      },
+      "physical_parameters": {
+        "outer_diameter": 53.89444970084579,
+        "inner_diameter": 27.657866197865232,
+        "width": 12.724580673027429,
+        "inner_ring_od": 33.77138276270663,
+        "outer_ring_id": 46.19726479817949,
+        "rolling_element_diameter": 6.932376792299271,
+        "pitch_diameter": 40.27967391712654
+      },
+      "feature_presence": {
+        "inner_ring": 0.9999961853027344,
+        "outer_ring": 0.9999988675117493,
+        "ball": 0.9999872446060181,
+        "shield": 0.02892128750681877
+      },
+      "feature_visibility": {
+        "inner_ring": 0.7313635349273682,
+        "outer_ring": 0.9999988079071045,
+        "ball": 0.6420373916625977,
+        "shield": 0.018234724178910255
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.996474027633667,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9636802535433625,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 0.5113763194340085,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.9782759370367128,
+          "uncertainty": 0.006485122332829068
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.2352693871740594,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.9645342213709187,
+          "uncertainty": 0.0038607267283262744
+        },
+        {
+          "version": "1",
+          "parameter": "inner_ring_od",
+          "value": 0.6244113445281982,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.6972479807001275,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_ring_id",
+          "value": 0.8541579842567444,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9596874370683139,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_diameter",
+          "value": 0.12817522883415222,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.6223756854262552,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_diameter",
+          "value": 0.7447455001909027,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_count",
+          "value": 12,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 53.89444970084579,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9636802535433625,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 27.657866197865232,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.9782759370367128,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 12.724580673027429,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.9645342213709187,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_ring_od",
+          "value": 33.77138276270663,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.6972479807001275,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_ring_id",
+          "value": 46.19726479817949,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9596874370683139,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_diameter",
+          "value": 6.932376792299271,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.6223756854262552,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_diameter",
+          "value": 40.27967391712654,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "bearing",
+        "subtype": "open",
+        "parameters": {
+          "inner_diameter": 27.657866197865232,
+          "inner_ring_od": 33.77138276270663,
+          "outer_ring_id": 46.19726479817949,
+          "outer_diameter": 53.89444970084579,
+          "width": 12.724580673027429,
+          "rolling_element_diameter": 6.932376792299271,
+          "pitch_diameter": 40.27967391712654,
+          "rolling_element_count": 12,
+          "shield_present": false
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "warnings": [],
+      "solver_mode": "analytical",
+      "neural_fallback_recipe": null,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 37.02648162841797,
+          "ratios": {
+            "inner_diameter": 0.519693867984303
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 0.9909494584428415,
+            "major_axis": [
+              -0.9291526284076284,
+              0.36969635259655415
+            ],
+            "transverse_extent_px": 37.51615450123672
+          }
+        },
+        {
+          "view": 1,
+          "anchor": "outer_diameter",
+          "pixels": 213.8031005859375,
+          "ratios": {
+            "inner_diameter": 0.506677728771464,
+            "pitch_diameter": 0.7473807440415225
+          },
+          "counts": {
+            "rolling_element_count": 12
+          },
+          "details": {
+            "face_aspect": 0.9993121511868568,
+            "major_axis": [
+              -0.3960371348814746,
+              -0.9182344949929035
+            ],
+            "transverse_extent_px": 216.39182096851314
+          }
+        },
+        {
+          "view": 2,
+          "anchor": "outer_diameter",
+          "pixels": 211.0,
+          "ratios": {
+            "width": 0.23222748815165878
+          },
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 3,
+          "anchor": "outer_diameter",
+          "pixels": 220.5915069580078,
+          "ratios": {
+            "width": 0.23997626357633164
+          },
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 4,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 5,
+          "anchor": "outer_diameter",
+          "pixels": 33.53078079223633,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.6755015675389905,
+            "major_axis": [
+              -0.9904610447907319,
+              0.13779302867725837
+            ],
+            "transverse_extent_px": 32.245925548012465
+          }
+        },
+        {
+          "view": 6,
+          "anchor": "outer_diameter",
+          "pixels": 197.41578674316406,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7620377310248286,
+            "major_axis": [
+              -0.9978917339622814,
+              0.06490059544989826
+            ],
+            "transverse_extent_px": 191.98461649345742
+          }
+        },
+        {
+          "view": 7,
+          "anchor": "outer_diameter",
+          "pixels": 197.58152770996094,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.9543525710644534,
+            "major_axis": [
+              -0.9927004699038138,
+              -0.12060587486829681
+            ],
+            "transverse_extent_px": 198.81835119249533
+          }
+        }
+      ],
+      "unresolved_features": [
+        "inner_ring_od",
+        "outer_ring_id",
+        "rolling_element_diameter"
+      ]
+    }
+  },
+  {
+    "truth": "bearing",
+    "prediction": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 8,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 2.9031873054918833e-05,
+        "flange": 0.022534092888236046,
+        "stepped_shaft": 0.0008210418163798749,
+        "bracket": 5.568243796005845e-05,
+        "bearing": 0.9676140546798706,
+        "plate_with_holes": 0.0029228534549474716,
+        "unknown": 0.006023176480084658
+      },
+      "predicted_subtype": "shielded",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "a4",
+        "manual",
+        "uncalibrated"
+      ],
+      "scale_mm": 72.6808145323661,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "a4",
+          "scale_mm": null,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.3669846592271804,
+              -0.143070610890334,
+              -51.049037562280205
+            ],
+            [
+              -0.14307050048130338,
+              -1.366984690431734,
+              341.03204145140376
+            ],
+            [
+              3.3911683585734223e-10,
+              -7.17711054238476e-11,
+              1.0
+            ]
+          ],
+          "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+        },
+        {
+          "view": 1,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 2,
+          "scenario": "manual",
+          "scale_mm": 72.84097156463713,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 74.01414026011221,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 3,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 4,
+          "scenario": "manual",
+          "scale_mm": 76.96061263582773,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 75.35872221388095,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 5,
+          "scenario": "a4",
+          "scale_mm": 72.44619327733784,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              0.848145426085161,
+              2.1105117078063604,
+              -272.22876137284794
+            ],
+            [
+              1.382221180194636,
+              -1.8262509771660826,
+              205.11381287300586
+            ],
+            [
+              1.1943564203460544e-10,
+              1.1103312999826164e-09,
+              1.0
+            ]
+          ],
+          "feature": "outer_diameter",
+          "value_mm": 73.30523334681105,
+          "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet"
+        },
+        {
+          "view": 6,
+          "scenario": "manual",
+          "scale_mm": 72.52065750009507,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 72.73969931240528,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 7,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0118576288223267,
+        "inner_diameter": 0.5523237631676554,
+        "width": 0.2533067158390565
+      },
+      "discrete_parameters": {},
+      "physical_parameters": {
+        "outer_diameter": 73.54263665359527,
+        "inner_diameter": 40.14334099260686,
+        "width": 18.410538433701227
+      },
+      "feature_presence": {
+        "inner_ring": 0.9999973177909851,
+        "outer_ring": 0.9999995827674866,
+        "ball": 0.9999832510948181,
+        "shield": 0.657650887966156
+      },
+      "feature_visibility": {
+        "inner_ring": 0.6821866631507874,
+        "outer_ring": 0.999999463558197,
+        "ball": 0.21826709806919098,
+        "shield": 0.6509831547737122
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0118576288223267,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9631195355773593,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 0.5523237631676554,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": 0.00986023205327346
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.2533067158390565,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.961967976828676,
+          "uncertainty": 0.0004781226906045203
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 73.54263665359527,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9631195355773593,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 40.14334099260686,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 18.410538433701227,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.961967976828676,
+          "uncertainty": null
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "bearing",
+        "subtype": "exterior_only",
+        "parameters": {
+          "inner_diameter": 40.14334099260686,
+          "outer_diameter": 73.54263665359527,
+          "width": 18.410538433701227
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "exterior_only",
+      "warnings": [],
+      "solver_mode": "analytical",
+      "neural_fallback_recipe": null,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 52.576332092285156,
+          "ratios": {
+            "inner_diameter": 0.555595944733094
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 1.0,
+            "major_axis": [
+              1.0,
+              0.0
+            ],
+            "transverse_extent_px": 53.0
+          }
+        },
+        {
+          "view": 1,
+          "anchor": "outer_diameter",
+          "pixels": 220.34283447265625,
+          "ratios": {
+            "inner_diameter": 0.5361065782996967
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 0.9998271514588112,
+            "major_axis": [
+              -0.7760424768079033,
+              0.6306806435826732
+            ],
+            "transverse_extent_px": 221.91995794575882
+          }
+        },
+        {
+          "view": 2,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 3,
+          "anchor": "outer_diameter",
+          "pixels": 223.3014373779297,
+          "ratios": {
+            "width": 0.2498657775034144
+          },
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 4,
+          "anchor": "outer_diameter",
+          "pixels": 222.7467498779297,
+          "ratios": {
+            "width": 0.2508108169575538
+          },
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 5,
+          "anchor": "outer_diameter",
+          "pixels": 47.83714294433594,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7409693769327811,
+            "major_axis": [
+              -0.9903274845352408,
+              -0.1387496788252226
+            ],
+            "transverse_extent_px": 46.11006300392198
+          }
+        },
+        {
+          "view": 6,
+          "anchor": "outer_diameter",
+          "pixels": 196.88804626464844,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7245639181741351,
+            "major_axis": [
+              -0.9976072629301721,
+              -0.06913572845476142
+            ],
+            "transverse_extent_px": 191.0269373188462
+          }
+        },
+        {
+          "view": 7,
+          "anchor": "outer_diameter",
+          "pixels": 184.45574951171875,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7285977440362288,
+            "major_axis": [
+              -0.9892444361527446,
+              0.14627182073399667
+            ],
+            "transverse_extent_px": 181.35129518161244
+          }
+        }
+      ],
+      "unresolved_features": [
+        "Internal bearing assembly"
+      ]
+    }
+  },
+  {
+    "truth": "bearing",
+    "prediction": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 8,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 0.005014179740101099,
+        "flange": 0.06077468767762184,
+        "stepped_shaft": 0.0016613636398687959,
+        "bracket": 0.0002919148828368634,
+        "bearing": 0.9156714677810669,
+        "plate_with_holes": 0.006838877685368061,
+        "unknown": 0.009747456759214401
+      },
+      "predicted_subtype": "open",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "a4",
+        "manual",
+        "uncalibrated"
+      ],
+      "scale_mm": 76.18545420931913,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "a4",
+          "scale_mm": null,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.4504651588219128,
+              -0.1643095542446198,
+              -58.984833793009976
+            ],
+            [
+              -0.1643095837123226,
+              -1.4504651220188851,
+              354.3837735564737
+            ],
+            [
+              -5.2064180950632545e-12,
+              2.68626880393431e-10,
+              1.0
+            ]
+          ],
+          "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+        },
+        {
+          "view": 1,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 2,
+          "scenario": "manual",
+          "scale_mm": 78.06073704053017,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 75.73449467846726,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 3,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 4,
+          "scenario": "manual",
+          "scale_mm": 79.3708834256545,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 76.52838550481529,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 5,
+          "scenario": "a4",
+          "scale_mm": 74.3101713781081,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.1543384179884475,
+              1.8200476539784936,
+              -274.2342198823025
+            ],
+            [
+              1.123855275531586,
+              -2.1417287517792825,
+              278.27887283836327
+            ],
+            [
+              -2.1193484937170143e-10,
+              5.159848527537366e-10,
+              1.0
+            ]
+          ],
+          "feature": "outer_diameter",
+          "value_mm": 74.29114340015035,
+          "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet"
+        },
+        {
+          "view": 6,
+          "scenario": "manual",
+          "scale_mm": 74.01177829499625,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 73.22173688627429,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 7,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 0.9997439384460449,
+        "inner_diameter": 0.47271339508456384,
+        "width": 0.2606731563093292,
+        "inner_ring_od": 0.6072369239915107,
+        "outer_ring_id": 0.8515375148188659,
+        "rolling_element_diameter": 0.1259823888540268,
+        "pitch_diameter": 0.7259233266852385
+      },
+      "discrete_parameters": {
+        "rolling_element_count": 7
+      },
+      "physical_parameters": {
+        "outer_diameter": 76.16594604352552,
+        "inner_diameter": 36.01388471534682,
+        "width": 19.859502813603086,
+        "inner_ring_od": 46.26262086696305,
+        "outer_ring_id": 64.87477234275012,
+        "rolling_element_diameter": 9.598025517219096,
+        "pitch_diameter": 55.30479836465485
+      },
+      "feature_presence": {
+        "inner_ring": 0.9999929666519165,
+        "outer_ring": 0.9999977946281433,
+        "ball": 0.999975323677063,
+        "shield": 0.009097391739487648
+      },
+      "feature_visibility": {
+        "inner_ring": 0.7018023729324341,
+        "outer_ring": 0.9999976754188538,
+        "ball": 0.6819380521774292,
+        "shield": 0.005333132576197386
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 0.9997439384460449,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.9002058545189257,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 0.47271339508456384,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.9656221482918743,
+          "uncertainty": 0.015558960941485948
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.2606731563093292,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.9090481051297777,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_ring_od",
+          "value": 0.6072369239915107,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_ring_id",
+          "value": 0.8515375148188659,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_diameter",
+          "value": 0.1259823888540268,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.6228628681434507,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_diameter",
+          "value": 0.7259233266852385,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_count",
+          "value": 7,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 76.16594604352552,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.9002058545189257,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 36.01388471534682,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.9656221482918743,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 19.859502813603086,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.9090481051297777,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_ring_od",
+          "value": 46.26262086696305,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_ring_id",
+          "value": 64.87477234275012,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_diameter",
+          "value": 9.598025517219096,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.6228628681434507,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_diameter",
+          "value": 55.30479836465485,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "bearing",
+        "subtype": "open",
+        "parameters": {
+          "inner_diameter": 36.01388471534682,
+          "inner_ring_od": 46.26262086696305,
+          "outer_ring_id": 64.87477234275012,
+          "outer_diameter": 76.16594604352552,
+          "width": 19.859502813603086,
+          "rolling_element_diameter": 9.598025517219096,
+          "pitch_diameter": 55.30479836465485,
+          "rolling_element_count": 7,
+          "shield_present": false
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "warnings": [],
+      "solver_mode": "analytical",
+      "neural_fallback_recipe": null,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 49.95384216308594,
+          "ratios": {
+            "inner_diameter": 0.4883974158272942
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 1.0,
+            "major_axis": [
+              1.0,
+              0.0
+            ],
+            "transverse_extent_px": 49.0
+          }
+        },
+        {
+          "view": 1,
+          "anchor": "outer_diameter",
+          "pixels": 217.31747436523438,
+          "ratios": {
+            "inner_diameter": 0.45727152380004155,
+            "inner_ring_od": 0.6073924538471034,
+            "outer_ring_id": 0.8517556166856644,
+            "pitch_diameter": 0.7261092553495044
+          },
+          "counts": {
+            "rolling_element_count": 7
+          },
+          "details": {
+            "face_aspect": 0.9972125634684392,
+            "major_axis": [
+              -0.11004177554302681,
+              0.9939269629280303
+            ],
+            "transverse_extent_px": 217.87588450016153
+          }
+        },
+        {
+          "view": 2,
+          "anchor": "outer_diameter",
+          "pixels": 211.15426635742188,
+          "ratios": {
+            "width": 0.260739921778878
+          },
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 3,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 4,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 5,
+          "anchor": "outer_diameter",
+          "pixels": 48.04319763183594,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.750054469362016,
+            "major_axis": [
+              -0.9983254158738543,
+              -0.05784776590583122
+            ],
+            "transverse_extent_px": 46.27005572563229
+          }
+        },
+        {
+          "view": 6,
+          "anchor": "outer_diameter",
+          "pixels": 191.0075225830078,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7588613525193465,
+            "major_axis": [
+              -0.9941886160527272,
+              -0.1076521978928571
+            ],
+            "transverse_extent_px": 186.61619891707596
+          }
+        },
+        {
+          "view": 7,
+          "anchor": "outer_diameter",
+          "pixels": 193.1151123046875,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.9570732187567754,
+            "major_axis": [
+              -0.998995701107593,
+              0.044806128694061274
+            ],
+            "transverse_extent_px": 194.1636150444255
+          }
+        }
+      ],
+      "unresolved_features": [
+        "rolling_element_diameter"
+      ]
+    }
+  },
+  {
+    "truth": "bearing",
+    "prediction": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 8,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 0.00037895963760092854,
+        "flange": 0.03615594655275345,
+        "stepped_shaft": 0.000955926370806992,
+        "bracket": 0.004899853840470314,
+        "bearing": 0.8030218482017517,
+        "plate_with_holes": 0.0916622206568718,
+        "unknown": 0.06292524933815002
+      },
+      "predicted_subtype": "shielded",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "a4",
+        "manual",
+        "uncalibrated"
+      ],
+      "scale_mm": 52.02565488631626,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "a4",
+          "scale_mm": null,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.3033145422448025,
+              0.013336731125431113,
+              -62.873038191176235
+            ],
+            [
+              0.013336731808977924,
+              -1.3033145108551358,
+              312.9721700586156
+            ],
+            [
+              -2.17178337084145e-11,
+              -2.0829413543066435e-10,
+              1.0
+            ]
+          ],
+          "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+        },
+        {
+          "view": 1,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 3,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 5,
+          "scenario": "a4",
+          "scale_mm": 52.25583592990947,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.2325014230871727,
+              1.9051858250205145,
+              -295.0551280016114
+            ],
+            [
+              0.9813992325784969,
+              -1.9367350413235578,
+              270.30531305039915
+            ],
+            [
+              2.6428405490597553e-10,
+              -5.146350025723431e-10,
+              1.0
+            ]
+          ],
+          "feature": "outer_diameter",
+          "value_mm": 52.40133558370363,
+          "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet"
+        },
+        {
+          "view": 6,
+          "scenario": "manual",
+          "scale_mm": 51.79547384272305,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 52.17055629377141,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 7,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0027843713760376,
+        "inner_diameter": 0.5206575162964315,
+        "width": 0.2661939731028227
+      },
+      "discrete_parameters": {},
+      "physical_parameters": {
+        "outer_diameter": 52.17051363060133,
+        "inner_diameter": 27.08754825680473,
+        "width": 13.848915777464809
+      },
+      "feature_presence": {
+        "inner_ring": 0.9999995827674866,
+        "outer_ring": 0.9999998211860657,
+        "ball": 0.9999978542327881,
+        "shield": 0.8300907611846924
+      },
+      "feature_visibility": {
+        "inner_ring": 0.8398045897483826,
+        "outer_ring": 0.9999998211860657,
+        "ball": 0.34083443880081177,
+        "shield": 0.8266133069992065
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0027843713760376,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.7907948290212495,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 0.5206575162964315,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.9750517113622682,
+          "uncertainty": 0.013080957809977789
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.2661939731028227,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 52.17051363060133,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.7907948290212495,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 27.08754825680473,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.9750517113622682,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 13.848915777464809,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "bearing",
+        "subtype": "exterior_only",
+        "parameters": {
+          "inner_diameter": 27.08754825680473,
+          "outer_diameter": 52.17051363060133,
+          "width": 13.848915777464809
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "exterior_only",
+      "warnings": [
+        "View categories disagree with the fused decision."
+      ],
+      "solver_mode": "analytical",
+      "neural_fallback_recipe": null,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 39.467864990234375,
+          "ratios": {
+            "inner_diameter": 0.5322564744143393
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 1.0,
+            "major_axis": [
+              1.0,
+              0.0
+            ],
+            "transverse_extent_px": 39.0
+          }
+        },
+        {
+          "view": 1,
+          "anchor": "outer_diameter",
+          "pixels": 221.30584716796875,
+          "ratios": {
+            "inner_diameter": 0.5061672010204433
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 0.9998659633881477,
+            "major_axis": [
+              -0.3725656022052002,
+              0.9280058577689456
+            ],
+            "transverse_extent_px": 221.90927703007586
+          }
+        },
+        {
+          "view": 3,
+          "anchor": "outer_diameter",
+          "pixels": 220.23817443847656,
+          "ratios": {
+            "width": 0.26545484822180354
+          },
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 5,
+          "anchor": "outer_diameter",
+          "pixels": 34.68735885620117,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7534371455753786,
+            "major_axis": [
+              -0.996782702587744,
+              0.08015138066105354
+            ],
+            "transverse_extent_px": 33.535040230683975
+          }
+        },
+        {
+          "view": 6,
+          "anchor": "outer_diameter",
+          "pixels": 198.13986206054688,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.6853032361069376,
+            "major_axis": [
+              -0.9951396717230403,
+              0.09847351807953042
+            ],
+            "transverse_extent_px": 189.75544776300663
+          }
+        },
+        {
+          "view": 7,
+          "anchor": "outer_diameter",
+          "pixels": 193.49998474121094,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.9585527885143498,
+            "major_axis": [
+              -0.9906941555238138,
+              -0.13610690728599137
+            ],
+            "transverse_extent_px": 196.10382067839174
+          }
+        }
+      ],
+      "unresolved_features": [
+        "Internal bearing assembly"
+      ]
+    }
+  },
+  {
+    "truth": "bearing",
+    "prediction": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 8,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 0.0016004620119929314,
+        "flange": 0.09180031716823578,
+        "stepped_shaft": 0.0011680531315505505,
+        "bracket": 0.00013813035911880434,
+        "bearing": 0.9021196961402893,
+        "plate_with_holes": 0.0012323870323598385,
+        "unknown": 0.0019409728702157736
+      },
+      "predicted_subtype": "open",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "a4",
+        "manual",
+        "uncalibrated"
+      ],
+      "scale_mm": 77.54783921627134,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "a4",
+          "scale_mm": null,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.3584725357426668,
+              0.1120859232820611,
+              -82.49620009375934
+            ],
+            [
+              0.11208592763176578,
+              -1.3584725069334778,
+              307.4142859237499
+            ],
+            [
+              9.400029275671942e-12,
+              1.1676002404514114e-10,
+              1.0
+            ]
+          ],
+          "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+        },
+        {
+          "view": 1,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 3,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 4,
+          "scenario": "manual",
+          "scale_mm": 79.28545392209865,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 80.19995876785381,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 5,
+          "scenario": "a4",
+          "scale_mm": 77.54783921627134,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.4000972015742201,
+              1.810066867301215,
+              -304.29592864502854
+            ],
+            [
+              0.806457842506118,
+              -2.244626952232845,
+              331.8665647491817
+            ],
+            [
+              1.042454607859574e-10,
+              -6.513964254034086e-10,
+              1.0
+            ]
+          ],
+          "feature": "outer_diameter",
+          "value_mm": 77.77819174407942,
+          "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet"
+        },
+        {
+          "view": 6,
+          "scenario": "manual",
+          "scale_mm": 77.50167188142895,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 77.24569838485516,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 7,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.0029704570770264,
+        "inner_diameter": 0.5295871355814791,
+        "width": 0.24540727551715466,
+        "inner_ring_od": 0.650084993912157,
+        "outer_ring_id": 0.8678745419097037,
+        "rolling_element_diameter": 0.12342409789562225,
+        "pitch_diameter": 0.7557047447816471
+      },
+      "discrete_parameters": {
+        "rolling_element_count": 12
+      },
+      "physical_parameters": {
+        "outer_diameter": 77.77819174407942,
+        "inner_diameter": 41.06833804107823,
+        "width": 19.03080394430751,
+        "inner_ring_od": 50.412686584810686,
+        "outer_ring_id": 67.30179543590884,
+        "rolling_element_diameter": 9.571272099023048,
+        "pitch_diameter": 58.60327004330053
+      },
+      "feature_presence": {
+        "inner_ring": 0.9999980330467224,
+        "outer_ring": 0.999999463558197,
+        "ball": 0.9999912977218628,
+        "shield": 0.020720571279525757
+      },
+      "feature_visibility": {
+        "inner_ring": 0.7261775135993958,
+        "outer_ring": 0.9999994039535522,
+        "ball": 0.7131168246269226,
+        "shield": 0.013628102838993073
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.0029704570770264,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.8898483065694899,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 0.5295871355814791,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.9654059981385706,
+          "uncertainty": 0.01612393129942978
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.24540727551715466,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_ring_od",
+          "value": 0.650084993912157,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_ring_id",
+          "value": 0.8678745419097037,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_diameter",
+          "value": 0.12342409789562225,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.639134157371391,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_diameter",
+          "value": 0.7557047447816471,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_count",
+          "value": 12,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 77.77819174407942,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "weak-perspective circular diameter parallel to oblique A4 sheet",
+          "confidence": 0.8898483065694899,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 41.06833804107823,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.9654059981385706,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 19.03080394430751,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_ring_od",
+          "value": 50.412686584810686,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_ring_id",
+          "value": 67.30179543590884,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_diameter",
+          "value": 9.571272099023048,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.639134157371391,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_diameter",
+          "value": 58.60327004330053,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "bearing",
+        "subtype": "open",
+        "parameters": {
+          "inner_diameter": 41.06833804107823,
+          "inner_ring_od": 50.412686584810686,
+          "outer_ring_id": 67.30179543590884,
+          "outer_diameter": 77.77819174407942,
+          "width": 19.03080394430751,
+          "rolling_element_diameter": 9.571272099023048,
+          "pitch_diameter": 58.60327004330053,
+          "rolling_element_count": 12,
+          "shield_present": false
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "warnings": [
+        "View categories disagree with the fused decision."
+      ],
+      "solver_mode": "analytical",
+      "neural_fallback_recipe": null,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 56.37517166137695,
+          "ratios": {
+            "inner_diameter": 0.5440948564639518
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 0.9986759065401677,
+            "major_axis": [
+              -0.9849152688924814,
+              0.1730373170805973
+            ],
+            "transverse_extent_px": 56.765899545295426
+          }
+        },
+        {
+          "view": 1,
+          "anchor": "outer_diameter",
+          "pixels": 217.78062438964844,
+          "ratios": {
+            "inner_diameter": 0.5119425010567547,
+            "inner_ring_od": 0.6481596634528106,
+            "outer_ring_id": 0.8653041929459867,
+            "pitch_diameter": 0.7534666045737878
+          },
+          "counts": {
+            "rolling_element_count": 12
+          },
+          "details": {
+            "face_aspect": 0.9990378680748414,
+            "major_axis": [
+              -0.9941130002281895,
+              -0.10834824768914246
+            ],
+            "transverse_extent_px": 219.260055681207
+          }
+        },
+        {
+          "view": 3,
+          "anchor": "outer_diameter",
+          "pixels": 210.03671264648438,
+          "ratios": {
+            "width": 0.24468046270510221
+          },
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 4,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 5,
+          "anchor": "outer_diameter",
+          "pixels": 50.91080093383789,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.715810798488022,
+            "major_axis": [
+              -0.9922899807372814,
+              0.12393786398193996
+            ],
+            "transverse_extent_px": 48.99402264807259
+          }
+        },
+        {
+          "view": 6,
+          "anchor": "outer_diameter",
+          "pixels": 199.6123504638672,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7431661327822366,
+            "major_axis": [
+              -0.9999981936739671,
+              0.0019006969255627255
+            ],
+            "transverse_extent_px": 195.00725055412585
+          }
+        },
+        {
+          "view": 7,
+          "anchor": "outer_diameter",
+          "pixels": 203.19403076171875,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7929287703007181,
+            "major_axis": [
+              -0.998582424076991,
+              0.053227270496619815
+            ],
+            "transverse_extent_px": 199.56953871926711
+          }
+        }
+      ],
+      "unresolved_features": [
+        "rolling_element_diameter"
+      ]
+    }
+  },
+  {
+    "truth": "bearing",
+    "prediction": {
+      "version": "1",
+      "component_id": "input",
+      "model_version": "2.0",
+      "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+      "input_image_count": 8,
+      "predicted_category": "bearing",
+      "category_probabilities": {
+        "spur_gear": 0.0002585871843621135,
+        "flange": 0.0973023846745491,
+        "stepped_shaft": 0.0005540139973163605,
+        "bracket": 0.00044538796646520495,
+        "bearing": 0.8900334239006042,
+        "plate_with_holes": 0.010323985479772091,
+        "unknown": 0.0010821468895301223
+      },
+      "predicted_subtype": "open",
+      "unknown_rejected": false,
+      "scale_status": "calibrated",
+      "calibration_mode": [
+        "a4",
+        "manual",
+        "uncalibrated"
+      ],
+      "scale_mm": 73.56146456626574,
+      "scale_observations": [
+        {
+          "view": 0,
+          "scenario": "a4",
+          "scale_mm": null,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.462633102240959,
+              -0.11777547500639793,
+              -66.46935190902141
+            ],
+            [
+              -0.11777540222514275,
+              -1.4626331347544825,
+              350.0020905305494
+            ],
+            [
+              8.785214541213373e-11,
+              -2.810639648060622e-10,
+              1.0
+            ]
+          ],
+          "reason": "Paper-plane coordinates are available. Object height and pose remain unresolved."
+        },
+        {
+          "view": 1,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 3,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        },
+        {
+          "view": 4,
+          "scenario": "manual",
+          "scale_mm": 74.9624881270262,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 75.12746871210076,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 5,
+          "scenario": "a4",
+          "scale_mm": 73.33861592394199,
+          "uncertainty_mm": null,
+          "image_to_paper_mm": [
+            [
+              1.400755212500044,
+              1.4457141308705503,
+              -257.92484357847826
+            ],
+            [
+              0.665930280195571,
+              -2.130844911074677,
+              335.2766096776013
+            ],
+            [
+              -3.4231554123993753e-10,
+              3.710197291856354e-10,
+              1.0
+            ]
+          ],
+          "feature": "outer_diameter",
+          "value_mm": 73.67701745689811,
+          "reference_origin": "weak-perspective circular diameter parallel to oblique A4 sheet"
+        },
+        {
+          "view": 6,
+          "scenario": "manual",
+          "scale_mm": 73.56146456626574,
+          "uncertainty_mm": null,
+          "feature": "surface_chord",
+          "value_mm": 73.00708826835285,
+          "reference_origin": "user_provided"
+        },
+        {
+          "view": 7,
+          "scenario": "uncalibrated",
+          "scale_mm": null,
+          "uncertainty_mm": null
+        }
+      ],
+      "ratio_parameters": {
+        "outer_diameter": 1.004614233970642,
+        "inner_diameter": 0.5135729556739549,
+        "width": 0.22624244725432707,
+        "inner_ring_od": 0.6376586957236903,
+        "outer_ring_id": 0.8645908703597386,
+        "rolling_element_diameter": 0.1236245334148407,
+        "pitch_diameter": 0.7477309903288809
+      },
+      "discrete_parameters": {
+        "rolling_element_count": 10
+      },
+      "physical_parameters": {
+        "outer_diameter": 73.90089437499759,
+        "inner_diameter": 37.779178781001995,
+        "width": 16.64272576708443,
+        "inner_ring_od": 46.90710755084947,
+        "outer_ring_id": 63.60057067428477,
+        "rolling_element_diameter": 9.094001734316938,
+        "pitch_diameter": 55.004186750176764
+      },
+      "feature_presence": {
+        "inner_ring": 0.9999974966049194,
+        "outer_ring": 0.9999994039535522,
+        "ball": 0.999984622001648,
+        "shield": 0.02209489978849888
+      },
+      "feature_visibility": {
+        "inner_ring": 0.7774363160133362,
+        "outer_ring": 0.9999994039535522,
+        "ball": 0.7476815581321716,
+        "shield": 0.012579260393977165
+      },
+      "estimates": [
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 1.004614233970642,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.8792823867977769,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 0.5135729556739549,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.9692269500583963,
+          "uncertainty": 0.016159402631924336
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 0.22624244725432707,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.8827115163738198,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_ring_od",
+          "value": 0.6376586957236903,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_ring_id",
+          "value": 0.8645908703597386,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_diameter",
+          "value": 0.1236245334148407,
+          "units": "1",
+          "origin": "model_predicted",
+          "provenance": "Phase 2B fused prediction",
+          "confidence": 0.6646294145745415,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_diameter",
+          "value": 0.7477309903288809,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_count",
+          "value": 10,
+          "units": "1",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_diameter",
+          "value": 73.90089437499759,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.8792823867977769,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_diameter",
+          "value": 37.779178781001995,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.9692269500583963,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "width",
+          "value": 16.64272576708443,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.8827115163738198,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "inner_ring_od",
+          "value": 46.90710755084947,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "outer_ring_id",
+          "value": 63.60057067428477,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "rolling_element_diameter",
+          "value": 9.094001734316938,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Phase 2B fused prediction scaled by reference",
+          "confidence": 0.6646294145745415,
+          "uncertainty": null
+        },
+        {
+          "version": "1",
+          "parameter": "pitch_diameter",
+          "value": 55.004186750176764,
+          "units": "mm",
+          "origin": "geometrically_derived",
+          "provenance": "Image observations scaled by reference",
+          "confidence": 0.98,
+          "uncertainty": null
+        }
+      ],
+      "recipe": {
+        "version": "1",
+        "category": "bearing",
+        "subtype": "open",
+        "parameters": {
+          "inner_diameter": 37.779178781001995,
+          "inner_ring_od": 46.90710755084947,
+          "outer_ring_id": 63.60057067428477,
+          "outer_diameter": 73.90089437499759,
+          "width": 16.64272576708443,
+          "rolling_element_diameter": 9.094001734316938,
+          "pitch_diameter": 55.004186750176764,
+          "rolling_element_count": 10,
+          "shield_present": false
+        }
+      },
+      "status": "partial",
+      "parameter_confidence_semantics": "Heuristic neural confidence and accepted image agreement; repeated ratio observations report inter-view standard deviation. User-specified gear angle is taken as supplied.",
+      "reconstruction_status": "approximate",
+      "warnings": [
+        "View categories disagree with the fused decision."
+      ],
+      "solver_mode": "analytical",
+      "neural_fallback_recipe": null,
+      "observations": [
+        {
+          "view": 0,
+          "anchor": "outer_diameter",
+          "pixels": 49.37320327758789,
+          "ratios": {
+            "inner_diameter": 0.5272992760735258
+          },
+          "counts": {},
+          "details": {
+            "face_aspect": 0.9975322356546518,
+            "major_axis": [
+              0.0,
+              1.0
+            ],
+            "transverse_extent_px": 49.0
+          }
+        },
+        {
+          "view": 1,
+          "anchor": "outer_diameter",
+          "pixels": 232.20602416992188,
+          "ratios": {
+            "inner_diameter": 0.49512891239461226,
+            "inner_ring_od": 0.6347299034410502,
+            "outer_ring_id": 0.8606197693840406,
+            "pitch_diameter": 0.7442966315274525
+          },
+          "counts": {
+            "rolling_element_count": 10
+          },
+          "details": {
+            "face_aspect": 0.9991431774808721,
+            "major_axis": [
+              -0.4770571823438252,
+              0.8788722573697331
+            ],
+            "transverse_extent_px": 234.87990451569934
+          }
+        },
+        {
+          "view": 3,
+          "anchor": null,
+          "pixels": null,
+          "ratios": {},
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 4,
+          "anchor": "outer_diameter",
+          "pixels": 206.09588623046875,
+          "ratios": {
+            "width": 0.2252033065071409
+          },
+          "counts": {},
+          "details": {}
+        },
+        {
+          "view": 5,
+          "anchor": "outer_diameter",
+          "pixels": 49.92372131347656,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7333402917842498,
+            "major_axis": [
+              -0.9902261972525427,
+              0.1394707075868206
+            ],
+            "transverse_extent_px": 48.36768171364298
+          }
+        },
+        {
+          "view": 6,
+          "anchor": "outer_diameter",
+          "pixels": 189.1667022705078,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.7622074255464669,
+            "major_axis": [
+              -0.9998187344607959,
+              -0.019039386051353555
+            ],
+            "transverse_extent_px": 185.21397789391486
+          }
+        },
+        {
+          "view": 7,
+          "anchor": "outer_diameter",
+          "pixels": 194.31951904296875,
+          "ratios": {},
+          "counts": {},
+          "details": {
+            "face_aspect": 0.8907230227679411,
+            "major_axis": [
+              -0.9921441702068431,
+              0.12509974230418974
+            ],
+            "transverse_extent_px": 193.12742903632855
+          }
+        }
+      ],
+      "unresolved_features": [
+        "rolling_element_diameter"
+      ]
+    }
+  }
+]

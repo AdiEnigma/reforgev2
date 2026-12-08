@@ -1,0 +1,537 @@
+{
+  "evaluation_wall_seconds": {
+    "neural": 46.06721770000058,
+    "analytical": 25.642815600000176,
+    "optimized": 25.806977299999744
+  },
+  "matched_cad": {
+    "calibrated_multi/normalized": {
+      "component_ids": [
+        "bearing-00009",
+        "bearing-00092",
+        "bracket-00023",
+        "bracket-00116",
+        "flange-00061",
+        "flange-00130",
+        "plate_with_holes-00047",
+        "plate_with_holes-00116",
+        "spur_gear-00016",
+        "spur_gear-00092",
+        "stepped_shaft-00009",
+        "stepped_shaft-00030"
+      ],
+      "means": {
+        "neural": {
+          "volumetric_iou": 0.7573880594773738,
+          "chamfer": 0.021255266136218948,
+          "volume_absolute_relative_error": 0.2647939744785082,
+          "bounding_dimension_mae": 0.023031002466646192
+        },
+        "analytical": {
+          "volumetric_iou": 0.8047987535206276,
+          "chamfer": 0.020142239353037536,
+          "volume_absolute_relative_error": 0.24954608320439634,
+          "bounding_dimension_mae": 0.015789357657584605
+        },
+        "optimized": {
+          "volumetric_iou": 0.8025722534054157,
+          "chamfer": 0.020279683869258158,
+          "volume_absolute_relative_error": 0.2661808041673826,
+          "bounding_dimension_mae": 0.016027640799860708
+        }
+      }
+    },
+    "calibrated_multi/metric_mm": {
+      "component_ids": [
+        "bearing-00009",
+        "bearing-00092",
+        "bracket-00023",
+        "flange-00061",
+        "flange-00130",
+        "plate_with_holes-00116",
+        "spur_gear-00016",
+        "spur_gear-00092",
+        "stepped_shaft-00009",
+        "stepped_shaft-00030"
+      ],
+      "means": {
+        "neural": {
+          "volumetric_iou": 0.7019271361707411,
+          "chamfer": 1.5762604363788797,
+          "volume_absolute_relative_error": 0.3492956677881796,
+          "bounding_dimension_mae": 2.1379288623646384
+        },
+        "analytical": {
+          "volumetric_iou": 0.7366234556289376,
+          "chamfer": 1.5243839175924407,
+          "volume_absolute_relative_error": 0.355000156676792,
+          "bounding_dimension_mae": 1.8547058026429137
+        },
+        "optimized": {
+          "volumetric_iou": 0.7254583347958556,
+          "chamfer": 1.5371136761802247,
+          "volume_absolute_relative_error": 0.319203947635571,
+          "bounding_dimension_mae": 2.4639695128336405
+        }
+      }
+    },
+    "uncalibrated_multi/normalized": {
+      "component_ids": [
+        "bearing-00009",
+        "bearing-00092",
+        "bracket-00023",
+        "bracket-00116",
+        "flange-00061",
+        "flange-00130",
+        "plate_with_holes-00047",
+        "plate_with_holes-00116",
+        "spur_gear-00016",
+        "spur_gear-00092",
+        "stepped_shaft-00009",
+        "stepped_shaft-00030"
+      ],
+      "means": {
+        "neural": {
+          "volumetric_iou": 0.7347847270629226,
+          "chamfer": 0.023153486452854744,
+          "volume_absolute_relative_error": 0.30050519698037964,
+          "bounding_dimension_mae": 0.0216806250366081
+        },
+        "analytical": {
+          "volumetric_iou": 0.8024784624331304,
+          "chamfer": 0.021444600539432385,
+          "volume_absolute_relative_error": 0.26836278733706986,
+          "bounding_dimension_mae": 0.014316403229931239
+        },
+        "optimized": {
+          "volumetric_iou": 0.8034459748003782,
+          "chamfer": 0.021437630750091505,
+          "volume_absolute_relative_error": 0.2681716479224239,
+          "bounding_dimension_mae": 0.014187017588015308
+        }
+      }
+    },
+    "uncalibrated_multi/metric_mm": {
+      "component_ids": [],
+      "means": {
+        "neural": {},
+        "analytical": {},
+        "optimized": {}
+      }
+    }
+  },
+  "matched_parameters": {
+    "physical_mm": {
+      "components": 10,
+      "n": 62,
+      "mae": {
+        "neural": 1.5534829003871187,
+        "analytical": 1.3786207164784978,
+        "optimized": 1.55765272340351
+      }
+    },
+    "counts": {
+      "components": 10,
+      "n": 10,
+      "mae": {
+        "neural": 0.6,
+        "analytical": 0.0,
+        "optimized": 0.0
+      }
+    },
+    "ratios": {
+      "components": 12,
+      "n": 84,
+      "mae": {
+        "neural": 0.0191031403318491,
+        "analytical": 0.013922484473457801,
+        "optimized": 0.014993243648329747
+      }
+    }
+  },
+  "phase3a_regression": {
+    "neural": {
+      "calibrated_multi": {
+        "attempted_in_both": 12,
+        "component_ids": [
+          "bearing-00009",
+          "bearing-00092",
+          "bracket-00023",
+          "bracket-00116",
+          "flange-00061",
+          "flange-00130",
+          "plate_with_holes-00047",
+          "plate_with_holes-00116",
+          "spur_gear-00016",
+          "spur_gear-00092",
+          "stepped_shaft-00009",
+          "stepped_shaft-00030"
+        ],
+        "statuses": {
+          "phase3a": {
+            "insufficient_evidence": 2,
+            "approximate": 10
+          },
+          "phase3b": {
+            "exterior_only": 1,
+            "approximate": 11
+          }
+        },
+        "normalized": {
+          "n": 10,
+          "matched_iou": {
+            "phase3a": 0.7695533444950788,
+            "phase3b": 0.7695533444950788
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.641294453745899,
+            "phase3b": 0.7573880594773735
+          }
+        },
+        "metric_mm": {
+          "n": 8,
+          "matched_iou": {
+            "phase3a": 0.7115797157007406,
+            "phase3b": 0.7115797157007406
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.4743864771338271,
+            "phase3b": 0.5849392801422842
+          }
+        }
+      },
+      "uncalibrated_multi": {
+        "attempted_in_both": 12,
+        "component_ids": [
+          "bearing-00009",
+          "bearing-00092",
+          "bracket-00023",
+          "bracket-00116",
+          "flange-00061",
+          "flange-00130",
+          "plate_with_holes-00047",
+          "plate_with_holes-00116",
+          "spur_gear-00016",
+          "spur_gear-00092",
+          "stepped_shaft-00009",
+          "stepped_shaft-00030"
+        ],
+        "statuses": {
+          "phase3a": {
+            "insufficient_evidence": 2,
+            "approximate": 10
+          },
+          "phase3b": {
+            "exterior_only": 1,
+            "approximate": 11
+          }
+        },
+        "normalized": {
+          "n": 10,
+          "matched_iou": {
+            "phase3a": 0.7412498620711803,
+            "phase3b": 0.7412498620711803
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.6177082183926502,
+            "phase3b": 0.7347847270629227
+          }
+        },
+        "metric_mm": {
+          "n": 0,
+          "matched_iou": {
+            "phase3a": null,
+            "phase3b": null
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.0,
+            "phase3b": 0.0
+          }
+        }
+      },
+      "physical_mm": {
+        "n": 68,
+        "mae": {
+          "phase3a": 1.5288993110503393,
+          "phase3b": 1.5288993110503393
+        }
+      },
+      "counts": {
+        "n": 11,
+        "mae": {
+          "phase3a": 0.5454545454545454,
+          "phase3b": 0.5454545454545454
+        },
+        "exact": {
+          "phase3a": 0.8181818181818182,
+          "phase3b": 0.8181818181818182
+        }
+      },
+      "ratios": {
+        "n": 90,
+        "mae": {
+          "phase3a": 0.018575422615847655,
+          "phase3b": 0.018575422615847655
+        }
+      }
+    },
+    "analytical": {
+      "calibrated_multi": {
+        "attempted_in_both": 12,
+        "component_ids": [
+          "bearing-00009",
+          "bearing-00092",
+          "bracket-00023",
+          "bracket-00116",
+          "flange-00061",
+          "flange-00130",
+          "plate_with_holes-00047",
+          "plate_with_holes-00116",
+          "spur_gear-00016",
+          "spur_gear-00092",
+          "stepped_shaft-00009",
+          "stepped_shaft-00030"
+        ],
+        "statuses": {
+          "phase3a": {
+            "exterior_only": 2,
+            "approximate": 5,
+            "complete": 3,
+            "insufficient_evidence": 2
+          },
+          "phase3b": {
+            "exterior_only": 2,
+            "approximate": 7,
+            "complete": 3
+          }
+        },
+        "normalized": {
+          "n": 10,
+          "matched_iou": {
+            "phase3a": 0.827681185827644,
+            "phase3b": 0.8197309315625521
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.6897343215230367,
+            "phase3b": 0.8047987535206276
+          }
+        },
+        "metric_mm": {
+          "n": 9,
+          "matched_iou": {
+            "phase3a": 0.7704509445668369,
+            "phase3b": 0.7564655335260828
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.5778382084251276,
+            "phase3b": 0.7393454907101562
+          }
+        }
+      },
+      "uncalibrated_multi": {
+        "attempted_in_both": 12,
+        "component_ids": [
+          "bearing-00009",
+          "bearing-00092",
+          "bracket-00023",
+          "bracket-00116",
+          "flange-00061",
+          "flange-00130",
+          "plate_with_holes-00047",
+          "plate_with_holes-00116",
+          "spur_gear-00016",
+          "spur_gear-00092",
+          "stepped_shaft-00009",
+          "stepped_shaft-00030"
+        ],
+        "statuses": {
+          "phase3a": {
+            "exterior_only": 2,
+            "approximate": 8,
+            "insufficient_evidence": 2
+          },
+          "phase3b": {
+            "exterior_only": 2,
+            "approximate": 10
+          }
+        },
+        "normalized": {
+          "n": 10,
+          "matched_iou": {
+            "phase3a": 0.8150298226158744,
+            "phase3b": 0.8150298226158744
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.679191518846562,
+            "phase3b": 0.8024784624331304
+          }
+        },
+        "metric_mm": {
+          "n": 0,
+          "matched_iou": {
+            "phase3a": null,
+            "phase3b": null
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.0,
+            "phase3b": 0.0
+          }
+        }
+      },
+      "physical_mm": {
+        "n": 75,
+        "mae": {
+          "phase3a": 1.1169663298720383,
+          "phase3b": 1.2354125110785927
+        }
+      },
+      "counts": {
+        "n": 10,
+        "mae": {
+          "phase3a": 0.0,
+          "phase3b": 0.0
+        },
+        "exact": {
+          "phase3a": 1.0,
+          "phase3b": 1.0
+        }
+      },
+      "ratios": {
+        "n": 84,
+        "mae": {
+          "phase3a": 0.012246617601760773,
+          "phase3b": 0.013922484473457801
+        }
+      }
+    },
+    "optimized": {
+      "calibrated_multi": {
+        "attempted_in_both": 12,
+        "component_ids": [
+          "bearing-00009",
+          "bearing-00092",
+          "bracket-00023",
+          "bracket-00116",
+          "flange-00061",
+          "flange-00130",
+          "plate_with_holes-00047",
+          "plate_with_holes-00116",
+          "spur_gear-00016",
+          "spur_gear-00092",
+          "stepped_shaft-00009",
+          "stepped_shaft-00030"
+        ],
+        "statuses": {
+          "phase3a": {
+            "exterior_only": 2,
+            "approximate": 5,
+            "complete": 3,
+            "insufficient_evidence": 2
+          },
+          "phase3b": {
+            "exterior_only": 2,
+            "approximate": 7,
+            "complete": 3
+          }
+        },
+        "normalized": {
+          "n": 10,
+          "matched_iou": {
+            "phase3a": 0.8266938259035668,
+            "phase3b": 0.8217437083501824
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.6889115215863058,
+            "phase3b": 0.8025722534054157
+          }
+        },
+        "metric_mm": {
+          "n": 9,
+          "matched_iou": {
+            "phase3a": 0.7267118853216626,
+            "phase3b": 0.7469113173741921
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.545033913991247,
+            "phase3b": 0.7286132110206244
+          }
+        }
+      },
+      "uncalibrated_multi": {
+        "attempted_in_both": 12,
+        "component_ids": [
+          "bearing-00009",
+          "bearing-00092",
+          "bracket-00023",
+          "bracket-00116",
+          "flange-00061",
+          "flange-00130",
+          "plate_with_holes-00047",
+          "plate_with_holes-00116",
+          "spur_gear-00016",
+          "spur_gear-00092",
+          "stepped_shaft-00009",
+          "stepped_shaft-00030"
+        ],
+        "statuses": {
+          "phase3a": {
+            "exterior_only": 2,
+            "approximate": 8,
+            "insufficient_evidence": 2
+          },
+          "phase3b": {
+            "exterior_only": 2,
+            "approximate": 10
+          }
+        },
+        "normalized": {
+          "n": 10,
+          "matched_iou": {
+            "phase3a": 0.8115123974738765,
+            "phase3b": 0.8161908374565717
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.6762603312282303,
+            "phase3b": 0.8034459748003782
+          }
+        },
+        "metric_mm": {
+          "n": 0,
+          "matched_iou": {
+            "phase3a": null,
+            "phase3b": null
+          },
+          "iou_across_attempts": {
+            "phase3a": 0.0,
+            "phase3b": 0.0
+          }
+        }
+      },
+      "physical_mm": {
+        "n": 75,
+        "mae": {
+          "phase3a": 1.4398930425972405,
+          "phase3b": 1.4041258194124184
+        }
+      },
+      "counts": {
+        "n": 10,
+        "mae": {
+          "phase3a": 0.0,
+          "phase3b": 0.0
+        },
+        "exact": {
+          "phase3a": 1.0,
+          "phase3b": 1.0
+        }
+      },
+      "ratios": {
+        "n": 84,
+        "mae": {
+          "phase3a": 0.01649753877465737,
+          "phase3b": 0.014993243648329747
+        }
+      }
+    }
+  }
+}

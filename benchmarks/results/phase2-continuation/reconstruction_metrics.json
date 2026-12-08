@@ -1,0 +1,427 @@
+{
+  "method": "Stratified deterministic component selection before prediction. Group includes every abstention and failure. Canonical component origin and +Z orientation, no fitted translation or rotation. 64^3 voxel cell centers on joint AABB with 0.5% padding per side. Symmetric mean Euclidean Chamfer from 4096 area-weighted samples per shape. Normalized metrics divide each part by its own maximum bounding dimension. Millimetre metrics use predicted calibration without scaling alignment.",
+  "by_mode": {
+    "calibrated_multi": {
+      "attempted": 12,
+      "recipe_returned": 8,
+      "valid_cad": 8,
+      "step_exported": 8,
+      "valid_cad_rate": 0.6666666666666666,
+      "step_export_rate": 0.6666666666666666,
+      "normalized": {
+        "n": 8,
+        "volumetric_iou": 0.7318860652153405,
+        "chamfer": 0.02140785015061414,
+        "volume_absolute_relative_error": 0.2050775084606575,
+        "bounding_dimension_mae": 0.02891174230579456
+      },
+      "metric_mm": {
+        "n": 6,
+        "volumetric_iou": 0.6749546702994894,
+        "chamfer": 1.4690531362644876,
+        "volume_absolute_relative_error": 0.327562416291017,
+        "bounding_dimension_mae": 2.673979987678759
+      }
+    },
+    "uncalibrated_multi": {
+      "attempted": 12,
+      "recipe_returned": 7,
+      "valid_cad": 7,
+      "step_exported": 7,
+      "valid_cad_rate": 0.5833333333333334,
+      "step_export_rate": 0.5833333333333334,
+      "normalized": {
+        "n": 7,
+        "volumetric_iou": 0.7540921726765003,
+        "chamfer": 0.01942172830134852,
+        "volume_absolute_relative_error": 0.18556061566145218,
+        "bounding_dimension_mae": 0.025567067285718947
+      },
+      "metric_mm": {
+        "n": 0,
+        "volumetric_iou": null,
+        "chamfer": null,
+        "volume_absolute_relative_error": null,
+        "bounding_dimension_mae": null
+      }
+    }
+  },
+  "records": [
+    {
+      "component_id": "bearing-00009",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": false,
+      "step_exported": false,
+      "status": "insufficient_evidence",
+      "reason": [
+        "Shielded bearing internal assembly requires independent internal evidence"
+      ]
+    },
+    {
+      "component_id": "bearing-00009",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": false,
+      "step_exported": false,
+      "status": "insufficient_evidence",
+      "reason": [
+        "View categories disagree with the fused decision.",
+        "Shielded bearing internal assembly requires independent internal evidence"
+      ]
+    },
+    {
+      "component_id": "bearing-00092",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.8336491970897392,
+        "chamfer": 0.015868366537706652,
+        "volume_absolute_relative_error": 0.00816786740453673,
+        "bounding_dimension_mae": 0.0037336949134885444
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8289410415741973,
+        "chamfer": 0.8383225201824395,
+        "volume_absolute_relative_error": 0.015832278041728688,
+        "bounding_dimension_mae": 0.27894152057078675
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00092",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.791520755818195,
+        "chamfer": 0.016771303380505777,
+        "volume_absolute_relative_error": 0.02840393457871321,
+        "bounding_dimension_mae": 0.006070169091731766
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00023",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.7316182572614108,
+        "chamfer": 0.017620878734234104,
+        "volume_absolute_relative_error": 0.22178727937018222,
+        "bounding_dimension_mae": 0.0684804801292913
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00023",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.7139925829709531,
+        "chamfer": 0.01930016527005771,
+        "volume_absolute_relative_error": 0.4203849659151058,
+        "bounding_dimension_mae": 0.0684804801292913
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00116",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.6985779332189521,
+        "chamfer": 0.017655958679026147,
+        "volume_absolute_relative_error": 0.051996221681733255,
+        "bounding_dimension_mae": 0.05478117403628635
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00116",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.6695888754534461,
+        "chamfer": 0.017407780291684744,
+        "volume_absolute_relative_error": 0.03107502594967598,
+        "bounding_dimension_mae": 0.05147946318656299
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00061",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": false,
+      "step_exported": false,
+      "status": "insufficient_evidence",
+      "reason": [
+        "Unavailable or invalid raised_face_height"
+      ]
+    },
+    {
+      "component_id": "flange-00061",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": false,
+      "step_exported": false,
+      "status": "insufficient_evidence",
+      "reason": [
+        "View categories disagree with the fused decision.",
+        "Unavailable or invalid raised_face_height"
+      ]
+    },
+    {
+      "component_id": "flange-00130",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.6331799467183338,
+        "chamfer": 0.03005102825250828,
+        "volume_absolute_relative_error": 0.3523388574410343,
+        "bounding_dimension_mae": 0.032757146148621775
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5446136057043747,
+        "chamfer": 1.691290858378042,
+        "volume_absolute_relative_error": 0.4170414228439495,
+        "bounding_dimension_mae": 2.8675531396035656
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00130",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": false,
+      "step_exported": false,
+      "status": "insufficient_evidence",
+      "reason": [
+        "View categories disagree with the fused decision.",
+        "Unavailable or invalid raised_face_height"
+      ]
+    },
+    {
+      "component_id": "plate_with_holes-00047",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.852383680819467,
+        "chamfer": 0.011589207362070836,
+        "volume_absolute_relative_error": 0.04718234024305809,
+        "bounding_dimension_mae": 0.017393139495962415
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.6350892901940957,
+        "chamfer": 1.509984571419552,
+        "volume_absolute_relative_error": 0.5188361185832581,
+        "bounding_dimension_mae": 6.769647022200668
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00047",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.8752592119955336,
+        "chamfer": 0.010671971675429277,
+        "volume_absolute_relative_error": 0.03131287332943007,
+        "bounding_dimension_mae": 0.007714041364736367
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00116",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.825751804330393,
+        "chamfer": 0.013437657168700944,
+        "volume_absolute_relative_error": 0.1547175027224313,
+        "bounding_dimension_mae": 0.0041010495660957725
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7730427206633419,
+        "chamfer": 1.1808249891564042,
+        "volume_absolute_relative_error": 0.2072234644953614,
+        "bounding_dimension_mae": 1.5054848664738392
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00116",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.9221989841649239,
+        "chamfer": 0.011440930897625847,
+        "volume_absolute_relative_error": 0.027251458587626502,
+        "bounding_dimension_mae": 0.001076992119361279
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00016",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.5341624756467763,
+        "chamfer": 0.021943951670221826,
+        "volume_absolute_relative_error": 0.6659399913304285,
+        "bounding_dimension_mae": 0.012957927569624461
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5145100206052653,
+        "chamfer": 2.2617737607514456,
+        "volume_absolute_relative_error": 0.7854414453029643,
+        "bounding_dimension_mae": 2.851805164714307
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00016",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.5341685262168254,
+        "chamfer": 0.02142960089749079,
+        "volume_absolute_relative_error": 0.6361141709772629,
+        "bounding_dimension_mae": 0.012402564177729744
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00092",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": false,
+      "step_exported": false,
+      "status": "insufficient_evidence",
+      "reason": [
+        "Pressure angle assumed 20 degrees for the standard unshifted gear recipe.",
+        "Unavailable or invalid keyway_width"
+      ]
+    },
+    {
+      "component_id": "spur_gear-00092",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": false,
+      "step_exported": false,
+      "status": "insufficient_evidence",
+      "reason": [
+        "View categories disagree with the fused decision.",
+        "Pressure angle assumed 20 degrees for the standard unshifted gear recipe.",
+        "Unavailable or invalid keyway_width"
+      ]
+    },
+    {
+      "component_id": "stepped_shaft-00009",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": false,
+      "step_exported": false,
+      "status": "insufficient_evidence",
+      "reason": [
+        "Unavailable or invalid keyway_z"
+      ]
+    },
+    {
+      "component_id": "stepped_shaft-00009",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": false,
+      "step_exported": false,
+      "status": "insufficient_evidence",
+      "reason": [
+        "View categories disagree with the fused decision.",
+        "Unavailable or invalid keyway_z"
+      ]
+    },
+    {
+      "component_id": "stepped_shaft-00030",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.7457652266376518,
+        "chamfer": 0.0430957528004443,
+        "volume_absolute_relative_error": 0.1384900074918557,
+        "bounding_dimension_mae": 0.03708932658698586
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7535313430556616,
+        "chamfer": 1.3321221176990443,
+        "volume_absolute_relative_error": 0.02099976847884,
+        "bounding_dimension_mae": 1.770448212509386
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00030",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "normalized": {
+        "volumetric_iou": 0.7719162721156242,
+        "chamfer": 0.03893034569664546,
+        "volume_absolute_relative_error": 0.1243818802923508,
+        "bounding_dimension_mae": 0.031745760930619205
+      },
+      "status": "success"
+    }
+  ]
+}

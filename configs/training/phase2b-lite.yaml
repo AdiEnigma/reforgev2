@@ -1,0 +1,14 @@
+phase2b: true
+resolution: 384
+crop_resolution: 256
+batch_size: 16
+workers: 4
+epochs: 100
+seed: 42
+head_lr: 0.0001
+backbone_lr: 0.00001
+weight_decay: 0.0001
+views_per_epoch: 2
+patience: 10
+mixed_precision: true
+loss_weights: {semantic: 1.4, ratios: 5.0, counts: 1.0}

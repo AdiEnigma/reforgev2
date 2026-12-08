@@ -1,12 +1,38 @@
 """Construct Phase 1 generator inputs from predicted dimensions in one common scale."""
 import math
 import re
+from numbers import Real
 
 import numpy as np
 
 
 class InsufficientEvidence(ValueError):
     pass
+
+
+def recipe_estimates(recipe, assumptions, gear_angle):
+    estimates=[]
+    def add(parameter,value,units,provenance,origin="assumed"):
+        estimates.append(dict(version="1",parameter=parameter,value=value,units=units,origin=origin,
+                              confidence=float(origin=="user_provided"),uncertainty=None,provenance=provenance))
+    if recipe["category"]=="spur_gear":
+        if gear_angle is None:
+            add("tooth_profile","standard_unshifted_full_depth_involute","1",assumptions[0])
+            add("pressure_angle",recipe["parameters"]["pressure_angle"],"deg","Pressure angle assumed 20 degrees")
+        else:
+            add("pressure_angle",gear_angle,"deg","User confirmed standard unshifted full-depth involute geometry and pressure angle","user_provided")
+        for name in ("keyway_width","keyway_depth"):
+            assumption=next((s for s in assumptions if s.startswith(name+" assumed")),None)
+            if assumption:
+                add(name,recipe["parameters"][name],"mm",assumption)
+    for assumption in assumptions:
+        if assumption.startswith("Relative STEP"):
+            add("recipe_scale",100.,"mm",assumption)
+        elif assumption.startswith("Angular indexing"):
+            add("gear_feature_index",90. if recipe["subtype"]=="keyway" else 0.,"deg",assumption)
+        elif assumption.startswith("Regular bolt circle"):
+            add("bolt_layout","regular","1",assumption)
+    return estimates
 
 
 def structured(values):
@@ -26,14 +52,14 @@ def structured(values):
     return result
 
 
-def recipe_from_parameters(category,subtype,dimensions,counts,angles=None):
+def recipe_from_parameters(category,subtype,dimensions,counts,angles=None,*,approximate_gear=False):
     """Return (recipe, assumptions). Raise InsufficientEvidence on missing/inconsistent geometry."""
     raw={**structured(dimensions),**counts,**(angles or {})}
     p={}
     assumptions=[]
     def length(name):
         v=raw.get(name)
-        if not isinstance(v,(int,float)) or not math.isfinite(v) or not 0<v<=1e5:
+        if isinstance(v,bool) or not isinstance(v,Real) or not math.isfinite(v) or not 0<v<=1e5:
             raise InsufficientEvidence("Unavailable or invalid "+name)
         p[name]=float(v)
         return v
@@ -41,7 +67,8 @@ def recipe_from_parameters(category,subtype,dimensions,counts,angles=None):
         for name in names: length(name)
     def count(name,lo,hi):
         n=raw.get(name)
-        if n is None or not lo<=n<=hi or n!=int(n): raise InsufficientEvidence("Unavailable or invalid "+name)
+        if isinstance(n,bool) or not isinstance(n,Real) or not lo<=n<=hi or n!=int(n):
+            raise InsufficientEvidence("Unavailable or invalid "+name)
         p[name]=int(n)
         return int(n)
     def require(ok,message):
@@ -61,20 +88,36 @@ def recipe_from_parameters(category,subtype,dimensions,counts,angles=None):
         require(subtype in ("standard","hubbed","webbed","keyway"),"Unknown gear subtype")
         n=count("tooth_count",12,100)
         outer=length("outer_diameter")
+        if raw.get("pressure_angle") is None:
+            require(approximate_gear,"Confirm standard unshifted involute profile and supply pressure_angle for strict gear reconstruction")
+            raw["pressure_angle"]=20.
+            assumptions.extend(["Standard unshifted full-depth external spur geometry assumed",
+                                "Pressure angle assumed 20 degrees"])
         angle=length("pressure_angle")
         require(10<=angle<=35,"Outside supported involute pressure angles")
         m=outer/(n+2)
         p.update(module=m,pitch_diameter=n*m,base_diameter=n*m*math.cos(math.radians(angle)),root_diameter=(n-2.5)*m)
+        half=math.pi/(2*n)+math.tan(math.radians(angle))-math.radians(angle)
+        def flank(diameter):
+            u=math.sqrt(max(0.,(diameter/p["base_diameter"])**2-1.))
+            return half-u+math.atan(u)
+        require(flank(outer)>0 and flank(max(p["root_diameter"],p["base_diameter"]))<math.pi/n,
+                "Pressure angle and tooth count produce overlapping roots or pointed tooth tips")
         lengths("bore_diameter","face_width")
         require(p["bore_diameter"]<p["root_diameter"],"Bore consumes gear root")
-        assumptions.append("Standard unshifted full-depth external spur geometry")
         p["hub_length"]=0.
         if subtype=="hubbed":
             lengths("hub_length","hub_diameter")
             require(p["bore_diameter"]<p["hub_diameter"]<p["root_diameter"],"Incompatible hub or bore")
         if subtype=="keyway":
+            if approximate_gear:
+                for name,fraction in (("keyway_width",.20),("keyway_depth",.10)):
+                    if raw.get(name) is None:
+                        raw[name]=p["bore_diameter"]*fraction
+                        assumptions.append(f"{name} assumed at {fraction:.0%} of bore diameter for a nominal rectangular keyway")
             lengths("keyway_width","keyway_depth")
-            require(p["bore_diameter"]+2*p["keyway_depth"]<p["root_diameter"] and p["keyway_width"]<p["bore_diameter"],"Keyway exceeds radial clearance")
+            require(math.hypot(p["bore_diameter"]/2+p["keyway_depth"],p["keyway_width"]/2)<p["root_diameter"]/2
+                    and p["keyway_width"]<p["bore_diameter"],"Keyway exceeds radial clearance")
         if subtype=="webbed":
             n=count("hole_count",2,24)
             radius=length("web_pitch_circle_diameter")/2
@@ -89,7 +132,6 @@ def recipe_from_parameters(category,subtype,dimensions,counts,angles=None):
         centers=[[rad*math.cos(i*math.tau/n),rad*math.sin(i*math.tau/n)] for i in range(n)]
         _,r=holes(n,centers)
         require(rad-r>p["bore_diameter"]/2 and rad+r<p["outer_diameter"]/2,"Bolt pattern violates bore or rim clearance")
-        assumptions.append("Regular bolt circle with angular origin at +X")
         p.update(hub_height=0.,raised_face_height=0.)
         if subtype in ("raised_face","hubbed"):
             prefix="hub" if subtype=="hubbed" else "raised_face"
@@ -108,7 +150,6 @@ def recipe_from_parameters(category,subtype,dimensions,counts,angles=None):
         total=length("total_length")
         require(abs(sum(p["stage_lengths"])/total-1)<.20,"Total and stage lengths disagree")
         p["stage_lengths"]=[v*total/sum(p["stage_lengths"]) for v in p["stage_lengths"]]
-        assumptions.append("Ordered stage lengths constrained to sum to the predicted total")
         if subtype=="grooved":
             lengths("groove_z","groove_width","groove_depth")
             require(p["groove_z"]+p["groove_width"]<p["stage_lengths"][0] and 2*p["groove_depth"]<p["stage_diameters"][0],"Groove exceeds first stage")
@@ -147,6 +188,10 @@ def recipe_from_parameters(category,subtype,dimensions,counts,angles=None):
             dx=np.maximum(abs(xy[:,0])-(sl-sw)/2,0)
             require(np.all(np.hypot(dx,xy[:,1])>sw/2+r),"Hole intersects slot")
     elif category=="bearing":
+        if subtype=="exterior_only":
+            lengths("inner_diameter","outer_diameter","width")
+            require(p["inner_diameter"]<p["outer_diameter"],"Bearing bore must be smaller than the exterior diameter")
+            return {"version":"1","category":category,"subtype":subtype,"parameters":p},assumptions
         require(subtype=="open","Shielded bearing internal assembly requires independent internal evidence")
         lengths("inner_diameter","inner_ring_od","outer_ring_id","outer_diameter","width","rolling_element_diameter","pitch_diameter")
         count("rolling_element_count",3,32)

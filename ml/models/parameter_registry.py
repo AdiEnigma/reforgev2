@@ -91,7 +91,7 @@ def manifest_digest(root):
     return h
 
 @lru_cache(maxsize=2)
-def release_fingerprint(root=None):
+def release_fingerprint(root=None, phase2b=False):
     """Hash the actual split manifests and component records, including asset checksums."""
     data=Path(root) if root else ROOT/"ml/datasets"
     h=manifest_digest(data)
@@ -99,5 +99,14 @@ def release_fingerprint(root=None):
         rel=json.loads(line)["annotation"]
         h.update(rel.encode())
         h.update(hashlib.sha256((data/rel).read_bytes()).digest())
+    if phase2b:
+        from ml.datasets.loader import PHASE2B_BASE, PHASE2B_TRAIN
+        if (data/PHASE2B_BASE).read_text()!=h.hexdigest():
+            raise ValueError("Phase 2B was prepared for a different base release")
+        overlay = (data/PHASE2B_TRAIN).read_bytes()
+        h.update(overlay)
+        for line in overlay.splitlines():
+            rel=json.loads(line)["annotation"]
+            h.update(hashlib.sha256((data/rel).read_bytes()).digest())
     return h.hexdigest()
 

@@ -11,30 +11,51 @@ DEFAULT_WEIGHTS=dict(category=1.,subtype=.45,object=1.,semantic=.65,ratios=3.,co
 def masked(values,mask):
     return (values*mask).sum()/mask.sum().clamp_min(1)
 
-def multitask_loss(out,b,weights=None):
+def balanced_semantic_loss(logits, labels):
+    # Each stride-two logit sees the distribution of its four source pixels.
+    # Preserve thin features without building one-hot masks at full resolution.
+    b,c,h,w = logits.shape
+    cells = labels.reshape(b,h,2,w,2).permute(0,2,4,1,3).reshape(b,4,h,w)
+    target = torch.zeros_like(logits).scatter_add_(1,cells.clamp_max(c-1),(cells!=255).to(logits.dtype)*.25)
+    counts = target.sum((0,2,3))
+    # Cap inverse-square-root weights so isolated pixels cannot dominate.
+    weight = (counts.max()/counts.clamp_min(1)).sqrt().clamp(max=8)
+    logp = logits.log_softmax(1)
+    p = logp.exp()
+    weighted = target*weight[None,:,None,None]
+    focal = -(weighted*(1-p).square()*logp).sum()/weighted.sum().clamp_min(1)
+    dice = 1-(2*(p*target).sum((0,2,3))+1)/((p*target.sum(1,keepdim=True)).sum((0,2,3))+counts+1)
+    return focal+masked(dice,weight*(counts>0))
+
+
+def multitask_loss(out,b,weights=None,balanced=False):
     cat=b["category"]
     idx=torch.arange(len(cat),device=cat.device)
-    sub=out["subtype"][idx,cat].float()
-    ratios=out["ratios"][idx,cat].float()
-    counts=out["counts"][idx,cat].float()
+    sub=out["subtype"][idx,cat.clamp_min(0)].float()
+    ratios=out["ratios"][idx,cat.clamp_min(0)].float()
+    counts=out["counts"][idx,cat.clamp_min(0)].float()
     semantic=out["semantic"].float()
     size=semantic.shape[2:]
-    seg=F.interpolate(b["semantic"][:,None].float(),size=size,mode="nearest")[:,0].long()
     obj=F.interpolate(b["object_mask"].reshape(len(cat),1,*b["object_mask"].shape[-2:]).float(),size=size,mode="area")
     logits=out["object"].float()
     prob=logits.sigmoid()
     dice=1-(2*(prob*obj).sum((1,2,3))+1)/((prob+obj).sum((1,2,3))+1)
     loss={}
-    loss["category"]=F.cross_entropy(out["category"].float(),cat)
-    loss["subtype"]=F.cross_entropy(sub,b["subtype"],ignore_index=-1)
+    loss["category"]=masked(F.cross_entropy(out["category"].float(),cat,ignore_index=-1,reduction="none"),cat>=0)
+    loss["subtype"]=masked(F.cross_entropy(sub,b["subtype"],ignore_index=-1,reduction="none"),b["subtype"]>=0)
     loss["object"]=F.binary_cross_entropy_with_logits(logits,obj)+dice.mean()
-    sw=torch.ones(len(SEMANTICS),device=cat.device)
-    sw[0]=.18
-    onehot=F.one_hot(seg,len(SEMANTICS)).permute(0,3,1,2).float()
-    semprob=semantic.softmax(1)
-    s_truth=onehot.sum((0,2,3))
-    sdice=1-(2*(onehot*semprob).sum((0,2,3))+1)/(s_truth+semprob.sum((0,2,3))+1)
-    loss["semantic"]=F.cross_entropy(semantic,seg,weight=sw)+masked(sdice,(s_truth>0).float())
+    if balanced:
+        loss["semantic"]=balanced_semantic_loss(semantic,b["semantic"])
+    else:
+        seg=F.interpolate(b["semantic"][:,None].float(),size=size,mode="nearest")[:,0].long()
+        sw=torch.ones(len(SEMANTICS),device=cat.device)
+        sw[0]=.18
+        onehot=F.one_hot(seg.clamp_max(len(SEMANTICS)-1),len(SEMANTICS)).permute(0,3,1,2).float()
+        onehot=onehot*(seg!=255)[:,None]
+        semprob=semantic.softmax(1)*(seg!=255)[:,None]
+        s_truth=onehot.sum((0,2,3))
+        sdice=1-(2*(onehot*semprob).sum((0,2,3))+1)/(s_truth+semprob.sum((0,2,3))+1)
+        loss["semantic"]=(F.cross_entropy(semantic,seg,weight=sw,ignore_index=255,reduction="sum")/(sw[seg.clamp_max(len(sw)-1)]*(seg!=255)).sum().clamp_min(1e-8))+masked(sdice,(s_truth>0).float())
     regression=F.smooth_l1_loss(ratios,b["ratios"].float(),reduction="none",beta=.08)
     mask=b["ratio_mask"].float()
     # Four plate holes form an unordered set. Compare all 24 assignments,

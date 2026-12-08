@@ -19,11 +19,35 @@ DATA=ROOT/"ml/datasets"
 RESULTS=ROOT/"benchmarks/results"
 
 def jsonbytes(v): return json.dumps(v,allow_nan=False,separators=(",",":")).encode()
-def atomic(path,data):
-    path.parent.mkdir(parents=True,exist_ok=True)
-    tmp=path.with_suffix(path.suffix+".partial")
-    tmp.write_bytes(data)
-    os.replace(tmp,path)
+def replace_with_retry(source, target):
+    """Retry Windows rename failures caused by transient sharing restrictions."""
+    for attempt in range(5):
+        try:
+            os.replace(source, target)
+            return
+        except OSError as exc:
+            if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 4:
+                raise
+            time.sleep(.05 * 2**attempt)
+
+
+def atomic(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name+".", suffix=".partial",
+                                     delete=False) as stream:
+        tmp = Path(stream.name)
+        try:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        except BaseException:
+            stream.close()
+            tmp.unlink(missing_ok=True)
+            raise
+    try:
+        replace_with_retry(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 def encoded(a,fmt):
     out=io.BytesIO()
@@ -49,9 +73,10 @@ def component_job(args):
     cat,index,seed,views,n,backend,*options=args
     start=time.perf_counter()
     cid=f"{cat}-{index:05d}"
-    rec=sample(cat,index,seed)
     previous=options[0] if options else None
     abc=options[1] if len(options)>1 else None
+    phase2b=bool(options[2]) if len(options)>2 else False
+    rec=sample(cat,index,seed,feature_focus=phase2b)
     if abc: rec=abc["feature_model"]
     shape=None if previous or abc else build(rec)
     with tempfile.TemporaryDirectory(prefix="reforge-step-",dir=DATA/".work") as tmp:
@@ -98,7 +123,7 @@ def component_job(args):
         iid=f"{cid}-v{view:02d}"
         render_seed=int.from_bytes(hashlib.sha256(f"{seed}/{iid}".encode()).digest()[:4],"big")
         tick=time.perf_counter()
-        rgb,obj,features,depth,paper,meta=render(mesh,rec,render_seed,view,n,backend)
+        rgb,obj,features,depth,paper,meta=render(mesh,rec,render_seed,view,n,backend,phase2b=phase2b)
         render_s+=time.perf_counter()-tick
         for key,folder,suffix,arr in [("rgb","rgb","webp",rgb),("object_mask","masks","png",obj),
                                       ("feature_mask","feature_masks","png",features),("depth","depth","png",depth)]:
@@ -111,11 +136,14 @@ def component_job(args):
             meta["calibration"]["mask"]=rel
         meta.update(version="1",image_id=iid,component_id=cid,depth_mm_per_unit=.1)
         images.append(meta)
-    record=dict(component=comp,images=images,pipeline_revision=2,settings=dict(seed=seed,views=views,resolution=n,renderer=backend),
+    if phase2b:
+        comp["split"] = "train"
+    record=dict(component=comp,images=images,pipeline_revision=3 if phase2b else 2,settings=dict(seed=seed,views=views,resolution=n,renderer=backend),
                 elapsed_s=time.perf_counter()-start,render_s=render_s)
     record["artifact_sha256"]={k:hashlib.sha256(v).hexdigest() for k,v in payload.items()}
     if abc: record["artifact_sha256"][ref]=hashlib.sha256((DATA/ref).read_bytes()).hexdigest()
-    payload[f"processed/annotations/{cid}.json"]=jsonbytes(record)
+    folder = "processed/annotations/phase2b" if phase2b else "processed/annotations"
+    payload[f"{folder}/{cid}.json"]=jsonbytes(record)
     return cid,payload
 
 def records():
@@ -139,7 +167,7 @@ def recover(data):
             pending=txn/"files"/rel
             if pending.exists():
                 target.parent.mkdir(exist_ok=True,parents=True)
-                os.replace(pending,target)
+                replace_with_retry(pending,target)
             elif not target.exists(): raise ValueError("Incomplete prepared transaction")
     # Only this writer's fixed private staging directory is removed.
     shutil.rmtree(txn)

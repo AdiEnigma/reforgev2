@@ -3,7 +3,7 @@ import cv2
 import numpy as np
 import torch
 
-def preprocess_image(rgb,evidence=None,resolution=256):
+def preprocess_image(rgb,evidence=None,resolution=256,crop_resolution=None):
     rgb=np.asarray(rgb,dtype=np.uint8)
     h,w=rgb.shape[:2]
     evidence=evidence or {"scenario":"uncalibrated"}
@@ -33,10 +33,10 @@ def preprocess_image(rgb,evidence=None,resolution=256):
         x0=max(0,int(x+bw/2-side/2));x1=min(w,int(np.ceil(x+bw/2+side/2)))
         y0=max(0,int(y+bh/2-side/2));y1=min(h,int(np.ceil(y+bh/2+side/2)))
     else:x0,y0,x1,y1=0,0,w,h
-    def tensor(a):
-        a=cv2.resize(a,(resolution,resolution),interpolation=cv2.INTER_LINEAR).astype(np.float32)/255.
+    def tensor(a,size):
+        a=cv2.resize(a,(size,size),interpolation=cv2.INTER_LINEAR).astype(np.float32)/255.
         a=(a-np.array([.485,.456,.406],np.float32))/np.array([.229,.224,.225],np.float32)
         return torch.from_numpy(np.ascontiguousarray(a.transpose(2,0,1)))
-    return dict(full=tensor(rgb),crop=tensor(rgb[y0:y1,x0:x1]),evidence=torch.from_numpy(vector),
+    return dict(full=tensor(rgb,resolution),crop=tensor(rgb[y0:y1,x0:x1],crop_resolution or resolution),evidence=torch.from_numpy(vector),
                 bbox=torch.tensor([x0/w,y0/h,x1/w,y1/h],dtype=torch.float32))
 

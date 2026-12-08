@@ -1,0 +1,220 @@
+{
+  "version": "1",
+  "component_id": "input",
+  "model_version": "2.0",
+  "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+  "input_image_count": 2,
+  "predicted_category": "bearing",
+  "category_probabilities": {
+    "spur_gear": 6.694092007819563e-06,
+    "flange": 0.019311759620904922,
+    "stepped_shaft": 2.7520518415258266e-05,
+    "bracket": 8.465682185487822e-06,
+    "bearing": 0.9788271188735962,
+    "plate_with_holes": 0.0005663935444317758,
+    "unknown": 0.0012519859010353684
+  },
+  "predicted_subtype": "open",
+  "unknown_rejected": false,
+  "scale_status": "relative",
+  "calibration_mode": [
+    "uncalibrated"
+  ],
+  "scale_mm": null,
+  "scale_observations": [
+    {
+      "view": 0,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    },
+    {
+      "view": 1,
+      "scenario": "uncalibrated",
+      "scale_mm": null,
+      "uncertainty_mm": null
+    }
+  ],
+  "ratio_parameters": {
+    "outer_diameter": 1.0441593121944854,
+    "inner_diameter": 0.4616450469057195,
+    "width": 0.2210217501907524,
+    "inner_ring_od": 0.6012203693389893,
+    "outer_ring_id": 0.8338344097137451,
+    "rolling_element_diameter": 0.14389343559741974,
+    "pitch_diameter": 0.7485981021702794
+  },
+  "discrete_parameters": {
+    "rolling_element_count": 10
+  },
+  "physical_parameters": {},
+  "feature_presence": {
+    "inner_ring": 0.9999987483024597,
+    "outer_ring": 0.9999998211860657,
+    "ball": 0.9999899864196777,
+    "shield": 0.022460542619228363
+  },
+  "feature_visibility": {
+    "inner_ring": 0.5544318556785583,
+    "outer_ring": 0.9999997615814209,
+    "ball": 0.5107159614562988,
+    "shield": 0.011332482099533081
+  },
+  "estimates": [
+    {
+      "version": "1",
+      "parameter": "outer_diameter",
+      "value": 1.0441593121944854,
+      "units": "1",
+      "origin": "model_predicted",
+      "provenance": "Phase 2B fused prediction",
+      "confidence": 0.9595236806318158,
+      "uncertainty": null
+    },
+    {
+      "version": "1",
+      "parameter": "inner_diameter",
+      "value": 0.4616450469057195,
+      "units": "1",
+      "origin": "geometrically_derived",
+      "provenance": "Image observations and neural prior",
+      "confidence": 0.5397758128819496,
+      "uncertainty": null
+    },
+    {
+      "version": "1",
+      "parameter": "width",
+      "value": 0.2210217501907524,
+      "units": "1",
+      "origin": "geometrically_derived",
+      "provenance": "Image observations and neural prior",
+      "confidence": 0.9753913171075129,
+      "uncertainty": null
+    },
+    {
+      "version": "1",
+      "parameter": "inner_ring_od",
+      "value": 0.6012203693389893,
+      "units": "1",
+      "origin": "model_predicted",
+      "provenance": "Phase 2B fused prediction",
+      "confidence": 0.5391314428775331,
+      "uncertainty": null
+    },
+    {
+      "version": "1",
+      "parameter": "outer_ring_id",
+      "value": 0.8338344097137451,
+      "units": "1",
+      "origin": "model_predicted",
+      "provenance": "Phase 2B fused prediction",
+      "confidence": 0.9618152094101173,
+      "uncertainty": null
+    },
+    {
+      "version": "1",
+      "parameter": "rolling_element_diameter",
+      "value": 0.14389343559741974,
+      "units": "1",
+      "origin": "model_predicted",
+      "provenance": "Phase 2B fused prediction",
+      "confidence": 0.49646026906855656,
+      "uncertainty": null
+    },
+    {
+      "version": "1",
+      "parameter": "pitch_diameter",
+      "value": 0.7485981021702794,
+      "units": "1",
+      "origin": "geometrically_derived",
+      "provenance": "Image observations and neural prior",
+      "confidence": 0.4876911799289709,
+      "uncertainty": null
+    },
+    {
+      "version": "1",
+      "parameter": "rolling_element_count",
+      "value": 10,
+      "units": "1",
+      "origin": "geometrically_derived",
+      "provenance": "Image observations and neural prior",
+      "confidence": 0.98,
+      "uncertainty": null
+    }
+  ],
+  "recipe": {
+    "version": "1",
+    "category": "bearing",
+    "subtype": "open",
+    "parameters": {
+      "inner_diameter": 46.16450469057195,
+      "inner_ring_od": 60.122036933898926,
+      "outer_ring_id": 83.38344097137451,
+      "outer_diameter": 104.41593121944854,
+      "width": 22.10217501907524,
+      "rolling_element_diameter": 14.389343559741974,
+      "pitch_diameter": 74.85981021702794,
+      "rolling_element_count": 10,
+      "shield_present": false
+    }
+  },
+  "status": "partial",
+  "parameter_confidence_semantics": "Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
+  "reconstruction_status": "approximate",
+  "warnings": [
+    "Relative STEP uses a nominal 100 mm bounding dimension."
+  ],
+  "solver_mode": "optimized",
+  "neural_fallback_recipe": null,
+  "observations": [
+    {
+      "view": 0,
+      "anchor": "outer_diameter",
+      "pixels": 228.26812744140625,
+      "ratios": {
+        "inner_diameter": 0.44193875177308756,
+        "pitch_diameter": 0.7181273526086549
+      },
+      "counts": {
+        "rolling_element_count": 10
+      },
+      "details": {
+        "face_aspect": 0.999187086975878,
+        "major_axis": [
+          -0.5195609133227165,
+          0.8544334130564328
+        ],
+        "transverse_extent_px": 230.52050788469853
+      }
+    },
+    {
+      "view": 1,
+      "anchor": "outer_diameter",
+      "pixels": 224.6158905029297,
+      "ratios": {
+        "width": 0.21003723261560278
+      },
+      "counts": {},
+      "details": {}
+    }
+  ],
+  "unresolved_features": [
+    "inner_ring_od",
+    "outer_ring_id",
+    "rolling_element_diameter"
+  ],
+  "masks": [
+    {
+      "object_mask": "benchmarks\\results\\phase3\\step-smoke\\view_0_object_mask.png",
+      "semantic_mask": "benchmarks\\results\\phase3\\step-smoke\\view_0_semantic_mask.png"
+    },
+    {
+      "object_mask": "benchmarks\\results\\phase3\\step-smoke\\view_1_object_mask.png",
+      "semantic_mask": "benchmarks\\results\\phase3\\step-smoke\\view_1_semantic_mask.png"
+    }
+  ],
+  "latency_seconds": 17.17443799999819,
+  "step_exported": true,
+  "step_path": "benchmarks\\results\\phase3\\step-smoke\\bearing.step",
+  "solid_count": 12
+}

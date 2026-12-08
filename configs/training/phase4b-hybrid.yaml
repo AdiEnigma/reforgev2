@@ -1,0 +1,18 @@
+phase2b: true
+phase4b: true
+resolution: 384
+crop_resolution: 256
+batch_size: 16
+workers: 4
+epochs: 50
+seed: 42
+head_lr: 0.000025
+backbone_lr: 0.0000025
+weight_decay: 0.0001
+warmup_epochs: 2
+views_per_epoch: 2
+abc_fraction: 0.09
+category_draw_caps: {spur_gear: 1, flange: 1}
+patience: 10
+mixed_precision: true
+loss_weights: {semantic: 1.4, ratios: 5.0, counts: 1.0}

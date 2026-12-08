@@ -160,11 +160,11 @@ def feature(face, recipe):
         return "upright" if b.zmax>p["thickness"]+.001 or abs(cx)>(p["length"]-p["thickness"])/2-.001 and b.zmin>p["thickness"] else "base"
     return "plate_surface" if cat=="plate_with_holes" else "body"
 
-def triangulate(shape,recipe):
+def triangulate(shape,recipe,face_names=None):
     vertices,triangles,ids=[],[],[]
     names=[]
-    for face in shape.Faces():
-        name=feature(face,recipe)
+    for i,face in enumerate(shape.Faces()):
+        name=feature(face,recipe) if face_names is None else face_names[i]
         if name not in names: names.append(name)
         vs,ts=face.tessellate(.045,.16)
         offset=len(vertices)

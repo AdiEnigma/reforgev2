@@ -1,0 +1,153 @@
+{
+  "evaluation_wall_seconds": {
+    "neural": 41.38258490000044,
+    "analytical": 24.594016800000645,
+    "optimized": 24.319002599999294
+  },
+  "matched_cad": {
+    "calibrated_multi/normalized": {
+      "component_ids": [
+        "bearing-00084",
+        "bearing-00113",
+        "bracket-00077",
+        "bracket-00146",
+        "flange-00022",
+        "flange-00122",
+        "plate_with_holes-00022",
+        "plate_with_holes-00077",
+        "spur_gear-00039",
+        "spur_gear-00108",
+        "stepped_shaft-00060",
+        "stepped_shaft-00122"
+      ],
+      "means": {
+        "neural": {
+          "volumetric_iou": 0.7570996047927419,
+          "chamfer": 0.020976197640209287,
+          "volume_absolute_relative_error": 0.2409301518614322,
+          "bounding_dimension_mae": 0.018356103764604403
+        },
+        "analytical": {
+          "volumetric_iou": 0.8480264144171953,
+          "chamfer": 0.017725278538606292,
+          "volume_absolute_relative_error": 0.16939359598904702,
+          "bounding_dimension_mae": 0.014504701730445142
+        },
+        "optimized": {
+          "volumetric_iou": 0.848404665230451,
+          "chamfer": 0.017708556687057737,
+          "volume_absolute_relative_error": 0.16815705170082418,
+          "bounding_dimension_mae": 0.014439133911297036
+        }
+      }
+    },
+    "calibrated_multi/metric_mm": {
+      "component_ids": [
+        "bearing-00084",
+        "bearing-00113",
+        "bracket-00077",
+        "flange-00022",
+        "flange-00122",
+        "plate_with_holes-00022",
+        "plate_with_holes-00077",
+        "spur_gear-00039",
+        "spur_gear-00108",
+        "stepped_shaft-00060",
+        "stepped_shaft-00122"
+      ],
+      "means": {
+        "neural": {
+          "volumetric_iou": 0.6736674603756062,
+          "chamfer": 1.4514804051044972,
+          "volume_absolute_relative_error": 0.28384485014249583,
+          "bounding_dimension_mae": 1.9285776732893658
+        },
+        "analytical": {
+          "volumetric_iou": 0.7282758086515021,
+          "chamfer": 1.3188082480608125,
+          "volume_absolute_relative_error": 0.1991804378968256,
+          "bounding_dimension_mae": 1.8341699712349033
+        },
+        "optimized": {
+          "volumetric_iou": 0.7229713977685682,
+          "chamfer": 1.3163742389366702,
+          "volume_absolute_relative_error": 0.20943391858071062,
+          "bounding_dimension_mae": 1.8755189107746846
+        }
+      }
+    },
+    "uncalibrated_multi/normalized": {
+      "component_ids": [
+        "bearing-00084",
+        "bearing-00113",
+        "bracket-00077",
+        "bracket-00146",
+        "flange-00022",
+        "flange-00122",
+        "plate_with_holes-00022",
+        "plate_with_holes-00077",
+        "spur_gear-00108",
+        "stepped_shaft-00060",
+        "stepped_shaft-00122"
+      ],
+      "means": {
+        "neural": {
+          "volumetric_iou": 0.7602327566723747,
+          "chamfer": 0.02145937254458838,
+          "volume_absolute_relative_error": 0.2434605287076873,
+          "bounding_dimension_mae": 0.018545758099883587
+        },
+        "analytical": {
+          "volumetric_iou": 0.8765411241861437,
+          "chamfer": 0.016488137107367098,
+          "volume_absolute_relative_error": 0.1295262457523798,
+          "bounding_dimension_mae": 0.01271456078904895
+        },
+        "optimized": {
+          "volumetric_iou": 0.8720185149918277,
+          "chamfer": 0.01646462273130989,
+          "volume_absolute_relative_error": 0.13047871534191832,
+          "bounding_dimension_mae": 0.012969572267967496
+        }
+      }
+    },
+    "uncalibrated_multi/metric_mm": {
+      "component_ids": [],
+      "means": {
+        "neural": {},
+        "analytical": {},
+        "optimized": {}
+      }
+    }
+  },
+  "matched_parameters": {
+    "physical_mm": {
+      "components": 11,
+      "n": 81,
+      "mae": {
+        "neural": 1.294543225997333,
+        "analytical": 1.1676650633837464,
+        "optimized": 1.174930667768347
+      }
+    },
+    "counts": {
+      "components": 11,
+      "n": 12,
+      "mae": {
+        "neural": 0.25,
+        "analytical": 0.0,
+        "optimized": 0.0
+      }
+    },
+    "ratios": {
+      "components": 12,
+      "n": 93,
+      "mae": {
+        "neural": 0.01894240054271875,
+        "analytical": 0.00919116560446301,
+        "optimized": 0.008530940135222882
+      }
+    }
+  },
+  "phase3a_regression": {}
+}

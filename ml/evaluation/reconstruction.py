@@ -3,7 +3,7 @@ import gzip
 import hashlib
 from pathlib import Path
 import tempfile
-import sys
+import time
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -98,26 +98,24 @@ class Reconstruction:
         row=dict(component_id=component["component_id"],true_category=component["category"],
                  mode=mode,predicted_category=result["predicted_category"],valid=False,step_exported=False)
         self.rows.append(row)
+        row["reconstruction_status"]=result["reconstruction_status"]
         recipe=result.get("recipe")
         if not recipe:
-            row.update(status="insufficient_evidence",reason=result.get("warnings",[]))
+            row.update(status="insufficient_evidence",reason=result.get("reconstruction_diagnostics") or
+                       result.get("unresolved_features") or ["No validated recipe parameters were available."])
             return
         import cadquery as cq
-        root=Path(__file__).resolve().parents[2]
-        if str(root/"python-engine") not in sys.path: sys.path.insert(0,str(root/"python-engine"))
-        from cad.generators.components import build
         try:
-            predicted=build(recipe)
-            if not predicted.isValid() or predicted.Volume()<=0 or not predicted.Solids():
-                raise ValueError("Nonpositive or invalid predicted CAD")
-            row["valid"]=True
             with tempfile.TemporaryDirectory(prefix="reforge-predicted-") as tmp:
                 path=Path(tmp)/"prediction.step"
-                cq.exporters.export(predicted,str(path))
-                reloaded=cq.importers.importStep(str(path)).val()
-                if not reloaded.isValid() or not np.isclose(reloaded.Volume(),predicted.Volume(),rtol=1e-5):
-                    raise ValueError("Predicted STEP round trip failed")
+                from ml.inference.cad_export import export_prediction
+                start=time.perf_counter()
+                reloaded=export_prediction(result,path)
+                row["export_seconds"]=time.perf_counter()-start
+                row["valid"]=True
+                row["reconstruction_status"]=result["reconstruction_status"]
                 row["step_exported"]=True
+                row["export_metadata"]=result["export_metadata"]
                 truth_path=Path(tmp)/"truth.step"
                 truth_path.write_bytes(gzip.decompress((self.root/component["step"]).read_bytes()))
                 truth=cq.importers.importStep(str(truth_path)).val()
@@ -128,7 +126,8 @@ class Reconstruction:
                 row["metric_mm"]=distances(p,t,pv,tv,normalize=False)
             row["status"]="success"
         except Exception as exc:
-            row.update(status="failed",reason=f"{type(exc).__name__}: {str(exc)[:250]}")
+            row.update(status="failed",reconstruction_status=result["reconstruction_status"],
+                       reason=result.get("reconstruction_diagnostics") or [f"{type(exc).__name__}: {exc}"])
 
     def summary(self):
         def group(rows):
@@ -136,14 +135,28 @@ class Reconstruction:
                          valid_cad=sum(r["valid"] for r in rows),step_exported=sum(r["step_exported"] for r in rows),
                          valid_cad_rate=fraction(sum(r["valid"] for r in rows),len(rows)),
                          step_export_rate=fraction(sum(r["step_exported"] for r in rows),len(rows)))
+            for status in ("complete","approximate","exterior_only","insufficient_evidence"):
+                count=sum((r["reconstruction_status"]==status if r["step_exported"] else status=="insufficient_evidence") for r in rows)
+                summary[status]=count
+                summary[status+"_rate"]=fraction(count,len(rows))
             for kind in ("normalized","metric_mm"):
                 values=[r[kind] for r in rows if kind in r]
                 summary[kind]=dict(n=len(values))
                 for name in ("volumetric_iou","chamfer","volume_absolute_relative_error","bounding_dimension_mae"):
                     scores=[v[name] for v in values if v[name] is not None]
                     summary[kind][name]=float(np.mean(scores)) if scores else None
+                summary[kind]["iou_across_all_attempts"]=fraction(sum(v["volumetric_iou"] or 0. for v in values),len(rows))
+            reasons={}
+            for row in rows:
+                reasons_for_row=row.get("reason",[])
+                if isinstance(reasons_for_row,str): reasons_for_row=[reasons_for_row]
+                for reason in reasons_for_row:
+                    reasons[reason]=reasons.get(reason,0)+1
+            summary["failure_reasons"]=reasons
             return summary
         return dict(method="Stratified deterministic component selection before prediction. Group includes every abstention and failure. Canonical component origin and +Z orientation, no fitted translation or rotation. 64^3 voxel cell centers on joint AABB with 0.5% padding per side. Symmetric mean Euclidean Chamfer from 4096 area-weighted samples per shape. Normalized metrics divide each part by its own maximum bounding dimension. Millimetre metrics use predicted calibration without scaling alignment.",
                     by_mode={m:group([r for r in self.rows if r["mode"]==m]) for m in ("calibrated_multi","uncalibrated_multi")},
+                    by_category={m:{c:group([r for r in self.rows if r["mode"]==m and r["true_category"]==c])
+                                    for c in CLASSES[:-1]} for m in ("calibrated_multi","uncalibrated_multi")},
                     records=self.rows)
 

@@ -74,12 +74,12 @@ def classify(shape):
     p.update(hole_count=len(holes),hole_diameter=holes[0][2],hole_centers=[[x,y] for x,y,_ in holes])
     return q,dict(version="1",category=cat,subtype=sub,parameters=p)
 
-def recognize_shaft(shape,faces):
+def recognize_shaft(shape,faces,*,named_shaft=False):
     cyl=next(f for f in faces if f.geomType()=="CYLINDER")
     normal=BRepAdaptor_Surface(cyl.wrapped).Cylinder().Axis().Direction().Coord()
     q=canonical(shape,normal)
     box=q.BoundingBox()
-    if box.zlen<1.4*max(box.xlen,box.ylen) or not 10<box.zlen<220: raise ValueError("No supported through-hole plate or elongated turned shaft")
+    if not named_shaft and (box.zlen<1.4*max(box.xlen,box.ylen) or not 10<box.zlen<220): raise ValueError("No supported through-hole plate or elongated turned shaft")
     stages=[]
     for f in q.Faces():
         if f.geomType()=="CYLINDER":

@@ -1,0 +1,93 @@
+{
+  "method": "Stratified deterministic component selection before prediction. Group includes every abstention and failure. Canonical component origin and +Z orientation, no fitted translation or rotation. 64^3 voxel cell centers on joint AABB with 0.5% padding per side. Symmetric mean Euclidean Chamfer from 4096 area-weighted samples per shape. Normalized metrics divide each part by its own maximum bounding dimension. Millimetre metrics use predicted calibration without scaling alignment.",
+  "by_mode": {
+    "calibrated_multi": {
+      "attempted": 1,
+      "recipe_returned": 1,
+      "complete": 0,
+      "valid_cad": 1,
+      "step_exported": 1,
+      "valid_cad_rate": 1.0,
+      "step_export_rate": 1.0,
+      "normalized": {
+        "n": 1,
+        "volumetric_iou": 0.8892968770990247,
+        "chamfer": 0.01466736384338129,
+        "volume_absolute_relative_error": 0.0011447667574903135,
+        "bounding_dimension_mae": 0.0008179688399998775
+      },
+      "metric_mm": {
+        "n": 1,
+        "volumetric_iou": 0.876601871850252,
+        "chamfer": 0.5978081963830776,
+        "volume_absolute_relative_error": 0.0332697216110646,
+        "bounding_dimension_mae": 0.31602964860017363
+      }
+    },
+    "uncalibrated_multi": {
+      "attempted": 1,
+      "recipe_returned": 1,
+      "complete": 0,
+      "valid_cad": 1,
+      "step_exported": 1,
+      "valid_cad_rate": 1.0,
+      "step_export_rate": 1.0,
+      "normalized": {
+        "n": 1,
+        "volumetric_iou": 0.8825682270016266,
+        "chamfer": 0.014524219168609926,
+        "volume_absolute_relative_error": 0.009965086680287168,
+        "bounding_dimension_mae": 0.0008179688399995907
+      },
+      "metric_mm": {
+        "n": 0,
+        "volumetric_iou": null,
+        "chamfer": null,
+        "volume_absolute_relative_error": null,
+        "bounding_dimension_mae": null
+      }
+    }
+  },
+  "records": [
+    {
+      "component_id": "bearing-00008",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.10203879999971832,
+      "normalized": {
+        "volumetric_iou": 0.8892968770990247,
+        "chamfer": 0.01466736384338129,
+        "volume_absolute_relative_error": 0.0011447667574903135,
+        "bounding_dimension_mae": 0.0008179688399998775
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.876601871850252,
+        "chamfer": 0.5978081963830776,
+        "volume_absolute_relative_error": 0.0332697216110646,
+        "bounding_dimension_mae": 0.31602964860017363
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00008",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.12162920000264421,
+      "normalized": {
+        "volumetric_iou": 0.8825682270016266,
+        "chamfer": 0.014524219168609926,
+        "volume_absolute_relative_error": 0.009965086680287168,
+        "bounding_dimension_mae": 0.0008179688399995907
+      },
+      "status": "success"
+    }
+  ]
+}

@@ -1,0 +1,3631 @@
+{
+  "method": "Stratified deterministic component selection before prediction. Group includes every abstention and failure. Canonical component origin and +Z orientation, no fitted translation or rotation. 64^3 voxel cell centers on joint AABB with 0.5% padding per side. Symmetric mean Euclidean Chamfer from 4096 area-weighted samples per shape. Normalized metrics divide each part by its own maximum bounding dimension. Millimetre metrics use predicted calibration without scaling alignment.",
+  "by_mode": {
+    "calibrated_multi": {
+      "attempted": 60,
+      "recipe_returned": 57,
+      "valid_cad": 57,
+      "step_exported": 57,
+      "valid_cad_rate": 0.95,
+      "step_export_rate": 0.95,
+      "complete": 0,
+      "complete_rate": 0.0,
+      "approximate": 50,
+      "approximate_rate": 0.8333333333333334,
+      "exterior_only": 7,
+      "exterior_only_rate": 0.11666666666666667,
+      "insufficient_evidence": 3,
+      "insufficient_evidence_rate": 0.05,
+      "normalized": {
+        "n": 57,
+        "volumetric_iou": 0.74354004797844,
+        "chamfer": 0.01999590063397776,
+        "volume_absolute_relative_error": 0.277425102023855,
+        "bounding_dimension_mae": 0.017740753679412517,
+        "iou_across_all_attempts": 0.7063630455795182
+      },
+      "metric_mm": {
+        "n": 48,
+        "volumetric_iou": 0.682555184485075,
+        "chamfer": 1.325444999195428,
+        "volume_absolute_relative_error": 0.30746056016201967,
+        "bounding_dimension_mae": 1.764793185806857,
+        "iou_across_all_attempts": 0.54604414758806
+      },
+      "failure_reasons": {
+        "Neural recipe: Unavailable or invalid keyway_z": 3
+      }
+    },
+    "uncalibrated_multi": {
+      "attempted": 60,
+      "recipe_returned": 53,
+      "valid_cad": 53,
+      "step_exported": 53,
+      "valid_cad_rate": 0.8833333333333333,
+      "step_export_rate": 0.8833333333333333,
+      "complete": 0,
+      "complete_rate": 0.0,
+      "approximate": 46,
+      "approximate_rate": 0.7666666666666667,
+      "exterior_only": 7,
+      "exterior_only_rate": 0.11666666666666667,
+      "insufficient_evidence": 7,
+      "insufficient_evidence_rate": 0.11666666666666667,
+      "normalized": {
+        "n": 53,
+        "volumetric_iou": 0.7281859785900848,
+        "chamfer": 0.02079117374386059,
+        "volume_absolute_relative_error": 0.29166961618188736,
+        "bounding_dimension_mae": 0.01792556570109972,
+        "iou_across_all_attempts": 0.6432309477545751
+      },
+      "metric_mm": {
+        "n": 0,
+        "volumetric_iou": null,
+        "chamfer": null,
+        "volume_absolute_relative_error": null,
+        "bounding_dimension_mae": null,
+        "iou_across_all_attempts": 0.0
+      },
+      "failure_reasons": {
+        "Neural recipe: Unavailable or invalid rib_length": 1,
+        "Neural recipe: Unavailable or invalid hole_count": 3,
+        "Neural recipe: Unavailable or invalid keyway_z": 3
+      }
+    }
+  },
+  "by_category": {
+    "calibrated_multi": {
+      "spur_gear": {
+        "attempted": 10,
+        "recipe_returned": 10,
+        "valid_cad": 10,
+        "step_exported": 10,
+        "valid_cad_rate": 1.0,
+        "step_export_rate": 1.0,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 10,
+        "approximate_rate": 1.0,
+        "exterior_only": 0,
+        "exterior_only_rate": 0.0,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": 0.0,
+        "normalized": {
+          "n": 10,
+          "volumetric_iou": 0.748449472403594,
+          "chamfer": 0.020283974804203478,
+          "volume_absolute_relative_error": 0.261209337659016,
+          "bounding_dimension_mae": 0.011445735470114711,
+          "iou_across_all_attempts": 0.7484494724035942
+        },
+        "metric_mm": {
+          "n": 10,
+          "volumetric_iou": 0.7398365317400177,
+          "chamfer": 1.0018383829584914,
+          "volume_absolute_relative_error": 0.25089373316690766,
+          "bounding_dimension_mae": 0.8651787262121975,
+          "iou_across_all_attempts": 0.7398365317400177
+        },
+        "failure_reasons": {}
+      },
+      "flange": {
+        "attempted": 10,
+        "recipe_returned": 10,
+        "valid_cad": 10,
+        "step_exported": 10,
+        "valid_cad_rate": 1.0,
+        "step_export_rate": 1.0,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 10,
+        "approximate_rate": 1.0,
+        "exterior_only": 0,
+        "exterior_only_rate": 0.0,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": 0.0,
+        "normalized": {
+          "n": 10,
+          "volumetric_iou": 0.8548089865334036,
+          "chamfer": 0.016371068416642234,
+          "volume_absolute_relative_error": 0.11622800262607036,
+          "bounding_dimension_mae": 0.006400155586166722,
+          "iou_across_all_attempts": 0.8548089865334036
+        },
+        "metric_mm": {
+          "n": 10,
+          "volumetric_iou": 0.824097506766452,
+          "chamfer": 1.0135856337856664,
+          "volume_absolute_relative_error": 0.11412368184668782,
+          "bounding_dimension_mae": 0.9422599916799733,
+          "iou_across_all_attempts": 0.824097506766452
+        },
+        "failure_reasons": {}
+      },
+      "stepped_shaft": {
+        "attempted": 10,
+        "recipe_returned": 7,
+        "valid_cad": 7,
+        "step_exported": 7,
+        "valid_cad_rate": 0.7,
+        "step_export_rate": 0.7,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 7,
+        "approximate_rate": 0.7,
+        "exterior_only": 0,
+        "exterior_only_rate": 0.0,
+        "insufficient_evidence": 3,
+        "insufficient_evidence_rate": 0.3,
+        "normalized": {
+          "n": 7,
+          "volumetric_iou": 0.7839065539768211,
+          "chamfer": 0.025363628901098507,
+          "volume_absolute_relative_error": 0.13509624564585593,
+          "bounding_dimension_mae": 0.022854237066188898,
+          "iou_across_all_attempts": 0.5487345877837748
+        },
+        "metric_mm": {
+          "n": 5,
+          "volumetric_iou": 0.7234480724366992,
+          "chamfer": 1.7756754596198523,
+          "volume_absolute_relative_error": 0.2708371170391382,
+          "bounding_dimension_mae": 3.500456870835437,
+          "iou_across_all_attempts": 0.3617240362183496
+        },
+        "failure_reasons": {
+          "Neural recipe: Unavailable or invalid keyway_z": 3
+        }
+      },
+      "bracket": {
+        "attempted": 10,
+        "recipe_returned": 10,
+        "valid_cad": 10,
+        "step_exported": 10,
+        "valid_cad_rate": 1.0,
+        "step_export_rate": 1.0,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 10,
+        "approximate_rate": 1.0,
+        "exterior_only": 0,
+        "exterior_only_rate": 0.0,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": 0.0,
+        "normalized": {
+          "n": 10,
+          "volumetric_iou": 0.6716744960964602,
+          "chamfer": 0.018527785334230877,
+          "volume_absolute_relative_error": 0.40816400533537067,
+          "bounding_dimension_mae": 0.0453129001993127,
+          "iou_across_all_attempts": 0.6716744960964602
+        },
+        "metric_mm": {
+          "n": 6,
+          "volumetric_iou": 0.5068062285829074,
+          "chamfer": 1.3702333447278312,
+          "volume_absolute_relative_error": 0.25341663629017197,
+          "bounding_dimension_mae": 3.103933305874722,
+          "iou_across_all_attempts": 0.3040837371497444
+        },
+        "failure_reasons": {}
+      },
+      "bearing": {
+        "attempted": 10,
+        "recipe_returned": 10,
+        "valid_cad": 10,
+        "step_exported": 10,
+        "valid_cad_rate": 1.0,
+        "step_export_rate": 1.0,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 3,
+        "approximate_rate": 0.3,
+        "exterior_only": 7,
+        "exterior_only_rate": 0.7,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": 0.0,
+        "normalized": {
+          "n": 10,
+          "volumetric_iou": 0.6271417253080259,
+          "chamfer": 0.024989022804435303,
+          "volume_absolute_relative_error": 0.46304325582520994,
+          "bounding_dimension_mae": 0.007383388472683898,
+          "iou_across_all_attempts": 0.6271417253080259
+        },
+        "metric_mm": {
+          "n": 10,
+          "volumetric_iou": 0.5781598205791824,
+          "chamfer": 1.69119674874681,
+          "volume_absolute_relative_error": 0.5255681198420354,
+          "bounding_dimension_mae": 1.2610166289410558,
+          "iou_across_all_attempts": 0.5781598205791824
+        },
+        "failure_reasons": {}
+      },
+      "plate_with_holes": {
+        "attempted": 10,
+        "recipe_returned": 10,
+        "valid_cad": 10,
+        "step_exported": 10,
+        "valid_cad_rate": 1.0,
+        "step_export_rate": 1.0,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 10,
+        "approximate_rate": 1.0,
+        "exterior_only": 0,
+        "exterior_only_rate": 0.0,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": 0.0,
+        "normalized": {
+          "n": 10,
+          "volumetric_iou": 0.7873690053518496,
+          "chamfer": 0.016050242023392378,
+          "volume_absolute_relative_error": 0.23811110813820724,
+          "bounding_dimension_mae": 0.014582150298041071,
+          "iou_across_all_attempts": 0.7873690053518496
+        },
+        "metric_mm": {
+          "n": 7,
+          "volumetric_iou": 0.6690903615351634,
+          "chamfer": 1.350767848572089,
+          "volume_absolute_relative_error": 0.42536659089770146,
+          "bounding_dimension_mae": 2.557090751567337,
+          "iou_across_all_attempts": 0.4683632530746144
+        },
+        "failure_reasons": {}
+      }
+    },
+    "uncalibrated_multi": {
+      "spur_gear": {
+        "attempted": 10,
+        "recipe_returned": 8,
+        "valid_cad": 8,
+        "step_exported": 8,
+        "valid_cad_rate": 0.8,
+        "step_export_rate": 0.8,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 8,
+        "approximate_rate": 0.8,
+        "exterior_only": 0,
+        "exterior_only_rate": 0.0,
+        "insufficient_evidence": 2,
+        "insufficient_evidence_rate": 0.2,
+        "normalized": {
+          "n": 8,
+          "volumetric_iou": 0.749407544919434,
+          "chamfer": 0.019142807232422135,
+          "volume_absolute_relative_error": 0.2513686313990836,
+          "bounding_dimension_mae": 0.007487598203844521,
+          "iou_across_all_attempts": 0.5995260359355472
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": 0.0
+        },
+        "failure_reasons": {
+          "Neural recipe: Unavailable or invalid hole_count": 2
+        }
+      },
+      "flange": {
+        "attempted": 10,
+        "recipe_returned": 10,
+        "valid_cad": 10,
+        "step_exported": 10,
+        "valid_cad_rate": 1.0,
+        "step_export_rate": 1.0,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 10,
+        "approximate_rate": 1.0,
+        "exterior_only": 0,
+        "exterior_only_rate": 0.0,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": 0.0,
+        "normalized": {
+          "n": 10,
+          "volumetric_iou": 0.8124907684973228,
+          "chamfer": 0.018361518320481857,
+          "volume_absolute_relative_error": 0.14735610052211764,
+          "bounding_dimension_mae": 0.008412628098899609,
+          "iou_across_all_attempts": 0.8124907684973228
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": 0.0
+        },
+        "failure_reasons": {}
+      },
+      "stepped_shaft": {
+        "attempted": 10,
+        "recipe_returned": 7,
+        "valid_cad": 7,
+        "step_exported": 7,
+        "valid_cad_rate": 0.7,
+        "step_export_rate": 0.7,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 7,
+        "approximate_rate": 0.7,
+        "exterior_only": 0,
+        "exterior_only_rate": 0.0,
+        "insufficient_evidence": 3,
+        "insufficient_evidence_rate": 0.3,
+        "normalized": {
+          "n": 7,
+          "volumetric_iou": 0.7816096227710542,
+          "chamfer": 0.02465773401612039,
+          "volume_absolute_relative_error": 0.1596704492979808,
+          "bounding_dimension_mae": 0.02692832115681918,
+          "iou_across_all_attempts": 0.5471267359397379
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": 0.0
+        },
+        "failure_reasons": {
+          "Neural recipe: Unavailable or invalid keyway_z": 3
+        }
+      },
+      "bracket": {
+        "attempted": 10,
+        "recipe_returned": 9,
+        "valid_cad": 9,
+        "step_exported": 9,
+        "valid_cad_rate": 0.9,
+        "step_export_rate": 0.9,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 9,
+        "approximate_rate": 0.9,
+        "exterior_only": 0,
+        "exterior_only_rate": 0.0,
+        "insufficient_evidence": 1,
+        "insufficient_evidence_rate": 0.1,
+        "normalized": {
+          "n": 9,
+          "volumetric_iou": 0.6493070218113631,
+          "chamfer": 0.02177767165477013,
+          "volume_absolute_relative_error": 0.4791902948925807,
+          "bounding_dimension_mae": 0.044409286890845764,
+          "iou_across_all_attempts": 0.5843763196302267
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": 0.0
+        },
+        "failure_reasons": {
+          "Neural recipe: Unavailable or invalid rib_length": 1
+        }
+      },
+      "bearing": {
+        "attempted": 10,
+        "recipe_returned": 10,
+        "valid_cad": 10,
+        "step_exported": 10,
+        "valid_cad_rate": 1.0,
+        "step_export_rate": 1.0,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 3,
+        "approximate_rate": 0.3,
+        "exterior_only": 7,
+        "exterior_only_rate": 0.7,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": 0.0,
+        "normalized": {
+          "n": 10,
+          "volumetric_iou": 0.6222677100422269,
+          "chamfer": 0.024982931434579365,
+          "volume_absolute_relative_error": 0.45475330165560635,
+          "bounding_dimension_mae": 0.0072679577329788385,
+          "iou_across_all_attempts": 0.622267710042227
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": 0.0
+        },
+        "failure_reasons": {}
+      },
+      "plate_with_holes": {
+        "attempted": 10,
+        "recipe_returned": 9,
+        "valid_cad": 9,
+        "step_exported": 9,
+        "valid_cad_rate": 0.9,
+        "step_export_rate": 0.9,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 9,
+        "approximate_rate": 0.9,
+        "exterior_only": 0,
+        "exterior_only_rate": 0.0,
+        "insufficient_evidence": 1,
+        "insufficient_evidence_rate": 0.1,
+        "normalized": {
+          "n": 9,
+          "volumetric_iou": 0.7706645738693187,
+          "chamfer": 0.016304674445427568,
+          "volume_absolute_relative_error": 0.22178230950567024,
+          "bounding_dimension_mae": 0.016129612010377603,
+          "iou_across_all_attempts": 0.6935981164823869
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": 0.0
+        },
+        "failure_reasons": {
+          "Neural recipe: Unavailable or invalid hole_count": 1
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "component_id": "bearing-00009",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.07588279999981751,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5586066846026491,
+        "chamfer": 0.02903740682675418,
+        "volume_absolute_relative_error": 0.7760327610597654,
+        "bounding_dimension_mae": 0.008947592086188338
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.4910363203642384,
+        "chamfer": 2.8483541244849655,
+        "volume_absolute_relative_error": 1.003071652483276,
+        "bounding_dimension_mae": 3.2629343536931024
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00009",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.05292830000144022,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5577479338842976,
+        "chamfer": 0.02902774978333702,
+        "volume_absolute_relative_error": 0.7756587924667369,
+        "bounding_dimension_mae": 0.008897004359310604
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00016",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.20669340000131342,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 14
+      },
+      "normalized": {
+        "volumetric_iou": 0.7723068343525249,
+        "chamfer": 0.017558321872686383,
+        "volume_absolute_relative_error": 0.11338455672866694,
+        "bounding_dimension_mae": 0.006943271727302515
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.6263296869105998,
+        "chamfer": 1.0685469077467329,
+        "volume_absolute_relative_error": 0.2584393430344452,
+        "bounding_dimension_mae": 1.9884729128896599
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00016",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.20433730000149808,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 14
+      },
+      "normalized": {
+        "volumetric_iou": 0.7492495711835334,
+        "chamfer": 0.018199740337681264,
+        "volume_absolute_relative_error": 0.13037918811857063,
+        "bounding_dimension_mae": 0.009045937945751583
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00023",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.05357050000020536,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5533941262541806,
+        "chamfer": 0.028048993536376778,
+        "volume_absolute_relative_error": 0.8076183927310487,
+        "bounding_dimension_mae": 0.006576126331874006
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5524861517558528,
+        "chamfer": 2.0791967890886416,
+        "volume_absolute_relative_error": 0.8264877842287435,
+        "bounding_dimension_mae": 0.675659229960992
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00023",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.05505289999928209,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5619708925585284,
+        "chamfer": 0.027489142301775106,
+        "volume_absolute_relative_error": 0.7831179943812935,
+        "bounding_dimension_mae": 0.005469698157282321
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00047",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.06253449999894656,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6085003682659933,
+        "chamfer": 0.027151526353730315,
+        "volume_absolute_relative_error": 0.6414248812465788,
+        "bounding_dimension_mae": 0.005583043517968196
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5778472894798837,
+        "chamfer": 1.3975629216507472,
+        "volume_absolute_relative_error": 0.5731923113431143,
+        "bounding_dimension_mae": 0.7192100607194624
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00047",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.048911199999565724,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6080977946207695,
+        "chamfer": 0.026226815057381905,
+        "volume_absolute_relative_error": 0.6085217037510897,
+        "bounding_dimension_mae": 0.004433450740656745
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00052",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.25214650000089023,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 14
+      },
+      "normalized": {
+        "volumetric_iou": 0.7185334901030987,
+        "chamfer": 0.018681425249132612,
+        "volume_absolute_relative_error": 0.14546127449319946,
+        "bounding_dimension_mae": 0.010491935248075549
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7074768667425404,
+        "chamfer": 1.4459237894856143,
+        "volume_absolute_relative_error": 0.17328153306645114,
+        "bounding_dimension_mae": 1.2925488059600465
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00052",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.1597808000005898,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 14
+      },
+      "normalized": {
+        "volumetric_iou": 0.6866347127007466,
+        "chamfer": 0.01954235632977306,
+        "volume_absolute_relative_error": 0.11771856373490866,
+        "bounding_dimension_mae": 0.010189621129701842
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00061",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.0598002999995515,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5508532244556114,
+        "chamfer": 0.0316419572321344,
+        "volume_absolute_relative_error": 0.8335912168383763,
+        "bounding_dimension_mae": 0.01268127480470573
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5316295016750419,
+        "chamfer": 2.3162448314604895,
+        "volume_absolute_relative_error": 0.8613465200530646,
+        "bounding_dimension_mae": 1.188838116878711
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00061",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.056010000000242144,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5536353114478114,
+        "chamfer": 0.03166743716430589,
+        "volume_absolute_relative_error": 0.8324356690622667,
+        "bounding_dimension_mae": 0.012681274804707729
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00085",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.05183979999856092,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5773540933207716,
+        "chamfer": 0.02467533454078881,
+        "volume_absolute_relative_error": 0.5506248944376297,
+        "bounding_dimension_mae": 0.0021003516997122884
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5372464658881376,
+        "chamfer": 1.046542980611824,
+        "volume_absolute_relative_error": 0.6236510633013523,
+        "bounding_dimension_mae": 0.5407962112198673
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00085",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.0466627999994671,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5813842570798543,
+        "chamfer": 0.024439190799965302,
+        "volume_absolute_relative_error": 0.5467195708056921,
+        "bounding_dimension_mae": 0.0015123799440354135
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00092",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.23351719999845955,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 14
+      },
+      "normalized": {
+        "volumetric_iou": 0.750840615546002,
+        "chamfer": 0.018189260610668646,
+        "volume_absolute_relative_error": 0.08312787534877157,
+        "bounding_dimension_mae": 0.01255925446238848
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.6096270004358927,
+        "chamfer": 1.136270654317471,
+        "volume_absolute_relative_error": 0.15995685773854276,
+        "bounding_dimension_mae": 1.5958813176872038
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00092",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.16197139999894716,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 14
+      },
+      "normalized": {
+        "volumetric_iou": 0.7429288107673012,
+        "chamfer": 0.018260797231059056,
+        "volume_absolute_relative_error": 0.07383479057343173,
+        "bounding_dimension_mae": 0.01249578219410602
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00109",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.05423079999854963,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5812993800899477,
+        "chamfer": 0.02823424830884272,
+        "volume_absolute_relative_error": 0.3095073390187593,
+        "bounding_dimension_mae": 0.004551868407576709
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5627085449006238,
+        "chamfer": 1.9468078480010158,
+        "volume_absolute_relative_error": 0.3443639701535123,
+        "bounding_dimension_mae": 0.6490229766024065
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00109",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.04732270000022254,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5812993800899477,
+        "chamfer": 0.0283013511863549,
+        "volume_absolute_relative_error": 0.30950733901871624,
+        "bounding_dimension_mae": 0.0045518684075804465
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00123",
+      "true_category": "bearing",
+      "mode": "calibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.042635100000552484,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5997284360894797,
+        "chamfer": 0.02667175351323816,
+        "volume_absolute_relative_error": 0.369659366349303,
+        "bounding_dimension_mae": 0.003399166441047171
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5852103776390127,
+        "chamfer": 1.6265166406205993,
+        "volume_absolute_relative_error": 0.4318901630178517,
+        "bounding_dimension_mae": 0.6968023037991067
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bearing-00123",
+      "true_category": "bearing",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bearing",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "exterior_only",
+      "export_seconds": 0.05587320000086038,
+      "export_metadata": {
+        "reconstruction_status": "exterior_only",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5997284360894797,
+        "chamfer": 0.02667473415416012,
+        "volume_absolute_relative_error": 0.3696394046433575,
+        "bounding_dimension_mae": 0.003402559646655682
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00009",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.15670359999967332,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7393398113746785,
+        "chamfer": 0.017103860830677376,
+        "volume_absolute_relative_error": 0.07850883865457234,
+        "bounding_dimension_mae": 0.02005496252427767
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.24315013321767148,
+        "chamfer": 1.451975636236019,
+        "volume_absolute_relative_error": 0.23094494483011885,
+        "bounding_dimension_mae": 4.603458230281665
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00009",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.13421500000004016,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7695311335658291,
+        "chamfer": 0.017026995146862605,
+        "volume_absolute_relative_error": 0.16485237390512383,
+        "bounding_dimension_mae": 0.024003403491473157
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00023",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.11202610000145796,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7832500403030792,
+        "chamfer": 0.01820273455543384,
+        "volume_absolute_relative_error": 0.28256029873844307,
+        "bounding_dimension_mae": 0.07122703637517885
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7767612445590844,
+        "chamfer": 1.3084251708835004,
+        "volume_absolute_relative_error": 0.3046497170351395,
+        "bounding_dimension_mae": 5.294505707741334
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00023",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.14361769999959506,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7951612903225806,
+        "chamfer": 0.01684610030681115,
+        "volume_absolute_relative_error": 0.2615911516901647,
+        "bounding_dimension_mae": 0.06245725655089942
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00054",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.11477750000085507,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7515657620041754,
+        "chamfer": 0.014938852611981933,
+        "volume_absolute_relative_error": 0.29759446106679377,
+        "bounding_dimension_mae": 0.02605937220542054
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5285563103813198,
+        "chamfer": 1.3109147224387838,
+        "volume_absolute_relative_error": 0.01072060643867343,
+        "bounding_dimension_mae": 2.502935454720332
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00054",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.11010779999924125,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7517924206213725,
+        "chamfer": 0.014732209758152547,
+        "volume_absolute_relative_error": 0.2921086961094639,
+        "bounding_dimension_mae": 0.023883181432046114
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00061",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.12756370000170136,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5474768942518772,
+        "chamfer": 0.023345656279060944,
+        "volume_absolute_relative_error": 0.7414333875190429,
+        "bounding_dimension_mae": 0.05722574953059647
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00061",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.12236959999972896,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5667058231246853,
+        "chamfer": 0.023510821083759913,
+        "volume_absolute_relative_error": 0.745944976906067,
+        "bounding_dimension_mae": 0.05629743773698376
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00078",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.12610880000102043,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5253436264356995,
+        "chamfer": 0.019799130466015835,
+        "volume_absolute_relative_error": 0.8367058312437363,
+        "bounding_dimension_mae": 0.06925857452243284
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00078",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.12018369999896095,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5705652395611036,
+        "chamfer": 0.017150137100594993,
+        "volume_absolute_relative_error": 0.669115171575233,
+        "bounding_dimension_mae": 0.05652298020059691
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00085",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.1478545000009035,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.708277893936514,
+        "chamfer": 0.020671714554505703,
+        "volume_absolute_relative_error": 0.24561047091876498,
+        "bounding_dimension_mae": 0.02507090279732434
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.6182238667900093,
+        "chamfer": 1.156272869748793,
+        "volume_absolute_relative_error": 0.1689109160310131,
+        "bounding_dimension_mae": 1.6911744314796675
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00085",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.13373519999913697,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7017360285374554,
+        "chamfer": 0.02172542180272049,
+        "volume_absolute_relative_error": 0.27061594876460704,
+        "bounding_dimension_mae": 0.029411161407170372
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00092",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.1028654000001552,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7053684879288437,
+        "chamfer": 0.017037541716539324,
+        "volume_absolute_relative_error": 0.37677711518681556,
+        "bounding_dimension_mae": 0.0588986324845824
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.4132179583646852,
+        "chamfer": 1.549676285816647,
+        "volume_absolute_relative_error": 0.11866936352997835,
+        "bounding_dimension_mae": 3.6611257482803317
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00092",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": false,
+      "step_exported": false,
+      "reconstruction_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "reason": [
+        "Neural recipe: Unavailable or invalid rib_length"
+      ]
+    },
+    {
+      "component_id": "bracket-00109",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.11776500000087253,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5742454841243128,
+        "chamfer": 0.021052665131546317,
+        "volume_absolute_relative_error": 0.6454187922697805,
+        "bounding_dimension_mae": 0.006659668341351417
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.4609278581846741,
+        "chamfer": 1.4441353832432444,
+        "volume_absolute_relative_error": 0.6866042698761087,
+        "bounding_dimension_mae": 0.8704002627450009
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00109",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.15424429999984568,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5742454841243128,
+        "chamfer": 0.021459583472503794,
+        "volume_absolute_relative_error": 0.669649121298132,
+        "bounding_dimension_mae": 0.008089111303338115
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00116",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.09434719999990193,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7218092346351167,
+        "chamfer": 0.01805017808288932,
+        "volume_absolute_relative_error": 0.13019924528406313,
+        "bounding_dimension_mae": 0.06477937387010267
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00116",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.15180560000044352,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5577067366954285,
+        "chamfer": 0.043866346102435574,
+        "volume_absolute_relative_error": 0.5459445605704631,
+        "bounding_dimension_mae": 0.06468789400578857
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00123",
+      "true_category": "bracket",
+      "mode": "calibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.13210959999923944,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6600677259703047,
+        "chamfer": 0.015075519113658176,
+        "volume_absolute_relative_error": 0.44683161247169445,
+        "bounding_dimension_mae": 0.05389472934185979
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "bracket-00123",
+      "true_category": "bracket",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "bracket",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.1420947000005981,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5563190397494999,
+        "chamfer": 0.019681430119090095,
+        "volume_absolute_relative_error": 0.6928906532139716,
+        "bounding_dimension_mae": 0.07433115588931549
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00023",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.11120019999907527,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8334389857369255,
+        "chamfer": 0.016222125958843633,
+        "volume_absolute_relative_error": 0.12170926796282665,
+        "bounding_dimension_mae": 0.004662127743387294
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8305649597968684,
+        "chamfer": 0.7226013607297737,
+        "volume_absolute_relative_error": 0.10839112771543233,
+        "bounding_dimension_mae": 0.31339505891434233
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00023",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.11710449999918637,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7967158200089788,
+        "chamfer": 0.018314614004254343,
+        "volume_absolute_relative_error": 0.1516711538303974,
+        "bounding_dimension_mae": 0.006129081356456197
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00030",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.13241109999944456,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9470013947001394,
+        "chamfer": 0.012102580000578502,
+        "volume_absolute_relative_error": 0.012670880266175587,
+        "bounding_dimension_mae": 0.0012506182144941813
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8290109103917009,
+        "chamfer": 1.0870019734804033,
+        "volume_absolute_relative_error": 0.13603182317951631,
+        "bounding_dimension_mae": 1.9955899267472006
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00030",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.13863599999967846,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9398546975865404,
+        "chamfer": 0.012257692091169673,
+        "volume_absolute_relative_error": 0.031062367371232746,
+        "bounding_dimension_mae": 0.0018361505897910857
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00054",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.1598145999996632,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8457144147398844,
+        "chamfer": 0.015206354763051117,
+        "volume_absolute_relative_error": 0.1504639757759208,
+        "bounding_dimension_mae": 0.006371028614430035
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8046553267681289,
+        "chamfer": 0.8125382413058045,
+        "volume_absolute_relative_error": 0.09061916818341155,
+        "bounding_dimension_mae": 1.0775111562639526
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00054",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.19200219999947876,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.784320809248555,
+        "chamfer": 0.01733849013659346,
+        "volume_absolute_relative_error": 0.2094998072358625,
+        "bounding_dimension_mae": 0.008566539988534932
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00061",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.1572321000003285,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8988741044012283,
+        "chamfer": 0.01429651042323242,
+        "volume_absolute_relative_error": 0.02724701202520751,
+        "bounding_dimension_mae": 0.0028641972881541153
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8949521812509589,
+        "chamfer": 0.9637498893279749,
+        "volume_absolute_relative_error": 0.0014545504522811786,
+        "bounding_dimension_mae": 0.5539852773759014
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00061",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.20516439999846625,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7399803758774247,
+        "chamfer": 0.020854442922887195,
+        "volume_absolute_relative_error": 0.16966527813321375,
+        "bounding_dimension_mae": 0.010468503983892688
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00078",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.0881546000000526,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7681751238452269,
+        "chamfer": 0.02195864124906511,
+        "volume_absolute_relative_error": 0.1965641169409313,
+        "bounding_dimension_mae": 0.014734105407025688
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7501597587362804,
+        "chamfer": 1.2056850149181553,
+        "volume_absolute_relative_error": 0.14136874343734604,
+        "bounding_dimension_mae": 1.5680595494756566
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00078",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.09350610000001325,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6445767018857831,
+        "chamfer": 0.029969366340764914,
+        "volume_absolute_relative_error": 0.32996324450595393,
+        "bounding_dimension_mae": 0.02409403242662166
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00085",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.17293959999915387,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9299584977199364,
+        "chamfer": 0.012865650840249779,
+        "volume_absolute_relative_error": 0.07408304229434841,
+        "bounding_dimension_mae": 0.0028648267835334105
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.9062866765321222,
+        "chamfer": 0.997354285668431,
+        "volume_absolute_relative_error": 0.05293961945136998,
+        "bounding_dimension_mae": 0.5317688823182992
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00085",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.2091719000000012,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8435572309801234,
+        "chamfer": 0.014529269589966108,
+        "volume_absolute_relative_error": 0.003576734010519663,
+        "bounding_dimension_mae": 0.0003156796512412315
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00109",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.1578655000012077,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8845097396870196,
+        "chamfer": 0.014091804464018236,
+        "volume_absolute_relative_error": 0.04014614107673148,
+        "bounding_dimension_mae": 0.001403990287487981
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8691674758522001,
+        "chamfer": 0.9012731360229151,
+        "volume_absolute_relative_error": 0.0061531589470994385,
+        "bounding_dimension_mae": 0.6003946724223255
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00109",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.14219369999955234,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9408943965517241,
+        "chamfer": 0.013024622657016979,
+        "volume_absolute_relative_error": 0.028904674324723427,
+        "bounding_dimension_mae": 0.002550004072331672
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00123",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.09664950000114914,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8913946524966262,
+        "chamfer": 0.014023987426679652,
+        "volume_absolute_relative_error": 0.11171677526904615,
+        "bounding_dimension_mae": 0.003721546650354124
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8862393649587266,
+        "chamfer": 1.0844022434402776,
+        "volume_absolute_relative_error": 0.10895303679253883,
+        "bounding_dimension_mae": 0.3382630546801379
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00123",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.10379090000060387,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8646676788124157,
+        "chamfer": 0.014722329258082506,
+        "volume_absolute_relative_error": 0.12887799335539496,
+        "bounding_dimension_mae": 0.004082111766450384
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00130",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.22556369999983872,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7489534627530662,
+        "chamfer": 0.023386046036294475,
+        "volume_absolute_relative_error": 0.24812168016510672,
+        "bounding_dimension_mae": 0.01609653528149708
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7056791084724318,
+        "chamfer": 1.2335937198403644,
+        "volume_absolute_relative_error": 0.27801018266953875,
+        "bounding_dimension_mae": 1.295050091832369
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00130",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.18049150000115333,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7820340227634317,
+        "chamfer": 0.021797845523410034,
+        "volume_absolute_relative_error": 0.21885671620223737,
+        "bounding_dimension_mae": 0.013801423639281885
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00139",
+      "true_category": "flange",
+      "mode": "calibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.17853480000121635,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8000694892539832,
+        "chamfer": 0.019556983004409428,
+        "volume_absolute_relative_error": 0.17955713448440888,
+        "bounding_dimension_mae": 0.010032579591303306
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7642593049051023,
+        "chamfer": 1.127656473122563,
+        "volume_absolute_relative_error": 0.21731540763834375,
+        "bounding_dimension_mae": 1.1485822467695481
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "flange-00139",
+      "true_category": "flange",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.21479269999872486,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7883059512582519,
+        "chamfer": 0.020806510680673344,
+        "volume_absolute_relative_error": 0.20148303625164057,
+        "bounding_dimension_mae": 0.012282753514394359
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00016",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.08140690000072937,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7253883422406473,
+        "chamfer": 0.017778581161059015,
+        "volume_absolute_relative_error": 0.37417220977975724,
+        "bounding_dimension_mae": 0.008536721290496083
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5952547662392222,
+        "chamfer": 1.5701523718074109,
+        "volume_absolute_relative_error": 0.6620575757750159,
+        "bounding_dimension_mae": 3.542017542151433
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00016",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.1023693999995885,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7249248769579411,
+        "chamfer": 0.017783414411383994,
+        "volume_absolute_relative_error": 0.3720544361204264,
+        "bounding_dimension_mae": 0.008467047467739311
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00030",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.12610189999941213,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5610346110904354,
+        "chamfer": 0.02883520251893384,
+        "volume_absolute_relative_error": 0.40182035992253273,
+        "bounding_dimension_mae": 0.07137757343594497
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.49653622626888805,
+        "chamfer": 1.6269808350589083,
+        "volume_absolute_relative_error": 0.46469630893792985,
+        "bounding_dimension_mae": 4.657512222202666
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00030",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.11199910000141244,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.5591297880252882,
+        "chamfer": 0.02944646805570427,
+        "volume_absolute_relative_error": 0.4110935382006989,
+        "bounding_dimension_mae": 0.07462290432572459
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00047",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.15310719999979483,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8709072426537222,
+        "chamfer": 0.010901524067959167,
+        "volume_absolute_relative_error": 0.1254975354227396,
+        "bounding_dimension_mae": 0.008689035176977495
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00047",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.1477044000002934,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8732765005278833,
+        "chamfer": 0.010478776900303601,
+        "volume_absolute_relative_error": 0.10606985141145282,
+        "bounding_dimension_mae": 0.004638577690656597
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00071",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.08972630000062054,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.800548620497734,
+        "chamfer": 0.015241412419060444,
+        "volume_absolute_relative_error": 0.22814312634326728,
+        "bounding_dimension_mae": 0.005933528126574171
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.677651258325689,
+        "chamfer": 1.6961806339375618,
+        "volume_absolute_relative_error": 0.4673614127538652,
+        "bounding_dimension_mae": 3.9674937933282712
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00071",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.10062990000005811,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8001272315216095,
+        "chamfer": 0.015138589086579153,
+        "volume_absolute_relative_error": 0.22664056996854526,
+        "bounding_dimension_mae": 0.0059335281265735325
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00081",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.08751309999934165,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.895269324589115,
+        "chamfer": 0.012463126213918856,
+        "volume_absolute_relative_error": 0.10933327957053174,
+        "bounding_dimension_mae": 0.0030304201687687596
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00081",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": false,
+      "step_exported": false,
+      "reconstruction_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "reason": [
+        "Neural recipe: Unavailable or invalid hole_count"
+      ]
+    },
+    {
+      "component_id": "plate_with_holes-00106",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.09590299999945273,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9159617543296985,
+        "chamfer": 0.011842678539056857,
+        "volume_absolute_relative_error": 0.07996602341337304,
+        "bounding_dimension_mae": 0.002345335074150167
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00106",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "flange",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.16680839999935415,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7807239910768606,
+        "chamfer": 0.015385446721880627,
+        "volume_absolute_relative_error": 0.0802406819175263,
+        "bounding_dimension_mae": 0.0028304787965625724
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00116",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.0870441999995819,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.846356374225848,
+        "chamfer": 0.013832970613754252,
+        "volume_absolute_relative_error": 0.16965180877227362,
+        "bounding_dimension_mae": 0.004550554190411379
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8391374630797478,
+        "chamfer": 1.1238043504725457,
+        "volume_absolute_relative_error": 0.1804151721487213,
+        "bounding_dimension_mae": 0.5383141910824237
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00116",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.10857259999829694,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8422497116264269,
+        "chamfer": 0.013769294754987747,
+        "volume_absolute_relative_error": 0.16654341774591067,
+        "bounding_dimension_mae": 0.0044689131853278136
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00123",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.10644259999935457,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7509654159641339,
+        "chamfer": 0.014182442117971832,
+        "volume_absolute_relative_error": 0.23723399046197063,
+        "bounding_dimension_mae": 0.010934437895621521
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7134644725370531,
+        "chamfer": 1.0276583492344367,
+        "volume_absolute_relative_error": 0.2942579934983997,
+        "bounding_dimension_mae": 0.9252377823246695
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00123",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.10881340000014461,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.758488858373385,
+        "chamfer": 0.013587537480611242,
+        "volume_absolute_relative_error": 0.14510490260180592,
+        "bounding_dimension_mae": 0.01697367173894956
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00126",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.08783930000026885,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6579794696839704,
+        "chamfer": 0.021740175539921955,
+        "volume_absolute_relative_error": 0.5140668881530133,
+        "bounding_dimension_mae": 0.012035408920185476
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5817836351875808,
+        "chamfer": 1.5075743451693568,
+        "volume_absolute_relative_error": 0.6941662465642169,
+        "bounding_dimension_mae": 2.308291655948564
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00126",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.09507380000104604,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7192184316178102,
+        "chamfer": 0.0185098088027445,
+        "volume_absolute_relative_error": 0.38766263328544587,
+        "bounding_dimension_mae": 0.008968175397236192
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00147",
+      "true_category": "plate_with_holes",
+      "mode": "calibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.1474526000001788,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8492788982431922,
+        "chamfer": 0.01368430704228753,
+        "volume_absolute_relative_error": 0.14122585954261366,
+        "bounding_dimension_mae": 0.01838848870128071
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7798047091079632,
+        "chamfer": 0.903024054324404,
+        "volume_absolute_relative_error": 0.21461142660576135,
+        "bounding_dimension_mae": 1.960768073933332
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "plate_with_holes-00147",
+      "true_category": "plate_with_holes",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "plate_with_holes",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.15153169999939564,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8778417750966645,
+        "chamfer": 0.012642733794652998,
+        "volume_absolute_relative_error": 0.10063075429922022,
+        "bounding_dimension_mae": 0.01826321136462827
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00009",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.9978559000010137,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6795254020515213,
+        "chamfer": 0.021780613368891498,
+        "volume_absolute_relative_error": 0.2673963924303922,
+        "bounding_dimension_mae": 0.005986577630567332
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.6771618702227158,
+        "chamfer": 0.9742379456456742,
+        "volume_absolute_relative_error": 0.3138033844074873,
+        "bounding_dimension_mae": 0.5270439437367038
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00009",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.0859184999990248,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.699272426337477,
+        "chamfer": 0.020560038000428417,
+        "volume_absolute_relative_error": 0.2280272106671605,
+        "bounding_dimension_mae": 0.0037058987303172177
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00016",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.4437629000003653,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.45607780310039037,
+        "chamfer": 0.027474561262562185,
+        "volume_absolute_relative_error": 1.0049880139239271,
+        "bounding_dimension_mae": 0.01961246565981657
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.43783380103195435,
+        "chamfer": 2.7546655718120108,
+        "volume_absolute_relative_error": 1.0848935223350373,
+        "bounding_dimension_mae": 2.6794997655711987
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00016",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.4137921999990795,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.45450225169159747,
+        "chamfer": 0.027461688838033585,
+        "volume_absolute_relative_error": 0.9798045567323781,
+        "bounding_dimension_mae": 0.01942842930076182
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00023",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.196071899999879,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7196853625170999,
+        "chamfer": 0.028579932534900734,
+        "volume_absolute_relative_error": 0.24993835878405996,
+        "bounding_dimension_mae": 0.03770528633784703
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.6895985631901669,
+        "chamfer": 0.7928984042386398,
+        "volume_absolute_relative_error": 0.12697447344061719,
+        "bounding_dimension_mae": 1.8395967320283677
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00023",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": false,
+      "step_exported": false,
+      "reconstruction_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "reason": [
+        "Neural recipe: Unavailable or invalid hole_count"
+      ]
+    },
+    {
+      "component_id": "spur_gear-00030",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.6810768999985157,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway",
+          "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6619257524622908,
+        "chamfer": 0.0242466183834786,
+        "volume_absolute_relative_error": 0.4457453654840113,
+        "bounding_dimension_mae": 0.017015805854365785
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.6645238935595299,
+        "chamfer": 1.4206764066084723,
+        "volume_absolute_relative_error": 0.39658749486392186,
+        "bounding_dimension_mae": 1.4428123677386864
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00030",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.6560286999992968,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway",
+          "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention",
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6770862021481685,
+        "chamfer": 0.02340903430509183,
+        "volume_absolute_relative_error": 0.41273729658635777,
+        "bounding_dimension_mae": 0.015868006275252977
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00054",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.00693229999888,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway",
+          "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7597736242460347,
+        "chamfer": 0.019871202464875712,
+        "volume_absolute_relative_error": 0.07754727873834225,
+        "bounding_dimension_mae": 0.007136535554065053
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7620657871997235,
+        "chamfer": 0.664109833151335,
+        "volume_absolute_relative_error": 0.06638822981444435,
+        "bounding_dimension_mae": 0.320512045762874
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00054",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.9246521000004577,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway",
+          "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention",
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.759764920179403,
+        "chamfer": 0.01983174553906985,
+        "volume_absolute_relative_error": 0.07720057834671223,
+        "bounding_dimension_mae": 0.007136756954004009
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00085",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.432007400000657,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8254964502520835,
+        "chamfer": 0.01796805329913356,
+        "volume_absolute_relative_error": 0.20448211567929095,
+        "bounding_dimension_mae": 0.003938394261342053
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8206361200796868,
+        "chamfer": 0.8894623712967422,
+        "volume_absolute_relative_error": 0.18995423943278616,
+        "bounding_dimension_mae": 0.31252465532982043
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00085",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.5851042000012967,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8261659807956104,
+        "chamfer": 0.017987419892414792,
+        "volume_absolute_relative_error": 0.20281488861389216,
+        "bounding_dimension_mae": 0.004367360089514031
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00092",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.48589340000035,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway",
+          "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8345165841750465,
+        "chamfer": 0.014675351264141453,
+        "volume_absolute_relative_error": 0.05889828713090073,
+        "bounding_dimension_mae": 0.0017683309237788158
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8355973157372473,
+        "chamfer": 0.9690211975714778,
+        "volume_absolute_relative_error": 0.06003585597771621,
+        "bounding_dimension_mae": 0.13361917449980018
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00092",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.567981400001372,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway",
+          "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention",
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8471701701589717,
+        "chamfer": 0.014349081099340851,
+        "volume_absolute_relative_error": 0.03675441287006181,
+        "bounding_dimension_mae": 0.0007312821354500584
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00123",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.3017313000000286,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9334655415657359,
+        "chamfer": 0.013686728640515523,
+        "volume_absolute_relative_error": 0.053047116286699864,
+        "bounding_dimension_mae": 0.0031903710600734623
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.9312849050449646,
+        "chamfer": 0.39359685519156284,
+        "volume_absolute_relative_error": 0.05486624978362842,
+        "bounding_dimension_mae": 0.10505992698314899
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00123",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": false,
+      "step_exported": false,
+      "reconstruction_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "reason": [
+        "Neural recipe: Unavailable or invalid hole_count"
+      ]
+    },
+    {
+      "component_id": "spur_gear-00130",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.7713906000008137,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8428248968684326,
+        "chamfer": 0.018678936929355187,
+        "volume_absolute_relative_error": 0.1436557218880341,
+        "bounding_dimension_mae": 0.01284961232888246
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8233123733305617,
+        "chamfer": 0.5099075669211899,
+        "volume_absolute_relative_error": 0.07182688235979517,
+        "bounding_dimension_mae": 0.7957888038212078
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00130",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.7047951000004105,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9207949047229897,
+        "chamfer": 0.015160324847520747,
+        "volume_absolute_relative_error": 0.06813220726916895,
+        "bounding_dimension_mae": 0.006204855231159555
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00147",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.8393882000000303,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7712033067973055,
+        "chamfer": 0.015877749894180348,
+        "volume_absolute_relative_error": 0.10639472624450169,
+        "bounding_dimension_mae": 0.005253975090408554
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7563506880036264,
+        "chamfer": 0.6498076771478085,
+        "volume_absolute_relative_error": 0.14360699925364284,
+        "bounding_dimension_mae": 0.4953298466501659
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "spur_gear-00147",
+      "true_category": "spur_gear",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.8743439999998373,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention",
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8105035033212543,
+        "chamfer": 0.014383125337477033,
+        "volume_absolute_relative_error": 0.005477900106937437,
+        "bounding_dimension_mae": 0.0024581969142964955
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00009",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.07080870000027062,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9273786519770426,
+        "chamfer": 0.012434712242216619,
+        "volume_absolute_relative_error": 0.05197643534307536,
+        "bounding_dimension_mae": 0.011709790417662494
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7199426111908178,
+        "chamfer": 1.716041272508048,
+        "volume_absolute_relative_error": 0.3189871829465499,
+        "bounding_dimension_mae": 3.737340467554502
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00009",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.07374990000062098,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9060209719246815,
+        "chamfer": 0.013242362729222393,
+        "volume_absolute_relative_error": 0.07659294443530101,
+        "bounding_dimension_mae": 0.01194428184232029
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00016",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": false,
+      "step_exported": false,
+      "reconstruction_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "reason": [
+        "Neural recipe: Unavailable or invalid keyway_z"
+      ]
+    },
+    {
+      "component_id": "stepped_shaft-00016",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": false,
+      "step_exported": false,
+      "reconstruction_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "reason": [
+        "Neural recipe: Unavailable or invalid keyway_z"
+      ]
+    },
+    {
+      "component_id": "stepped_shaft-00030",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.06915760000083537,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6910859153552927,
+        "chamfer": 0.054581937648720796,
+        "volume_absolute_relative_error": 0.21922674052782548,
+        "bounding_dimension_mae": 0.05356786386759804
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.708704315585038,
+        "chamfer": 1.7086784125704368,
+        "volume_absolute_relative_error": 0.10148198409499314,
+        "bounding_dimension_mae": 2.2881582766085473
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00030",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.053648400000383845,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7186379485150474,
+        "chamfer": 0.04788735124242876,
+        "volume_absolute_relative_error": 0.19474589093320352,
+        "bounding_dimension_mae": 0.046148151551501426
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00047",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.08087429999977758,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6798830335806817,
+        "chamfer": 0.02762569459951522,
+        "volume_absolute_relative_error": 0.1458417680615892,
+        "bounding_dimension_mae": 0.00912784560585611
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00047",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.08577230000082636,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7281550257189997,
+        "chamfer": 0.023683518835651327,
+        "volume_absolute_relative_error": 0.14870987588470527,
+        "bounding_dimension_mae": 0.00912784560585611
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00061",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": false,
+      "step_exported": false,
+      "reconstruction_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "reason": [
+        "Neural recipe: Unavailable or invalid keyway_z"
+      ]
+    },
+    {
+      "component_id": "stepped_shaft-00061",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": false,
+      "step_exported": false,
+      "reconstruction_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "reason": [
+        "Neural recipe: Unavailable or invalid keyway_z"
+      ]
+    },
+    {
+      "component_id": "stepped_shaft-00078",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.1064076999991812,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8470093265468239,
+        "chamfer": 0.019456518646683595,
+        "volume_absolute_relative_error": 0.0023005018892906723,
+        "bounding_dimension_mae": 0.01611659983400937
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7773463568525147,
+        "chamfer": 1.2774259622859292,
+        "volume_absolute_relative_error": 0.16564831610420172,
+        "bounding_dimension_mae": 2.751288370710205
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00078",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.0973229999999603,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8411879202548072,
+        "chamfer": 0.019030147829897398,
+        "volume_absolute_relative_error": 0.013113640731125736,
+        "bounding_dimension_mae": 0.014741191719879013
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00092",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.08678409999993164,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7224581005586592,
+        "chamfer": 0.022593654234653995,
+        "volume_absolute_relative_error": 0.22830483507264143,
+        "bounding_dimension_mae": 0.021126316916125303
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.5556969714500593,
+        "chamfer": 3.2846766923684374,
+        "volume_absolute_relative_error": 0.7458632883975674,
+        "bounding_dimension_mae": 7.753502943709733
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00092",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.08386790000076871,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6924436460566726,
+        "chamfer": 0.025585177579401368,
+        "volume_absolute_relative_error": 0.32955904592063034,
+        "bounding_dimension_mae": 0.03511646582437985
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00109",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": false,
+      "step_exported": false,
+      "reconstruction_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "reason": [
+        "Neural recipe: Unavailable or invalid keyway_z"
+      ]
+    },
+    {
+      "component_id": "stepped_shaft-00109",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": false,
+      "step_exported": false,
+      "reconstruction_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "reason": [
+        "Neural recipe: Unavailable or invalid keyway_z"
+      ]
+    },
+    {
+      "component_id": "stepped_shaft-00123",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.09155960000134655,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8686973428386261,
+        "chamfer": 0.01718021373149211,
+        "volume_absolute_relative_error": 0.05038971443191483,
+        "bounding_dimension_mae": 0.019053807725821697
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8555501071050662,
+        "chamfer": 0.8915549583664093,
+        "volume_absolute_relative_error": 0.022204813652378846,
+        "bounding_dimension_mae": 0.9719942955941979
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00123",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.12801440000112052,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8706069467959571,
+        "chamfer": 0.016871665526661563,
+        "volume_absolute_relative_error": 0.05138456924976773,
+        "bounding_dimension_mae": 0.01697484060004902
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00147",
+      "true_category": "stepped_shaft",
+      "mode": "calibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.10683779999999388,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.750833506980621,
+        "chamfer": 0.023672671204407227,
+        "volume_absolute_relative_error": 0.2476337241946546,
+        "bounding_dimension_mae": 0.029277435096249287
+      },
+      "status": "success"
+    },
+    {
+      "component_id": "stepped_shaft-00147",
+      "true_category": "stepped_shaft",
+      "mode": "uncalibrated_multi",
+      "predicted_category": "stepped_shaft",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.0846440999994229,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Relative STEP uses a nominal 100 mm bounding dimension."
+        ],
+        "scale_status": "relative",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7142149001312145,
+        "chamfer": 0.026303914369579934,
+        "volume_absolute_relative_error": 0.303587177931132,
+        "bounding_dimension_mae": 0.05444547095374854
+      },
+      "status": "success"
+    }
+  ]
+}

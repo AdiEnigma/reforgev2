@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 import torch
 from ml.datasets.loader import CLASSES, SEMANTICS
 from ml.datasets.torch_adapter import TorchComponentDataset
@@ -7,6 +8,31 @@ from ml.models.losses import multitask_loss
 from ml.models.multitask import MultiTaskModel
 from ml.models.parameter_registry import REGISTRY_VERSION
 from ml.training.checkpoint import atomic_save,load_model
+from ml.training.trainer import restore_schedule
+
+
+def test_extended_cosine_uses_restored_lr_and_remaining_epochs():
+    parameter = torch.nn.Parameter(torch.ones(1))
+    optimizer = torch.optim.AdamW([parameter], lr=1e-3)
+    original = restore_schedule(optimizer, 24)
+    for _ in range(19):
+        optimizer.step()
+        original.step()
+    restored_lr = optimizer.param_groups[0]["lr"]
+    checkpoint = dict(config={"epochs": 24}, epoch=18, scheduler=original.state_dict())
+    extended = restore_schedule(optimizer, 100, checkpoint)
+    assert extended.get_last_lr() == [restored_lr]
+    assert extended.T_max == 81
+    for _ in range(7):
+        optimizer.step()
+        extended.step()
+    checkpoint = dict(config={"epochs": 100}, epoch=25, scheduler=extended.state_dict())
+    resumed = restore_schedule(optimizer, 100, checkpoint)
+    assert resumed.state_dict() == extended.state_dict()
+    for _ in range(74):
+        optimizer.step()
+        resumed.step()
+    assert optimizer.param_groups[0]["lr"] == pytest.approx(1e-6)
 
 def test_masked_backward_and_resumed_optimizer(tmp_path):
     torch.set_num_threads(1)

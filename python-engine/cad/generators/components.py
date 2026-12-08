@@ -10,9 +10,16 @@ TAU = 2 * math.pi
 def pattern(n, radius):
     return [[radius*math.cos(TAU*i/n), radius*math.sin(TAU*i/n)] for i in range(n)]
 
-def sample(category, index, seed):
+def sample(category, index, seed, feature_focus=False):
     r = random.Random(f"{seed}/{category}/{index}")
     length = lambda a,b: round(r.uniform(a,b), 2)
+    # Keep every subtype while showing optional features more often.
+    if feature_focus and category == "spur_gear":
+        index = (0, 1, 2, 3, 2, 3)[index % 6]
+    elif feature_focus and category == "stepped_shaft":
+        index = (0, 1, 2, 3, 4, 3, 4)[index % 7]
+    elif feature_focus and category == "bracket":
+        index = (0, 1, 2, 3, 2, 3)[index % 6]
     if category == "spur_gear":
         z, m, a = r.randint(20,38), r.choice([1.25,1.5,2,2.5]), 20
         pitch = z*m
@@ -61,6 +68,10 @@ def sample(category, index, seed):
         l,w,t=length(46,85),length(32,45),length(3,9)
         if sub=="circular": w=l
         centers=[[x*l,y*w] for x,y in [(-.28,-.22),(.26,-.22),(-.28,.22),(.26,.22)]]
+        if feature_focus and sub=="circular":
+            # Vary the normalized hole spacing, which survives scale-free deduplication.
+            x,y=length(.17,.30)*l,length(.15,.28)*w
+            centers=[[-x,-y],[x,-y],[-x,y],[x,y]]
         if sub=="irregular": centers=[[x+length(-.04,.04)*l,y+length(-.04,.04)*w] for x,y in centers]
         p=dict(length=l,width=w,thickness=t,hole_count=4,hole_centers=centers,hole_diameter=length(3,6),
                corner_radius=length(3,7) if sub=="rounded" else 0)
@@ -153,6 +164,8 @@ def bracket(p,sub):
 
 def bearing(p,sub):
     h=p["width"]
+    if sub=="exterior_only":
+        return cq.Workplane("XY").circle(p["outer_diameter"]/2).circle(p["inner_diameter"]/2).extrude(h)
     def ring(outer,inner,height,z):
         return cq.Workplane("XY",origin=(0,0,z)).circle(outer/2).circle(inner/2).extrude(height)
     inner=ring(p["inner_ring_od"],p["inner_diameter"],h,0)

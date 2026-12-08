@@ -11,7 +11,7 @@ A4=np.array([[-105,-148.5,0],[105,-148.5,0],[105,148.5,0],[-105,148.5,0]],float)
 
 def unit(v): return v/np.linalg.norm(v)
 
-def camera(vertices,i,n,rng,a4):
+def camera(vertices,i,n,rng,a4,phase2b=False):
     center=(vertices.max(0)+vertices.min(0))/2
     corners=A4.copy()
     corners[:,2]=vertices[:,2].min()-.4
@@ -19,19 +19,22 @@ def camera(vertices,i,n,rng,a4):
     target=np.array([0.,0.,corners[0,2]]) if a4 else center
     direction=np.array(DIRECTIONS[i%8] or [rng.uniform(-1,1),rng.uniform(-1,1),rng.uniform(.35,1.)],float)
     if i%8 in (5,6): direction+=rng.uniform(-.13,.13,3)
+    if phase2b:
+        direction += rng.uniform(-.08,.08,3) if i%8 in (0,1) else rng.uniform(-.20,.20,3)
+        if i%8 in (2,3,4): direction[2] += rng.uniform(.12,.35)
     forward=-unit(direction)
     up=np.array([0.,1.,0.]) if abs(forward[2])>.94 else np.array([0.,0.,1.])
     right=unit(np.cross(forward,up))
     down=np.cross(forward,right)
-    roll=rng.uniform(-.16,.16)
+    roll=rng.uniform(-.30,.30) if phase2b else rng.uniform(-.16,.16)
     right,down=right*math.cos(roll)+down*math.sin(roll),down*math.cos(roll)-right*math.sin(roll)
     rot=np.stack([right,down,forward])
     coords=(points-target)@rot.T
     extent=np.max(abs(coords[:,:2]))
     perspective=i%8>=6
-    fov=rng.uniform(23,33)
+    fov=rng.uniform(20,42) if phase2b else rng.uniform(23,33)
     focal=n/(2*math.tan(math.radians(fov)/2))
-    margin=rng.uniform(1.1,1.22)
+    margin=rng.uniform(1.12,1.40) if phase2b else rng.uniform(1.1,1.22)
     dist=extent*margin*focal/(n/2)-coords[:,2].min()+1
     eye=target-forward*dist
     depths=(points-eye)@forward
@@ -154,14 +157,15 @@ def metric_depth(z,cam):
 
 _renderer=None
 
-def render(mesh,recipe,seed,i,n,backend="vtk"):
+def render(mesh,recipe,seed,i,n,backend="vtk",phase2b=False,uncalibrated=False):
     global _renderer
     v,t,ids,names=mesh
     rng=np.random.default_rng(seed)
     scenario=["a4","uncalibrated","manual","uncalibrated","manual","a4","manual","uncalibrated"][i%8]
     if recipe["category"]=="unknown" and scenario=="manual": scenario="uncalibrated"
+    if uncalibrated: scenario="uncalibrated"
     a4=scenario=="a4"
-    cam,corners=camera(v,i,n,rng,a4)
+    cam,corners=camera(v,i,n,rng,a4,phase2b)
     all_v=np.vstack([v,corners]) if a4 else v
     all_t=np.vstack([t,[[len(v),len(v)+1,len(v)+2],[len(v),len(v)+2,len(v)+3]]]) if a4 else t
     all_ids=np.r_[ids,[len(names)+1]*2] if a4 else ids
@@ -171,6 +175,9 @@ def render(mesh,recipe,seed,i,n,backend="vtk"):
     labels[paper]=0
     obj=labels>0
     color=np.clip(rng.uniform(.58,.84)+rng.uniform(-.07,.07,3),0,1)
+    if phase2b:
+        material = rng.choice([[.72,.75,.78],[.78,.74,.68],[.48,.52,.56],[.71,.62,.49]])
+        color = material * rng.uniform(.87,1.05)
     alignment=None
     if backend=="vtk":
         try:
@@ -190,9 +197,23 @@ def render(mesh,recipe,seed,i,n,backend="vtk"):
         normals=np.cross(all_v[all_t[:,1]]-all_v[all_t[:,0]],all_v[all_t[:,2]]-all_v[all_t[:,0]])
         normals/=np.maximum(np.linalg.norm(normals,axis=1,keepdims=True),1e-12)
         lighting=.3+.65*abs(normals@unit(np.array(cam["eye"])+rng.uniform(-12,12,3)))
-        rgb=np.uint8(255*color*lighting[idx,None])
+        if phase2b:
+            view = unit(np.asarray(cam["eye"])-cam["target"])
+            key = unit(view+rng.uniform(-.7,.7,3))
+            fill = unit(view+rng.uniform(-.8,.8,3))
+            lighting = (.25 + rng.uniform(.38,.70)*abs(normals@key)
+                        + rng.uniform(.08,.23)*abs(normals@fill))
+            highlight = rng.uniform(.01,.10)*abs(normals@unit(view+key))**rng.uniform(8,32)
+            rgb = np.uint8(255*np.clip(color*lighting[idx,None]+highlight[idx,None],0,1))
+        else:
+            rgb=np.uint8(255*color*lighting[idx,None])
         rgb[paper]=[232,231,226]
     bg=rng.uniform(43,148)+rng.uniform(-18,18,3)+np.linspace(-9,9,n)[:,None,None]
+    if phase2b:
+        texture = cv2.resize(rng.normal(0,2,(12,12)), (n,n), interpolation=cv2.INTER_LINEAR)
+        bg = (rng.uniform(37,164) + rng.uniform(-14,14,3)
+              + np.linspace(-12,12,n)[:,None,None] + np.linspace(-5,5,n)[None,:,None]
+              + texture[:,:,None])
     rgb=np.where((obj|paper)[:,:,None],rgb,bg)
     if i%2: rgb=cv2.GaussianBlur(rgb,(3,3),.39)+rng.normal(0,1.5,(n,n,1))
     rgb=np.clip(rgb,0,255).astype(np.uint8)
@@ -211,10 +232,14 @@ def render(mesh,recipe,seed,i,n,backend="vtk"):
         uvz=project(v,cam)
         ix,iy=np.rint(uvz[:,:2]).astype(int).T
         best=np.full(len(v),np.inf)
+        owners=np.zeros(len(v),dtype=labels.dtype)
         for dx,dy in [(0,0),(1,0),(-1,0),(0,1),(0,-1)]:
             px=np.clip(ix+dx,0,n-1)
             py=np.clip(iy+dy,0,n-1)
-            best=np.minimum(best,np.where(obj[py,px],abs(d[py,px]-uvz[:,2]),np.inf))
+            distance=np.where(obj[py,px],abs(d[py,px]-uvz[:,2]),np.inf)
+            closer=distance<best
+            best[closer]=distance[closer]
+            owners[closer]=labels[py[closer],px[closer]]
         candidates=np.flatnonzero(best<max(.15,np.ptp(v,axis=0).max()/n*1.5))
         if len(candidates)>=2 and np.ptp(uvz[candidates,0])>4:
             xy=uvz[candidates,:2]
@@ -222,7 +247,7 @@ def render(mesh,recipe,seed,i,n,backend="vtk"):
             b=candidates[np.argmax(np.linalg.norm(xy-uvz[a,:2],axis=1))]
             chord=v[[a,b]]
             pixels=uvz[[a,b],:2]
-            names_at=[names[ids[np.flatnonzero((t==j).any(axis=1))[0]]-1] for j in (a,b)]
+            names_at=[names[owners[j]-1] for j in (a,b)]
         else:
             # Curved silhouettes can fall between mesh vertices. Intersect two
             # visible extremal pixel rays using the camera-space depth buffer.

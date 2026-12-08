@@ -1,0 +1,976 @@
+{
+  "method": "Stratified deterministic component selection before prediction. Group includes every abstention and failure. Canonical component origin and +Z orientation, no fitted translation or rotation. 64^3 voxel cell centers on joint AABB with 0.5% padding per side. Symmetric mean Euclidean Chamfer from 4096 area-weighted samples per shape. Normalized metrics divide each part by its own maximum bounding dimension. Millimetre metrics use predicted calibration without scaling alignment.",
+  "by_mode": {
+    "calibrated_multi": {
+      "attempted": 10,
+      "recipe_returned": 10,
+      "valid_cad": 10,
+      "step_exported": 10,
+      "valid_cad_rate": 1.0,
+      "step_export_rate": 1.0,
+      "complete": 0,
+      "complete_rate": 0.0,
+      "approximate": 10,
+      "approximate_rate": 1.0,
+      "exterior_only": 0,
+      "exterior_only_rate": 0.0,
+      "insufficient_evidence": 0,
+      "insufficient_evidence_rate": 0.0,
+      "normalized": {
+        "n": 10,
+        "volumetric_iou": 0.8467943078509981,
+        "chamfer": 0.01719777097099865,
+        "volume_absolute_relative_error": 0.19697251603237703,
+        "bounding_dimension_mae": 0.0065979665456895945,
+        "iou_across_all_attempts": 0.8467943078509981
+      },
+      "metric_mm": {
+        "n": 10,
+        "volumetric_iou": 0.8162244096302184,
+        "chamfer": 0.9016410494410065,
+        "volume_absolute_relative_error": 0.21372353019723106,
+        "bounding_dimension_mae": 0.7764302127006101,
+        "iou_across_all_attempts": 0.8162244096302181
+      },
+      "failure_reasons": {}
+    },
+    "uncalibrated_multi": {
+      "attempted": 0,
+      "recipe_returned": 0,
+      "valid_cad": 0,
+      "step_exported": 0,
+      "valid_cad_rate": null,
+      "step_export_rate": null,
+      "complete": 0,
+      "complete_rate": null,
+      "approximate": 0,
+      "approximate_rate": null,
+      "exterior_only": 0,
+      "exterior_only_rate": null,
+      "insufficient_evidence": 0,
+      "insufficient_evidence_rate": null,
+      "normalized": {
+        "n": 0,
+        "volumetric_iou": null,
+        "chamfer": null,
+        "volume_absolute_relative_error": null,
+        "bounding_dimension_mae": null,
+        "iou_across_all_attempts": null
+      },
+      "metric_mm": {
+        "n": 0,
+        "volumetric_iou": null,
+        "chamfer": null,
+        "volume_absolute_relative_error": null,
+        "bounding_dimension_mae": null,
+        "iou_across_all_attempts": null
+      },
+      "failure_reasons": {}
+    }
+  },
+  "by_category": {
+    "calibrated_multi": {
+      "spur_gear": {
+        "attempted": 10,
+        "recipe_returned": 10,
+        "valid_cad": 10,
+        "step_exported": 10,
+        "valid_cad_rate": 1.0,
+        "step_export_rate": 1.0,
+        "complete": 0,
+        "complete_rate": 0.0,
+        "approximate": 10,
+        "approximate_rate": 1.0,
+        "exterior_only": 0,
+        "exterior_only_rate": 0.0,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": 0.0,
+        "normalized": {
+          "n": 10,
+          "volumetric_iou": 0.8467943078509981,
+          "chamfer": 0.01719777097099865,
+          "volume_absolute_relative_error": 0.19697251603237703,
+          "bounding_dimension_mae": 0.0065979665456895945,
+          "iou_across_all_attempts": 0.8467943078509981
+        },
+        "metric_mm": {
+          "n": 10,
+          "volumetric_iou": 0.8162244096302184,
+          "chamfer": 0.9016410494410065,
+          "volume_absolute_relative_error": 0.21372353019723106,
+          "bounding_dimension_mae": 0.7764302127006101,
+          "iou_across_all_attempts": 0.8162244096302181
+        },
+        "failure_reasons": {}
+      },
+      "flange": {
+        "attempted": 0,
+        "recipe_returned": 0,
+        "valid_cad": 0,
+        "step_exported": 0,
+        "valid_cad_rate": null,
+        "step_export_rate": null,
+        "complete": 0,
+        "complete_rate": null,
+        "approximate": 0,
+        "approximate_rate": null,
+        "exterior_only": 0,
+        "exterior_only_rate": null,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": null,
+        "normalized": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "failure_reasons": {}
+      },
+      "stepped_shaft": {
+        "attempted": 0,
+        "recipe_returned": 0,
+        "valid_cad": 0,
+        "step_exported": 0,
+        "valid_cad_rate": null,
+        "step_export_rate": null,
+        "complete": 0,
+        "complete_rate": null,
+        "approximate": 0,
+        "approximate_rate": null,
+        "exterior_only": 0,
+        "exterior_only_rate": null,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": null,
+        "normalized": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "failure_reasons": {}
+      },
+      "bracket": {
+        "attempted": 0,
+        "recipe_returned": 0,
+        "valid_cad": 0,
+        "step_exported": 0,
+        "valid_cad_rate": null,
+        "step_export_rate": null,
+        "complete": 0,
+        "complete_rate": null,
+        "approximate": 0,
+        "approximate_rate": null,
+        "exterior_only": 0,
+        "exterior_only_rate": null,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": null,
+        "normalized": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "failure_reasons": {}
+      },
+      "bearing": {
+        "attempted": 0,
+        "recipe_returned": 0,
+        "valid_cad": 0,
+        "step_exported": 0,
+        "valid_cad_rate": null,
+        "step_export_rate": null,
+        "complete": 0,
+        "complete_rate": null,
+        "approximate": 0,
+        "approximate_rate": null,
+        "exterior_only": 0,
+        "exterior_only_rate": null,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": null,
+        "normalized": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "failure_reasons": {}
+      },
+      "plate_with_holes": {
+        "attempted": 0,
+        "recipe_returned": 0,
+        "valid_cad": 0,
+        "step_exported": 0,
+        "valid_cad_rate": null,
+        "step_export_rate": null,
+        "complete": 0,
+        "complete_rate": null,
+        "approximate": 0,
+        "approximate_rate": null,
+        "exterior_only": 0,
+        "exterior_only_rate": null,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": null,
+        "normalized": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "failure_reasons": {}
+      }
+    },
+    "uncalibrated_multi": {
+      "spur_gear": {
+        "attempted": 0,
+        "recipe_returned": 0,
+        "valid_cad": 0,
+        "step_exported": 0,
+        "valid_cad_rate": null,
+        "step_export_rate": null,
+        "complete": 0,
+        "complete_rate": null,
+        "approximate": 0,
+        "approximate_rate": null,
+        "exterior_only": 0,
+        "exterior_only_rate": null,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": null,
+        "normalized": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "failure_reasons": {}
+      },
+      "flange": {
+        "attempted": 0,
+        "recipe_returned": 0,
+        "valid_cad": 0,
+        "step_exported": 0,
+        "valid_cad_rate": null,
+        "step_export_rate": null,
+        "complete": 0,
+        "complete_rate": null,
+        "approximate": 0,
+        "approximate_rate": null,
+        "exterior_only": 0,
+        "exterior_only_rate": null,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": null,
+        "normalized": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "failure_reasons": {}
+      },
+      "stepped_shaft": {
+        "attempted": 0,
+        "recipe_returned": 0,
+        "valid_cad": 0,
+        "step_exported": 0,
+        "valid_cad_rate": null,
+        "step_export_rate": null,
+        "complete": 0,
+        "complete_rate": null,
+        "approximate": 0,
+        "approximate_rate": null,
+        "exterior_only": 0,
+        "exterior_only_rate": null,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": null,
+        "normalized": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "failure_reasons": {}
+      },
+      "bracket": {
+        "attempted": 0,
+        "recipe_returned": 0,
+        "valid_cad": 0,
+        "step_exported": 0,
+        "valid_cad_rate": null,
+        "step_export_rate": null,
+        "complete": 0,
+        "complete_rate": null,
+        "approximate": 0,
+        "approximate_rate": null,
+        "exterior_only": 0,
+        "exterior_only_rate": null,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": null,
+        "normalized": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "failure_reasons": {}
+      },
+      "bearing": {
+        "attempted": 0,
+        "recipe_returned": 0,
+        "valid_cad": 0,
+        "step_exported": 0,
+        "valid_cad_rate": null,
+        "step_export_rate": null,
+        "complete": 0,
+        "complete_rate": null,
+        "approximate": 0,
+        "approximate_rate": null,
+        "exterior_only": 0,
+        "exterior_only_rate": null,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": null,
+        "normalized": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "failure_reasons": {}
+      },
+      "plate_with_holes": {
+        "attempted": 0,
+        "recipe_returned": 0,
+        "valid_cad": 0,
+        "step_exported": 0,
+        "valid_cad_rate": null,
+        "step_export_rate": null,
+        "complete": 0,
+        "complete_rate": null,
+        "approximate": 0,
+        "approximate_rate": null,
+        "exterior_only": 0,
+        "exterior_only_rate": null,
+        "insufficient_evidence": 0,
+        "insufficient_evidence_rate": null,
+        "normalized": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "metric_mm": {
+          "n": 0,
+          "volumetric_iou": null,
+          "chamfer": null,
+          "volume_absolute_relative_error": null,
+          "bounding_dimension_mae": null,
+          "iou_across_all_attempts": null
+        },
+        "failure_reasons": {}
+      }
+    }
+  },
+  "records": [
+    {
+      "component_id": "spur_gear-00009",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.8764262000004237,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.919983863757782,
+        "chamfer": 0.013497926193076274,
+        "volume_absolute_relative_error": 0.04890645155344786,
+        "bounding_dimension_mae": 0.004293087394022954
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8957277651581338,
+        "chamfer": 0.6161120349671079,
+        "volume_absolute_relative_error": 0.08564938941905854,
+        "bounding_dimension_mae": 0.5666558588454151
+      },
+      "status": "success",
+      "predicted_tooth_count": 27,
+      "analytical_tooth_count": true,
+      "evaluation_including_cad_scoring_seconds": 20.443708499999957
+    },
+    {
+      "component_id": "spur_gear-00016",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.1449531000007482,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.4996012620921605,
+        "chamfer": 0.026761114396343023,
+        "volume_absolute_relative_error": 1.0181889998481544,
+        "bounding_dimension_mae": 0.01867849662959158
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.4719030997896489,
+        "chamfer": 2.693154141848684,
+        "volume_absolute_relative_error": 1.0970667131808385,
+        "bounding_dimension_mae": 2.7025507869276786
+      },
+      "status": "success",
+      "predicted_tooth_count": 37,
+      "analytical_tooth_count": true,
+      "evaluation_including_cad_scoring_seconds": 2.5825979999999618
+    },
+    {
+      "component_id": "spur_gear-00023",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.0708720000002359,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9462628776878933,
+        "chamfer": 0.01724419964618631,
+        "volume_absolute_relative_error": 0.012918551145793386,
+        "bounding_dimension_mae": 0.0018971637163676485
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.785318787347185,
+        "chamfer": 0.6395491373309321,
+        "volume_absolute_relative_error": 0.14890197590420207,
+        "bounding_dimension_mae": 1.2090260949523675
+      },
+      "status": "success",
+      "predicted_tooth_count": 20,
+      "analytical_tooth_count": true,
+      "evaluation_including_cad_scoring_seconds": 2.2073381000000154
+    },
+    {
+      "component_id": "spur_gear-00030",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.3106272000004537,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.6679124948566726,
+        "chamfer": 0.024203770354910455,
+        "volume_absolute_relative_error": 0.4707668340651831,
+        "bounding_dimension_mae": 0.017015805854365785
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.6737083666438526,
+        "chamfer": 1.416357412144346,
+        "volume_absolute_relative_error": 0.42075818975796786,
+        "bounding_dimension_mae": 1.4428123677386864
+      },
+      "status": "success",
+      "predicted_tooth_count": 38,
+      "analytical_tooth_count": true,
+      "evaluation_including_cad_scoring_seconds": 3.1822573999997985
+    },
+    {
+      "component_id": "spur_gear-00054",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.8730673999998544,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway",
+          "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9788692817803754,
+        "chamfer": 0.013464992504330055,
+        "volume_absolute_relative_error": 0.007286025080149922,
+        "bounding_dimension_mae": 0.001215526979824059
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.9686829767070677,
+        "chamfer": 0.4584968337027243,
+        "volume_absolute_relative_error": 0.0176004716066723,
+        "bounding_dimension_mae": 0.12719344475539174
+      },
+      "status": "success",
+      "predicted_tooth_count": 25,
+      "analytical_tooth_count": true,
+      "evaluation_including_cad_scoring_seconds": 2.4111383999997997
+    },
+    {
+      "component_id": "spur_gear-00085",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.5402886000001672,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.7983362218370884,
+        "chamfer": 0.01883423711373782,
+        "volume_absolute_relative_error": 0.14939345927671255,
+        "bounding_dimension_mae": 0.003938394261342053
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7933835526087409,
+        "chamfer": 0.9309186148155069,
+        "volume_absolute_relative_error": 0.1355300355549774,
+        "bounding_dimension_mae": 0.31252465532982043
+      },
+      "status": "success",
+      "predicted_tooth_count": 38,
+      "analytical_tooth_count": false,
+      "evaluation_including_cad_scoring_seconds": 3.162497700000131
+    },
+    {
+      "component_id": "spur_gear-00092",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.1981692999997904,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "keyway_width assumed at 20% of bore diameter for a nominal rectangular keyway",
+          "keyway_depth assumed at 10% of bore diameter for a nominal rectangular keyway",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9606744645298496,
+        "chamfer": 0.012007489194573404,
+        "volume_absolute_relative_error": 0.019640630093476812,
+        "bounding_dimension_mae": 0.0013971311675055054
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.9606744645298496,
+        "chamfer": 0.7921407281112023,
+        "volume_absolute_relative_error": 0.01958247583812197,
+        "bounding_dimension_mae": 0.0929452263665489
+      },
+      "status": "success",
+      "predicted_tooth_count": 31,
+      "analytical_tooth_count": true,
+      "evaluation_including_cad_scoring_seconds": 2.7730853000002753
+    },
+    {
+      "component_id": "spur_gear-00123",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.110529300000053,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.963433969080096,
+        "chamfer": 0.013293996805861267,
+        "volume_absolute_relative_error": 0.0019432734457775168,
+        "bounding_dimension_mae": 0.0009498358146290131
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.9607562418047044,
+        "chamfer": 0.38144839531476793,
+        "volume_absolute_relative_error": 0.0038605794219630637,
+        "bounding_dimension_mae": 0.038284293306815854
+      },
+      "status": "success",
+      "predicted_tooth_count": 21,
+      "analytical_tooth_count": true,
+      "evaluation_including_cad_scoring_seconds": 2.2186628999997993
+    },
+    {
+      "component_id": "spur_gear-00130",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 0.6103149999999005,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.8202824800083083,
+        "chamfer": 0.019630945160361467,
+        "volume_absolute_relative_error": 0.16971628417285853,
+        "bounding_dimension_mae": 0.01284961232888246
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.7998855894742316,
+        "chamfer": 0.5397013535979972,
+        "volume_absolute_relative_error": 0.10007336448342483,
+        "bounding_dimension_mae": 0.7957888038212078
+      },
+      "status": "success",
+      "predicted_tooth_count": 20,
+      "analytical_tooth_count": false,
+      "evaluation_including_cad_scoring_seconds": 1.5820542000001296
+    },
+    {
+      "component_id": "spur_gear-00147",
+      "true_category": "spur_gear",
+      "mode": "calibrated_multi",
+      "predicted_category": "spur_gear",
+      "valid": true,
+      "step_exported": true,
+      "reconstruction_status": "approximate",
+      "export_seconds": 1.4928801000005478,
+      "export_metadata": {
+        "reconstruction_status": "approximate",
+        "assumptions": [
+          "Standard unshifted full-depth external spur geometry assumed",
+          "Pressure angle assumed 20 degrees",
+          "Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention"
+        ],
+        "scale_status": "calibrated",
+        "solid_count": 1
+      },
+      "normalized": {
+        "volumetric_iou": 0.9125861628797549,
+        "chamfer": 0.013039038340606464,
+        "volume_absolute_relative_error": 0.07096465164221608,
+        "bounding_dimension_mae": 0.0037446113103648906
+      },
+      "metric_mm": {
+        "volumetric_iou": 0.8522032522387681,
+        "chamfer": 0.5485318425767971,
+        "volume_absolute_relative_error": 0.10821210680508367,
+        "bounding_dimension_mae": 0.47652059496216825
+      },
+      "status": "success",
+      "predicted_tooth_count": 30,
+      "analytical_tooth_count": true,
+      "evaluation_including_cad_scoring_seconds": 2.862938199999917
+    }
+  ],
+  "checkpoint_id": "fbc26b66c7e4e457bb918f4bbaabcae0cdf71fa620e064161e81a01a280f7414",
+  "solver": "analytical",
+  "wall_seconds": 43.75191900000027,
+  "comparison_with_phase3a": {
+    "neural": {
+      "attempted_in_both": 10,
+      "component_ids": [
+        "spur_gear-00009",
+        "spur_gear-00016",
+        "spur_gear-00023",
+        "spur_gear-00030",
+        "spur_gear-00054",
+        "spur_gear-00085",
+        "spur_gear-00092",
+        "spur_gear-00123",
+        "spur_gear-00130",
+        "spur_gear-00147"
+      ],
+      "statuses": {
+        "phase3a": {
+          "approximate": 7,
+          "insufficient_evidence": 3
+        },
+        "phase3b": {
+          "approximate": 10
+        }
+      },
+      "normalized": {
+        "n": 7,
+        "matched_iou": {
+          "phase3a": 0.7468969661646527,
+          "phase3b": 0.8372124053347264
+        },
+        "iou_across_attempts": {
+          "phase3a": 0.522827876315257,
+          "phase3b": 0.8467943078509981
+        }
+      },
+      "metric_mm": {
+        "n": 7,
+        "matched_iou": {
+          "phase3a": 0.7337397601290966,
+          "phase3b": 0.7941683269173447
+        },
+        "iou_across_attempts": {
+          "phase3a": 0.5136178320903676,
+          "phase3b": 0.8162244096302181
+        }
+      }
+    },
+    "analytical": {
+      "attempted_in_both": 10,
+      "component_ids": [
+        "spur_gear-00009",
+        "spur_gear-00016",
+        "spur_gear-00023",
+        "spur_gear-00030",
+        "spur_gear-00054",
+        "spur_gear-00085",
+        "spur_gear-00092",
+        "spur_gear-00123",
+        "spur_gear-00130",
+        "spur_gear-00147"
+      ],
+      "statuses": {
+        "phase3a": {
+          "insufficient_evidence": 10
+        },
+        "phase3b": {
+          "approximate": 10
+        }
+      },
+      "normalized": {
+        "n": 0,
+        "matched_iou": {
+          "phase3a": null,
+          "phase3b": null
+        },
+        "iou_across_attempts": {
+          "phase3a": 0.0,
+          "phase3b": 0.8467943078509981
+        }
+      },
+      "metric_mm": {
+        "n": 0,
+        "matched_iou": {
+          "phase3a": null,
+          "phase3b": null
+        },
+        "iou_across_attempts": {
+          "phase3a": 0.0,
+          "phase3b": 0.8162244096302181
+        }
+      }
+    },
+    "optimized": {
+      "attempted_in_both": 10,
+      "component_ids": [
+        "spur_gear-00009",
+        "spur_gear-00016",
+        "spur_gear-00023",
+        "spur_gear-00030",
+        "spur_gear-00054",
+        "spur_gear-00085",
+        "spur_gear-00092",
+        "spur_gear-00123",
+        "spur_gear-00130",
+        "spur_gear-00147"
+      ],
+      "statuses": {
+        "phase3a": {
+          "insufficient_evidence": 10
+        },
+        "phase3b": {
+          "approximate": 10
+        }
+      },
+      "normalized": {
+        "n": 0,
+        "matched_iou": {
+          "phase3a": null,
+          "phase3b": null
+        },
+        "iou_across_attempts": {
+          "phase3a": 0.0,
+          "phase3b": 0.8467943078509981
+        }
+      },
+      "metric_mm": {
+        "n": 0,
+        "matched_iou": {
+          "phase3a": null,
+          "phase3b": null
+        },
+        "iou_across_attempts": {
+          "phase3a": 0.0,
+          "phase3b": 0.8162244096302181
+        }
+      }
+    }
+  }
+}

@@ -9,7 +9,7 @@ from PIL import Image
 from ml.datasets.loader import CLASSES,SEMANTICS
 from ml.models.parameter_registry import CATEGORY_COUNTS,CATEGORY_RATIOS,COUNT_RANGES,DISCRETE_NAMES,FEATURES,RATIO_NAMES,SUBTYPES,DEPENDENCY
 from ml.inference.calibration import normalize_evidence,scale_evidence
-from ml.inference.recipe_adapter import recipe_from_parameters,InsufficientEvidence
+from ml.inference.recipe_adapter import recipe_estimates,recipe_from_parameters,InsufficientEvidence
 
 def median(values,weights):
     order=np.argsort(values)
@@ -17,6 +17,10 @@ def median(values,weights):
     return float(np.asarray(values)[order][np.searchsorted(w.cumsum(),w.sum()/2)])
 
 class Predictor:
+    solver_mode="analytical"
+    standard_gear_angle=None
+    strict_reconstruction=False
+
     @classmethod
     def from_checkpoint(cls,path,device="cpu"):
         from ml.training.checkpoint import load_model
@@ -25,6 +29,7 @@ class Predictor:
         inst.model=model.eval()
         inst.device=device
         inst.resolution=ck["config"].get("resolution",256)
+        inst.crop_resolution=ck["config"].get("crop_resolution") if ck["config"].get("phase2b") else None
         inst.threshold=float(ck.get("threshold",1.))
         with open(path,"rb") as f: inst.identifier=hashlib.file_digest(f,"sha256").hexdigest()
         return inst
@@ -40,8 +45,19 @@ class Predictor:
             if isinstance(image,(str,Path)):
                 with Image.open(image) as im: image=np.array(im.convert("RGB"))
             h,w=image.shape[:2]
-            e=normalize_evidence(e,(h,w))
-            t=preprocess_image(image,e,self.resolution)
+            if self.solver_mode!="neural":
+                from ml.inference.calibration import phase3_evidence
+                try:
+                    e=phase3_evidence(e,image)
+                    pose=e.get("_pose_reference") if e and e.get("elevated_reference") else None
+                    e=normalize_evidence(e,(h,w))
+                    if pose: e["pose_reference"]=pose
+                except (ValueError,cv2.error) as exc:
+                    if not isinstance(e,dict) or e.get("scenario")!="a4": raise
+                    e={"scenario":"uncalibrated","reason":f"A4 evidence rejected: {exc}"}
+            else:
+                e=normalize_evidence(e,(h,w))
+            t=preprocess_image(image,e,self.resolution,getattr(self,"crop_resolution",None))
             if full_frame_only: t["crop"]=t["full"]
             out=self.model(*(t[k][None].to(self.device) for k in ("full","crop","evidence")))
             def arr(k,op): return op(out[k][0].float()).cpu().numpy()
@@ -52,14 +68,30 @@ class Predictor:
             v["semantic_mask"]=cv2.resize(arr("semantic",lambda x:x.argmax(0)).astype("uint8"),(w,h),interpolation=cv2.INTER_NEAREST)
             v["keypoints"]=arr("keypoints",lambda x:x)*[w-1,h-1]
             v["evidence"]=e
+            if self.solver_mode!="neural": v["rgb"]=image
             views.append(v)
         return views
 
     def fuse(self,views):
         probs=np.mean([v["category"] for v in views],axis=0)
         idx=int(probs.argmax())
-        rejected=idx==6 or 1-max(probs[:-1])>=self.threshold
+        rejected=bool(idx==6 or 1-max(probs[:-1])>=self.threshold)
         if rejected: idx=6
+        elif self.solver_mode!="neural" and set(np.argsort(probs)[-2:])=={1,5} and abs(probs[1]-probs[5])<.22:
+            from ml.inference.analytical import extract
+            evidence=[]
+            for v in views:
+                if v["category"].argmax() not in (1,5): continue
+                obs=extract(v["rgb"],v["object_mask"],"flange","plain",v["evidence"])
+                if {"bore_diameter","pitch_circle_diameter"}<=obs["ratios"].keys(): evidence.append(1)
+                else:
+                    plate=extract(v["rgb"],v["object_mask"],"plate_with_holes","rectangular",v["evidence"])
+                    if plate["details"].get("face_hole_centers"): evidence.append(5)
+            if evidence and len(set(evidence))==1:
+                probs=probs.copy()
+                probs[evidence[0]]+=.22
+                probs/=probs.sum()
+                idx=int(probs.argmax())
         cat=CLASSES[idx]
         selected=[v for v in views if v["category"].argmax()==idx]
         warnings=[]
@@ -105,25 +137,40 @@ class Predictor:
             scale=None
         physical={k:v*scale for k,v in ratios.items()} if scale else {}
         recipe=None
-        if not rejected:
-            angle={"pressure_angle":20.} if cat=="spur_gear" else {}
-            if angle: warnings.append("Pressure angle assumed 20 degrees for the standard unshifted gear recipe.")
-            try: recipe,assumptions=recipe_from_parameters(cat,subtype,physical or {k:v*100 for k,v in ratios.items()},counts,angle)
-            except (InsufficientEvidence,ValueError,TypeError) as exc: warnings.append(str(exc))
+        assumptions=[]
+        diagnostics=[]
+        if rejected:
+            diagnostics.append("Component category was rejected by the classifier.")
+        elif self.solver_mode=="neural":
+            dims=physical or {k:v*100 for k,v in ratios.items()}
+            recipe_subtype="exterior_only" if cat=="bearing" and subtype=="shielded" else subtype
+            try:
+                if cat=="spur_gear" and self.strict_reconstruction and subtype=="keyway":
+                    raise InsufficientEvidence("Strict keyway reconstruction requires analytical bore-face measurements.")
+                recipe,assumptions=recipe_from_parameters(cat,recipe_subtype,dims,counts,
+                    {"pressure_angle":self.standard_gear_angle},approximate_gear=not self.strict_reconstruction)
+                if cat=="spur_gear" and subtype in ("keyway","webbed"):
+                    assumptions.append("Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention")
+            except InsufficientEvidence as exc: diagnostics.append(f"Neural recipe: {exc}")
             else:
-                warnings.extend(assumptions)
-                if not scale: warnings.append("Recipe uses an assumed 100 mm bounding dimension for proportional visualization.")
+                if not scale: assumptions.append("Relative STEP uses a nominal 100 mm bounding dimension.")
         estimates=[dict(version="1",parameter=k,value=v,units=unit,origin=origin,confidence=confidence[k],uncertainty=None,provenance=src)
                    for group,unit,origin,src in [(ratios,"1","model_predicted","normalized head"),(counts,"1","model_predicted","count head"),(physical,"mm","geometrically_derived","reference scale times model ratio")] for k,v in group.items()]
-        if cat=="spur_gear":
-            estimates.append(dict(version="1",parameter="pressure_angle",value=20.,units="deg",origin="assumed",confidence=0.,uncertainty=None,provenance="Phase 1 standard gear construction assumption"))
-        return dict(version="1",component_id="input",model_version="2.0",checkpoint_id=self.identifier,input_image_count=len(views),
+        result=dict(version="1",component_id="input",model_version="2.0",checkpoint_id=self.identifier,input_image_count=len(views),
                     predicted_category=cat,category_probabilities=dict(zip(CLASSES,map(float,probs))),predicted_subtype=subtype,unknown_rejected=rejected,
                     scale_status="calibrated" if scale else "relative",calibration_mode=sorted({v["evidence"]["scenario"] for v in views}),
                     scale_mm=scale,scale_observations=scales,ratio_parameters=ratios,discrete_parameters=counts,physical_parameters=physical,
                     feature_presence=presence,feature_visibility=visibility,estimates=estimates,recipe=recipe,status="partial",
                     parameter_confidence_semantics="Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
-                    reconstruction_status="candidate" if recipe else "insufficient_evidence",warnings=warnings)
+                    reconstruction_status=("exterior_only" if recipe and recipe["subtype"]=="exterior_only" else
+                                           "approximate" if recipe else "insufficient_evidence"),
+                    recipe_assumptions=assumptions,reconstruction_diagnostics=diagnostics,warnings=warnings+assumptions)
+        if self.solver_mode!="neural":
+            from ml.inference.solver import refine
+            return refine(result,views,self.solver_mode,self.standard_gear_angle,self.strict_reconstruction)
+        if recipe:
+            estimates.extend(recipe_estimates(recipe,assumptions,self.standard_gear_angle))
+        return result
 
     def predict(self,images,calibration=None,output_dir=None):
         start=time.perf_counter()
