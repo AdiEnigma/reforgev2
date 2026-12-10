@@ -30,6 +30,31 @@ def outline(rgb, mask, paper):
         if iou.max()>best:
             best=iou.max()
             binary=np.uint8(labels==label)
+    if binary is None and paper is None and mask.any():
+        # Neural-mask-guided GrabCut refinement for cluttered/patterned backgrounds
+        h_m, w_m = mask.shape
+        gw, gh = min(w_m, 256), min(h_m, 256)
+        small_rgb = cv2.resize(rgb, (gw, gh), interpolation=cv2.INTER_AREA)
+        small_mask = cv2.resize(mask.astype(np.uint8), (gw, gh), interpolation=cv2.INTER_NEAREST)
+        gc_mask = np.full((gh, gw), cv2.GC_PR_BGD, np.uint8)
+        gc_mask[small_mask > 0] = cv2.GC_PR_FGD
+        fg_core = cv2.erode(small_mask, np.ones((5, 5), np.uint8))
+        bg_core = cv2.dilate(small_mask, np.ones((15, 15), np.uint8)) == 0
+        gc_mask[fg_core > 0] = cv2.GC_FGD
+        gc_mask[bg_core] = cv2.GC_BGD
+        if np.any((gc_mask == cv2.GC_FGD) | (gc_mask == cv2.GC_PR_FGD)) and np.any((gc_mask == cv2.GC_BGD) | (gc_mask == cv2.GC_PR_BGD)):
+            try:
+                bg_m = np.zeros((1, 65), np.float64)
+                fg_m = np.zeros((1, 65), np.float64)
+                cv2.grabCut(small_rgb, gc_mask, None, bg_m, fg_m, 2, cv2.GC_INIT_WITH_MASK)
+                fg_small = np.uint8((gc_mask == cv2.GC_FGD) | (gc_mask == cv2.GC_PR_FGD))
+                fg_full = cv2.resize(fg_small, (w_m, h_m), interpolation=cv2.INTER_NEAREST) > 0
+                inter = int((fg_full & mask).sum())
+                union = int((fg_full | mask).sum())
+                if union > 0 and (inter / union) > 0.45:
+                    binary = np.uint8(fg_full)
+            except cv2.error:
+                pass
     if binary is None:
         return None
     contours, hierarchy = cv2.findContours(binary, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)

@@ -26,14 +26,34 @@ def tessellation(shape):
     return np.array([v.toTuple() for v in vertices]),np.asarray(triangles,dtype=np.int64)
 
 
-def surface_points(v,tri,rng,n=4096):
+def surface_points(v,tri,rng,n=4096,return_normals=False):
     points=v[tri]
     a,b,c=points[:,0,:],points[:,1,:],points[:,2,:]
-    areas=np.linalg.norm(np.cross(b-a,c-a),axis=-1)
+    cross=np.cross(b-a,c-a)
+    areas=np.linalg.norm(cross,axis=-1)
     face=rng.choice(len(areas),size=n,p=areas/areas.sum())
     u=np.sqrt(rng.uniform(size=(n,1)))
     t=rng.uniform(size=(n,1))
-    return (1-u)*a[face]+u*(1-t)*b[face]+u*t*c[face]
+    samples=(1-u)*a[face]+u*(1-t)*b[face]+u*t*c[face]
+    if not return_normals:
+        return samples
+    norms=cross[face]/np.maximum(areas[face,None],1e-12)
+    return samples,norms
+
+
+def mesh_surface_area(v,tri):
+    points=v[tri]
+    return float(0.5*np.linalg.norm(np.cross(points[:,1,:]-points[:,0,:],points[:,2,:]-points[:,0,:]),axis=-1).sum())
+
+
+def bbox_3d_iou(p,t):
+    p_lo,p_hi=p.min(axis=0),p.max(axis=0)
+    t_lo,t_hi=t.min(axis=0),t.max(axis=0)
+    inter=np.maximum(0.0,np.minimum(p_hi,t_hi)-np.maximum(p_lo,t_lo)).prod()
+    vol_p=np.maximum(0.0,p_hi-p_lo).prod()
+    vol_t=np.maximum(0.0,t_hi-t_lo).prod()
+    union=vol_p+vol_t-inter
+    return float(inter/union) if union>0 else 0.0
 
 
 def occupancy(v,tri,lo,hi,n):
@@ -64,7 +84,7 @@ def occupancy(v,tri,lo,hi,n):
     return vtk_to_numpy(convert.GetOutput().GetPointData().GetScalars()).copy().astype(bool)
 
 
-def distances(pred,truth,pred_vol,true_vol,normalize,n=64):
+def distances(pred,truth,pred_vol,true_vol,normalize,n=64,surface_thresholds=None):
     p,pt=pred
     t,tt=truth
     if normalize:
@@ -79,10 +99,27 @@ def distances(pred,truth,pred_vol,true_vol,normalize,n=64):
     margin=.005*(hi-lo)
     po=occupancy(p,pt,lo-margin,hi+margin,n)
     to=occupancy(t,tt,lo-margin,hi+margin,n)
-    p_pts=surface_points(p,pt,np.random.default_rng(4742))
-    t_pts=surface_points(t,tt,np.random.default_rng(4743))
-    chamfer=.5*(cKDTree(p_pts).query(t_pts)[0].mean()+cKDTree(t_pts).query(p_pts)[0].mean())
+    p_pts,p_nrm=surface_points(p,pt,np.random.default_rng(4742),return_normals=True)
+    t_pts,t_nrm=surface_points(t,tt,np.random.default_rng(4743),return_normals=True)
+    d_t2p,idx_t2p=cKDTree(p_pts).query(t_pts)
+    d_p2t,idx_p2t=cKDTree(t_pts).query(p_pts)
+    all_d=np.concatenate((d_p2t,d_t2p))
+    chamfer=.5*(d_t2p.mean()+d_p2t.mean())
+    normal_cons=0.5*(np.abs((p_nrm*t_nrm[idx_p2t]).sum(axis=-1)).mean()+np.abs((t_nrm*p_nrm[idx_t2p]).sum(axis=-1)).mean())
+    thresholds=surface_thresholds or ((0.02,0.05) if normalize else (1.0,2.0,5.0))
+    fscore={}
+    for thr in thresholds:
+        prec=float((d_p2t<=thr).mean())
+        rec=float((d_t2p<=thr).mean())
+        f1=float(2*prec*rec/(prec+rec)) if (prec+rec)>0 else 0.0
+        fscore[str(thr)]=dict(precision=prec,recall=rec,f1=f1)
+    area_p=mesh_surface_area(p,pt)
+    area_t=mesh_surface_area(t,tt)
     return dict(volumetric_iou=fraction((po&to).sum(),(po|to).sum()),chamfer=float(chamfer),
+                hausdorff_distance=float(all_d.max()),median_surface_distance=float(np.median(all_d)),
+                p95_surface_distance=float(np.percentile(all_d,95)),normal_consistency=float(normal_cons),
+                surface_area_relative_error=abs(area_p-area_t)/area_t if area_t>0 else None,
+                bbox_3d_iou=bbox_3d_iou(p,t),surface_fscore=fscore,
                 volume_absolute_relative_error=abs(pred_vol-true_vol)/true_vol,
                 bounding_dimension_mae=float(np.abs(np.ptp(p,axis=0)-np.ptp(t,axis=0)).mean()))
 

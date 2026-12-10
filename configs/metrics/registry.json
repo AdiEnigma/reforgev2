@@ -1,0 +1,505 @@
+{
+  "version": "2.1.0",
+  "metrics": {
+    "accuracy": {
+      "name": "accuracy",
+      "category": "A_classification",
+      "definition": "Fraction of specimens whose predicted category matches ground-truth category.",
+      "formula": "TP_all / N",
+      "unit": "1",
+      "required_prediction": [
+        "predicted_category"
+      ],
+      "required_ground_truth": [
+        "category"
+      ],
+      "applicable_specimens": "all",
+      "aggregation": "micro over specimens",
+      "interpretation": "Higher is better (0..1); sensitive to class imbalance.",
+      "limitations": "Does not reflect calibration or unknown-rejection trade-offs.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.classification.Classification.summary",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "macro_f1": {
+      "name": "macro_f1",
+      "category": "A_classification",
+      "definition": "Unweighted mean of per-class F1 scores over classes present in ground truth.",
+      "formula": "(1/|C_present|) * sum_c (2 * P_c * R_c / (P_c + R_c))",
+      "unit": "1",
+      "required_prediction": [
+        "predicted_category"
+      ],
+      "required_ground_truth": [
+        "category"
+      ],
+      "applicable_specimens": "all",
+      "aggregation": "macro over present classes",
+      "interpretation": "Higher is better (0..1); weights rare classes equally.",
+      "limitations": "Undefined for classes with zero ground-truth and zero predicted instances.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.classification.Classification.summary",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "classifier_ece": {
+      "name": "classifier_ece",
+      "category": "A_classification",
+      "definition": "10-bin Expected Calibration Error comparing max predicted probability to empirical accuracy.",
+      "formula": "sum_{b=1..10} (n_b / N) * |mean_conf_b - acc_b|",
+      "unit": "1",
+      "required_prediction": [
+        "category_probabilities"
+      ],
+      "required_ground_truth": [
+        "category"
+      ],
+      "applicable_specimens": "all",
+      "aggregation": "weighted average across 10 confidence bins",
+      "interpretation": "Lower is better (0 = perfectly calibrated).",
+      "limitations": "Binning-dependent on small sample counts.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.classification.Classification.rejection",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "brier_score": {
+      "name": "brier_score",
+      "category": "A_classification",
+      "definition": "Mean squared error between predicted class probability vector and one-hot ground truth.",
+      "formula": "(1/N) * sum_i sum_c (p_{i,c} - y_{i,c})^2",
+      "unit": "1",
+      "required_prediction": [
+        "category_probabilities"
+      ],
+      "required_ground_truth": [
+        "category"
+      ],
+      "applicable_specimens": "all",
+      "aggregation": "mean over specimens",
+      "interpretation": "Lower is better (0 = perfect calibrated certainty).",
+      "limitations": "Penalizes overconfident errors quadratically.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.classification.Classification.summary",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "negative_log_likelihood": {
+      "name": "negative_log_likelihood",
+      "category": "A_classification",
+      "definition": "Mean cross-entropy loss of predicted probability assigned to the true class.",
+      "formula": "-(1/N) * sum_i log(clip(p_{i,y_i}, 1e-12, 1))",
+      "unit": "nats",
+      "required_prediction": [
+        "category_probabilities"
+      ],
+      "required_ground_truth": [
+        "category"
+      ],
+      "applicable_specimens": "all",
+      "aggregation": "mean over specimens",
+      "interpretation": "Lower is better.",
+      "limitations": "Sensitive to extreme probability clipping.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.classification.Classification.summary",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "unknown_auroc": {
+      "name": "unknown_auroc",
+      "category": "A_classification",
+      "definition": "Area under ROC curve for discriminating unknown vs supported classes using 1 - max(p_supported).",
+      "formula": "Mann-Whitney U / (N_pos * N_neg)",
+      "unit": "1",
+      "required_prediction": [
+        "category_probabilities"
+      ],
+      "required_ground_truth": [
+        "category"
+      ],
+      "applicable_specimens": "all (requires both unknown and supported)",
+      "aggregation": "global rank statistic",
+      "interpretation": "Higher is better (0.5 = random, 1.0 = perfect separation).",
+      "limitations": "Undefined if only unknown or only supported specimens are present.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.classification.Classification.rejection",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "object_iou": {
+      "name": "object_iou",
+      "category": "B_segmentation",
+      "definition": "Intersection-over-Union of binary foreground object mask in original image coordinates.",
+      "formula": "TP / (TP + FP + FN)",
+      "unit": "1",
+      "required_prediction": [
+        "object_mask"
+      ],
+      "required_ground_truth": [
+        "object_mask"
+      ],
+      "applicable_specimens": "specimens with object_mask GT",
+      "aggregation": "micro over pixels (also reported as mean_image_object_iou)",
+      "interpretation": "Higher is better (0..1).",
+      "limitations": "High object IoU can conceal poor internal semantic feature segmentation.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.segmentation.Segmentation",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "mean_bbox_iou": {
+      "name": "mean_bbox_iou",
+      "category": "B_localization",
+      "definition": "Mean 2D bounding-box IoU between predicted and ground-truth object bounding boxes.",
+      "formula": "(1/N) * sum_i IoU(bbox_pred_i, bbox_gt_i)",
+      "unit": "1",
+      "required_prediction": [
+        "object_mask_or_bbox"
+      ],
+      "required_ground_truth": [
+        "object_mask_or_bbox"
+      ],
+      "applicable_specimens": "specimens with object GT",
+      "aggregation": "mean over specimens",
+      "interpretation": "Higher is better (0..1).",
+      "limitations": "Axis-aligned box ignores rotation and internal geometry.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.localization.evaluate_localization",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "mean_boundary_iou": {
+      "name": "mean_boundary_iou",
+      "category": "B_segmentation",
+      "definition": "Mean IoU of morphological contour bands (2% image diagonal) between predicted and GT masks.",
+      "formula": "(1/N) * sum_i |B_pred & B_gt| / |B_pred | B_gt|",
+      "unit": "1",
+      "required_prediction": [
+        "object_mask"
+      ],
+      "required_ground_truth": [
+        "object_mask"
+      ],
+      "applicable_specimens": "specimens with object_mask GT",
+      "aggregation": "mean over images",
+      "interpretation": "Higher is better (0..1); sensitive to contour alignment.",
+      "limitations": "Band width scales with image diagonal.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.segmentation.boundary_metrics",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "pck": {
+      "name": "pck",
+      "category": "B_localization",
+      "definition": "Percentage of Correct Keypoints within normalized distance threshold of bbox/image diagonal.",
+      "formula": "|{k : ||pred_k - gt_k|| / D <= tau}| / N_visible",
+      "unit": "1",
+      "required_prediction": [
+        "keypoints"
+      ],
+      "required_ground_truth": [
+        "keypoints",
+        "keypoint_visibility"
+      ],
+      "applicable_specimens": "specimens with visible keypoint GT",
+      "aggregation": "micro over visible keypoints",
+      "interpretation": "Higher is better (0..1).",
+      "limitations": "Depends on chosen threshold tau and normalizer D.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.localization.evaluate_keypoints",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "semantic_miou_foreground": {
+      "name": "semantic_miou_foreground",
+      "category": "B_segmentation",
+      "definition": "Macro-averaged IoU across foreground semantic classes (IDs 1..22) with non-zero union, excluding ignore label 255.",
+      "formula": "(1/|S_fg|) * sum_s TP_s / (TP_s + FP_s + FN_s)",
+      "unit": "1",
+      "required_prediction": [
+        "semantic_mask"
+      ],
+      "required_ground_truth": [
+        "semantic_mask"
+      ],
+      "applicable_specimens": "specimens with semantic_mask GT",
+      "aggregation": "macro over foreground semantic classes with union > 0",
+      "interpretation": "Higher is better (0..1).",
+      "limitations": "Classes absent from both GT and prediction are excluded from the denominator.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.segmentation.Segmentation",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "dimension_mae_mm": {
+      "name": "dimension_mae_mm",
+      "category": "C_dimensions",
+      "definition": "Mean absolute error of predicted physical dimensions in millimetres against independent GT (excluding calibration anchors).",
+      "formula": "(1/M) * sum_j |pred_j - true_j|",
+      "unit": "mm",
+      "required_prediction": [
+        "physical_parameters"
+      ],
+      "required_ground_truth": [
+        "dimensions_mm"
+      ],
+      "applicable_specimens": "calibrated supported specimens with GT dimensions",
+      "aggregation": "mean over matched parameters",
+      "interpretation": "Lower is better (0 mm = exact).",
+      "limitations": "Conditioned on matched predictions; always report alongside coverage and missing_rate.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.parameters.ParameterMetrics",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "count_exact_accuracy": {
+      "name": "count_exact_accuracy",
+      "category": "C_dimensions",
+      "definition": "Fraction of matched discrete feature counts (teeth, holes, stages, balls) predicted exactly.",
+      "formula": "hits / scored",
+      "unit": "1",
+      "required_prediction": [
+        "discrete_parameters"
+      ],
+      "required_ground_truth": [
+        "feature_counts"
+      ],
+      "applicable_specimens": "supported specimens with count GT",
+      "aggregation": "micro over count slots",
+      "interpretation": "Higher is better (0..1).",
+      "limitations": "Does not measure off-by-one magnitude; report alongside count MAE.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.parameters.ParameterMetrics",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "volumetric_iou": {
+      "name": "volumetric_iou",
+      "category": "D_reconstruction_3d",
+      "definition": "3D voxel occupancy IoU on a 64^3 grid over the joint AABB (+0.5% margin) in the canonical +Z frame.",
+      "formula": "|V_pred & V_gt| / |V_pred | V_gt|",
+      "unit": "1",
+      "required_prediction": [
+        "exported_shape"
+      ],
+      "required_ground_truth": [
+        "reference_step_or_stl"
+      ],
+      "applicable_specimens": "supported specimens with exported CAD and 3D GT",
+      "aggregation": "mean over scored specimens (also report across all attempts)",
+      "interpretation": "Higher is better (0..1); report both normalized and physical_mm.",
+      "limitations": "64^3 voxelization coarsens thin features such as gear teeth.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.reconstruction.distances",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "hausdorff_distance": {
+      "name": "hausdorff_distance",
+      "category": "D_reconstruction_3d",
+      "definition": "Symmetric maximum nearest-neighbor distance between 4,096 sampled surface points.",
+      "formula": "max(max_p min_q ||p-q||, max_q min_p ||q-p||)",
+      "unit": "mm (physical) or 1 (normalized)",
+      "required_prediction": [
+        "exported_shape"
+      ],
+      "required_ground_truth": [
+        "reference_step_or_stl"
+      ],
+      "applicable_specimens": "supported specimens with exported CAD and 3D GT",
+      "aggregation": "mean and p95 over scored specimens",
+      "interpretation": "Lower is better; captures worst-case geometric outlier.",
+      "limitations": "Sensitive to single outlier vertices.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.reconstruction.distances",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "normal_consistency": {
+      "name": "normal_consistency",
+      "category": "D_reconstruction_3d",
+      "definition": "Symmetric mean absolute dot product of unit surface normals at nearest neighbors.",
+      "formula": "0.5 * (mean |n_p . n_q*| + mean |n_q . n_p*|)",
+      "unit": "1",
+      "required_prediction": [
+        "exported_shape"
+      ],
+      "required_ground_truth": [
+        "reference_step_or_stl"
+      ],
+      "applicable_specimens": "supported specimens with exported CAD and 3D GT",
+      "aggregation": "mean over scored specimens",
+      "interpretation": "Higher is better (0..1).",
+      "limitations": "Orientation-agnostic (uses absolute dot product).",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.reconstruction.distances",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "surface_fscore": {
+      "name": "surface_fscore",
+      "category": "D_reconstruction_3d",
+      "definition": "Harmonic mean of surface precision and recall at distance threshold tau.",
+      "formula": "2 * P(tau) * R(tau) / (P(tau) + R(tau))",
+      "unit": "1",
+      "required_prediction": [
+        "exported_shape"
+      ],
+      "required_ground_truth": [
+        "reference_step_or_stl"
+      ],
+      "applicable_specimens": "supported specimens with exported CAD and 3D GT",
+      "aggregation": "mean over scored specimens",
+      "interpretation": "Higher is better (0..1).",
+      "limitations": "Threshold-dependent.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.reconstruction.distances",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "feature_detection_f1": {
+      "name": "feature_detection_f1",
+      "category": "E_features",
+      "definition": "F1 of Hungarian-matched mechanical features per feature type (with optional spatial threshold).",
+      "formula": "2 * P_feat * R_feat / (P_feat + R_feat)",
+      "unit": "1",
+      "required_prediction": [
+        "predicted_features"
+      ],
+      "required_ground_truth": [
+        "gt_features"
+      ],
+      "applicable_specimens": "specimens with feature-level GT",
+      "aggregation": "micro over features",
+      "interpretation": "Higher is better (0..1); separates visible vs occluded features.",
+      "limitations": "Requires per-feature center/type annotations.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.features.evaluate_feature_detection",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "constraint_satisfaction_rate": {
+      "name": "constraint_satisfaction_rate",
+      "category": "G_engineering",
+      "definition": "Fraction of applicable mathematical geometric constraints (clearance, wall thickness, ordering) satisfied by recipe.",
+      "formula": "satisfied_checks / applicable_checks",
+      "unit": "1",
+      "required_prediction": [
+        "recipe"
+      ],
+      "required_ground_truth": [],
+      "applicable_specimens": "specimens with parametric recipe",
+      "aggregation": "mean over specimens",
+      "interpretation": "Higher is better (0..1); mathematical check only, NOT formal GD&T certification.",
+      "limitations": "Does not verify manufacturing tolerances or structural safety.",
+      "ground_truth_type": "internal_consistency",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.engineering.check_geometric_constraints",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INTERNAL_CONSISTENCY_ONLY"
+    },
+    "chamfer_distance": {
+      "name": "chamfer_distance",
+      "category": "D_reconstruction_3d",
+      "definition": "Symmetric mean nearest-neighbor Euclidean distance between 4,096 area-weighted surface samples.",
+      "formula": "0.5 * (mean_{p in P} min_{q in Q} ||p-q|| + mean_{q in Q} min_{p in P} ||q-p||)",
+      "unit": "mm (physical) or 1 (normalized)",
+      "required_prediction": [
+        "exported_shape"
+      ],
+      "required_ground_truth": [
+        "reference_step_or_stl"
+      ],
+      "applicable_specimens": "supported specimens with exported CAD and 3D GT",
+      "aggregation": "mean over scored specimens",
+      "interpretation": "Lower is better (0 = identical surfaces).",
+      "limitations": "Sensitive to pose/scale misalignment; report normalization explicitly.",
+      "ground_truth_type": "independent_gt",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.reconstruction.distances",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INDEPENDENT_GROUND_TRUTH"
+    },
+    "valid_cad_rate": {
+      "name": "valid_cad_rate",
+      "category": "F_cad_validity",
+      "definition": "Fraction of attempted reconstructions producing a valid B-Rep solid passing STEP re-import and volume/probe checks.",
+      "formula": "valid_cad / attempted",
+      "unit": "1",
+      "required_prediction": [
+        "exported_shape"
+      ],
+      "required_ground_truth": [],
+      "applicable_specimens": "supported specimens",
+      "aggregation": "proportion over attempted specimens",
+      "interpretation": "Higher is better; measures structural CAD validity only.",
+      "limitations": "Does NOT measure geometric accuracy or feature completeness.",
+      "ground_truth_type": "internal_consistency",
+      "status": "VERIFIED",
+      "implementation": "ml.inference.cad_export.export_verified",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INTERNAL_CONSISTENCY_ONLY"
+    },
+    "silhouette_self_consistency": {
+      "name": "silhouette_self_consistency",
+      "category": "H_calibration",
+      "definition": "2D IoU between rasterized predicted CAD silhouette (using cameras.json) and predicted object_mask.",
+      "formula": "|S_cad & M_pred| / |S_cad | M_pred|",
+      "unit": "1",
+      "required_prediction": [
+        "exported_shape",
+        "object_mask"
+      ],
+      "required_ground_truth": [
+        "cameras.json"
+      ],
+      "applicable_specimens": "calibrated specimens with registered camera poses",
+      "aggregation": "per-view and mean",
+      "interpretation": "Internal consistency check only; NOT an independent GT accuracy metric.",
+      "limitations": "Cannot detect errors shared by both the predicted mask and predicted CAD.",
+      "ground_truth_type": "internal_consistency",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.custom_metrics.preview_and_consistency",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "INTERNAL_CONSISTENCY_ONLY"
+    },
+    "total_seconds": {
+      "name": "total_seconds",
+      "category": "J_runtime",
+      "definition": "Wall-clock seconds for end-to-end inference, optimization, CAD export, and evaluation.",
+      "formula": "t_end - t_start",
+      "unit": "s",
+      "required_prediction": [],
+      "required_ground_truth": [],
+      "applicable_specimens": "all",
+      "aggregation": "mean, median, std, p95",
+      "interpretation": "Lower is faster; hardware-dependent.",
+      "limitations": "Not directly comparable across different CPU/GPU hardware.",
+      "ground_truth_type": "runtime",
+      "status": "VERIFIED",
+      "implementation": "ml.evaluation.evaluator / scripts.evaluate_custom_images",
+      "implementation_status": "CODE_VERIFIED",
+      "evidence_type": "WALL_CLOCK_RUNTIME"
+    }
+  }
+}

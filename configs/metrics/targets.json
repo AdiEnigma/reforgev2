@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "tier": "research_prototype",
+  "note": "Research-prototype acceptance targets grounded in ReForge-AI V2 phase objectives (distinct from precision manufacturing tolerances).",
+  "targets": {
+    "accuracy": {"target": 0.90, "op": ">=", "justification": "Reliable multi-view component recognition across 7 classes"},
+    "macro_f1": {"target": 0.85, "op": ">=", "justification": "Balanced per-class recognition without minority-class collapse"},
+    "classifier_ece": {"target": 0.05, "op": "<=", "justification": "Well-calibrated confidence for downstream rejection gating"},
+    "brier_score": {"target": 0.10, "op": "<=", "justification": "Low squared probability error across 7 classes"},
+    "negative_log_likelihood": {"target": 0.35, "op": "<=", "justification": "Low cross-entropy on held-out test views"},
+    "unknown_auroc": {"target": 0.90, "op": ">=", "justification": "Reliable open-set rejection of unsupported objects"},
+    "mean_bbox_iou": {"target": 0.80, "op": ">=", "justification": "Accurate 2D foreground localization"},
+    "object_iou": {"target": 0.85, "op": ">=", "justification": "Clean silhouette extraction for analytical contour fitting"},
+    "mean_boundary_iou": {"target": 0.60, "op": ">=", "justification": "Crisp object contour alignment"},
+    "semantic_miou_foreground": {"target": 0.50, "op": ">=", "justification": "Adequate internal feature segmentation (teeth, bores, holes)"},
+    "dimension_mae_mm": {"target": 1.00, "op": "<=", "justification": "Sub-millimetre mean error for research-grade CAD sizing"},
+    "count_exact_accuracy": {"target": 0.90, "op": ">=", "justification": "Accurate discrete feature counts (holes, teeth, stages, balls)"},
+    "volumetric_iou": {"target": 0.80, "op": ">=", "justification": "Faithful 3D volumetric overlap"},
+    "chamfer_distance": {"target": 0.02, "op": "<=", "justification": "Low normalized surface deviation (<=2% of max bounding extent)"},
+    "hausdorff_distance": {"target": 0.08, "op": "<=", "justification": "Bounded worst-case normalized surface outlier"},
+    "normal_consistency": {"target": 0.85, "op": ">=", "justification": "Consistent surface orientation"},
+    "surface_fscore": {"target": 0.85, "op": ">=", "justification": "High surface precision/recall at 2% normalized threshold"},
+    "feature_detection_f1": {"target": 0.85, "op": ">=", "justification": "Reliable mechanical feature recovery"},
+    "valid_cad_rate": {"target": 0.95, "op": ">=", "justification": "Nearly all supported reconstructions yield valid STEP B-Reps"},
+    "constraint_satisfaction_rate": {"target": 0.95, "op": ">=", "justification": "Reconstructed recipes satisfy geometric clearances"},
+    "silhouette_self_consistency": {"target": 0.80, "op": ">=", "justification": "Projected CAD aligns with predicted 2D silhouette"},
+    "total_seconds": {"target": 5.0, "op": "<=", "justification": "Interactive multi-view reconstruction latency under 5 s"}
+  }
+}

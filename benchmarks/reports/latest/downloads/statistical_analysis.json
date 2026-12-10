@@ -1,0 +1,179 @@
+{
+  "phase2b_vs_phase4b_multi": {
+    "continuous": {
+      "object_iou": {
+        "metric": "object_iou",
+        "n_paired": 35,
+        "mean_diff_b_minus_a": -0.019823296135615776,
+        "median_diff_b_minus_a": -0.0029005704356324102,
+        "wilcoxon_p": 0.004266680451110005,
+        "paired_t_p": 0.0016989960560398782,
+        "cohens_dz": -0.5760612462338834,
+        "recommended_test": "wilcoxon_signed_rank",
+        "rationale": "Non-parametric signed-rank test avoids normality assumptions on bounded IoU and skewed geometric errors.",
+        "ci_a": [
+          0.8546093055895766,
+          0.9119332302782674
+        ],
+        "ci_b": [
+          0.8288716906902268,
+          0.8969751623370921
+        ],
+        "holm_adjusted_p": 0.012800041353330016
+      },
+      "semantic_miou": {
+        "metric": "semantic_miou",
+        "n_paired": 35,
+        "mean_diff_b_minus_a": 0.004257793393734794,
+        "median_diff_b_minus_a": 0.003544400013126947,
+        "wilcoxon_p": 0.0025107008405029774,
+        "paired_t_p": 0.0077963611498060295,
+        "cohens_dz": 0.47802267642170077,
+        "recommended_test": "wilcoxon_signed_rank",
+        "rationale": "Non-parametric signed-rank test avoids normality assumptions on bounded IoU and skewed geometric errors.",
+        "ci_a": [
+          0.07650321655876192,
+          0.1067590828054119
+        ],
+        "ci_b": [
+          0.08065008795474088,
+          0.11071555292044538
+        ],
+        "holm_adjusted_p": 0.01004280336201191
+      },
+      "dimension_mae": {
+        "metric": "dimension_mae",
+        "n_paired": 28,
+        "mean_diff_b_minus_a": -0.24376965482715754,
+        "median_diff_b_minus_a": -0.24588867628155614,
+        "wilcoxon_p": 0.0056031495332717896,
+        "paired_t_p": 0.015680798258809695,
+        "cohens_dz": -0.48736740813163626,
+        "recommended_test": "wilcoxon_signed_rank",
+        "rationale": "Non-parametric signed-rank test avoids normality assumptions on bounded IoU and skewed geometric errors.",
+        "ci_a": [
+          1.722906758447045,
+          4.211971484188061
+        ],
+        "ci_b": [
+          1.4869522844599918,
+          3.925443613879444
+        ],
+        "holm_adjusted_p": 0.012800041353330016
+      },
+      "cad_iou": {
+        "metric": "cad_iou",
+        "n_paired": 29,
+        "mean_diff_b_minus_a": 0.0005768933923560688,
+        "median_diff_b_minus_a": 0.0,
+        "wilcoxon_p": 0.5429891412666084,
+        "paired_t_p": 0.9564363383544963,
+        "cohens_dz": 0.010235046328779343,
+        "recommended_test": "wilcoxon_signed_rank",
+        "rationale": "Non-parametric signed-rank test avoids normality assumptions on bounded IoU and skewed geometric errors.",
+        "ci_a": [
+          0.7842410531143025,
+          0.8752301265320054
+        ],
+        "ci_b": [
+          0.7859484003038173,
+          0.8772647727617195
+        ],
+        "holm_adjusted_p": 0.5429891412666084
+      },
+      "runtime": {
+        "metric": "runtime",
+        "n_paired": 35,
+        "mean_diff_b_minus_a": 0.1209619800015519,
+        "median_diff_b_minus_a": 0.05754259999957867,
+        "wilcoxon_p": 1.603621058166027e-06,
+        "paired_t_p": 0.0009626291639545155,
+        "cohens_dz": 0.6109489869455184,
+        "recommended_test": "wilcoxon_signed_rank",
+        "rationale": "Non-parametric signed-rank test avoids normality assumptions on bounded IoU and skewed geometric errors.",
+        "ci_a": [
+          0.8483045424285853,
+          1.5438363232845638
+        ],
+        "ci_b": [
+          0.9206114092860558,
+          1.7157285439287182
+        ],
+        "holm_adjusted_p": 8.018105290830135e-06
+      }
+    },
+    "accuracy_mcnemar": {
+      "n": 35,
+      "b_better_n01": 0,
+      "a_better_n10": 0,
+      "p_value": 1.0,
+      "test": "exact_mcnemar"
+    },
+    "valid_cad_mcnemar": {
+      "n": 35,
+      "b_better_n01": 1,
+      "a_better_n10": 0,
+      "p_value": 1.0,
+      "test": "exact_mcnemar"
+    }
+  },
+  "phase4b_single_vs_multi": {
+    "continuous": {
+      "object_iou": {
+        "metric": "object_iou",
+        "n_paired": 35,
+        "mean_diff_b_minus_a": -0.06641603782805276,
+        "median_diff_b_minus_a": -0.032709323343155905,
+        "wilcoxon_p": 0.011792142642661929,
+        "paired_t_p": 0.004886154449783481,
+        "cohens_dz": -0.5089264385990431,
+        "recommended_test": "wilcoxon_signed_rank",
+        "rationale": "Non-parametric signed-rank test avoids normality assumptions on bounded IoU and skewed geometric errors.",
+        "holm_adjusted_p": 0.03537642792798579
+      },
+      "semantic_miou": {
+        "metric": "semantic_miou",
+        "n_paired": 35,
+        "mean_diff_b_minus_a": -0.019490395130556264,
+        "median_diff_b_minus_a": 0.0009857402110094726,
+        "wilcoxon_p": 0.8020407048752531,
+        "paired_t_p": 0.34790112270587753,
+        "cohens_dz": -0.16088863098939465,
+        "recommended_test": "wilcoxon_signed_rank",
+        "rationale": "Non-parametric signed-rank test avoids normality assumptions on bounded IoU and skewed geometric errors.",
+        "holm_adjusted_p": 0.8020407048752531
+      },
+      "cad_iou": {
+        "metric": "cad_iou",
+        "n_paired": 6,
+        "mean_diff_b_minus_a": 0.690750173891522,
+        "median_diff_b_minus_a": 0.7160847808967341,
+        "wilcoxon_p": 0.03125,
+        "paired_t_p": 0.0004009888142780047,
+        "cohens_dz": 3.4125630156289986,
+        "recommended_test": "wilcoxon_signed_rank",
+        "rationale": "Non-parametric signed-rank test avoids normality assumptions on bounded IoU and skewed geometric errors.",
+        "holm_adjusted_p": 0.0625
+      },
+      "runtime": {
+        "metric": "runtime",
+        "n_paired": 35,
+        "mean_diff_b_minus_a": 0.5454765257142883,
+        "median_diff_b_minus_a": 0.6606373000031454,
+        "wilcoxon_p": 2.508750185370445e-07,
+        "paired_t_p": 0.3067886574460571,
+        "cohens_dz": 0.17538309445871514,
+        "recommended_test": "wilcoxon_signed_rank",
+        "rationale": "Non-parametric signed-rank test avoids normality assumptions on bounded IoU and skewed geometric errors.",
+        "holm_adjusted_p": 1.003500074148178e-06
+      }
+    },
+    "accuracy_mcnemar": {
+      "n": 35,
+      "b_better_n01": 27,
+      "a_better_n10": 0,
+      "p_value": 1.4901161193847656e-08,
+      "test": "exact_mcnemar"
+    }
+  }
+}

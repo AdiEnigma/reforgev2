@@ -73,7 +73,16 @@ class Predictor:
         return views
 
     def fuse(self,views):
-        probs=np.mean([v["category"] for v in views],axis=0)
+        if len(views) > 1:
+            log_k = float(np.log(len(CLASSES)))
+            view_weights = []
+            for v in views:
+                p = np.clip(np.asarray(v["category"], dtype=np.float64), 1e-8, 1.0)
+                entropy = float(-np.sum(p * np.log(p)))
+                view_weights.append(max(0.05, 1.0 - entropy / log_k))
+            probs = np.average([v["category"] for v in views], axis=0, weights=view_weights)
+        else:
+            probs = np.mean([v["category"] for v in views], axis=0)
         idx=int(probs.argmax())
         rejected=bool(idx==6 or 1-max(probs[:-1])>=self.threshold)
         if rejected: idx=6

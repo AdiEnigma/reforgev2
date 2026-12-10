@@ -15,7 +15,7 @@ from ml.evaluation.parameters import ParameterMetrics,truth_from_tensor,merge_tr
 from ml.evaluation.segmentation import Segmentation
 from ml.evaluation.reconstruction import Reconstruction,select_components
 
-def evaluate(checkpoint,split,device,max_components,output_dir,solver="analytical",cad_per_category=2,comparison=False,standard_gear_angle=None,strict_reconstruction=False,smoke_per_category=None):
+def evaluate(checkpoint,split,device,max_components,output_dir,solver="analytical",cad_per_category=2,comparison=False,standard_gear_angle=None,strict_reconstruction=False,smoke_per_category=None,full_frame_only=False):
     output_dir=Path(output_dir)
     output_dir.mkdir(exist_ok=True,parents=True)
     def save(name,data):
@@ -51,7 +51,7 @@ def evaluate(checkpoint,split,device,max_components,output_dir,solver="analytica
         imgs=[s["inputs"]["rgb"] for s in samples]
         es=[s["inputs"]["calibration"] for s in samples]
         t=time.perf_counter()
-        views=model.predict_views(imgs,es)
+        views=model.predict_views(imgs,es,full_frame_only=full_frame_only)
         fused=model.fuse(views)
         inference_seconds=time.perf_counter()-t
         truth=[]

@@ -68,12 +68,23 @@ class Errors:
         relmask = np.abs(t)>1e-6
         relative = absolute[relmask]/np.abs(t[relmask])
         result=dict(eligible=self.eligible, scored=len(t), coverage=fraction(len(t), self.eligible),
+                    missing_rate=fraction(self.eligible - len(t), self.eligible),
                     mae=float(absolute.mean()) if len(t) else None)
         if kind=="counts":
             hits=int((p==t).sum())
-            return dict(result, end_to_end_exact=fraction(hits,self.eligible), conditional_exact=fraction(hits,len(t)))
-        result.update(rmse=float(np.sqrt(np.mean(absolute**2))) if len(t) else None, median_ae=float(np.median(absolute)) if len(t) else None,
-                      relative_targets=len(relative), mape_percent=float(relative.mean()*100) if len(relative) else None)
+            return dict(result, end_to_end_exact=fraction(hits,self.eligible), conditional_exact=fraction(hits,len(t)),
+                        max_ae=float(absolute.max()) if len(t) else None)
+        smape_denom = np.abs(p) + np.abs(t)
+        smape_mask = smape_denom > 1e-6
+        smape = float((2.0 * absolute[smape_mask] / smape_denom[smape_mask]).mean() * 100) if smape_mask.any() else None
+        result.update(rmse=float(np.sqrt(np.mean(absolute**2))) if len(t) else None,
+                      median_ae=float(np.median(absolute)) if len(t) else None,
+                      std_ae=float(np.std(absolute)) if len(t) else None,
+                      max_ae=float(absolute.max()) if len(t) else None,
+                      p95_ae=float(np.percentile(absolute, 95)) if len(t) else None,
+                      relative_targets=len(relative),
+                      mape_percent=float(relative.mean()*100) if len(relative) else None,
+                      smape_percent=smape)
         if kind=="physical_mm":
             result.update(within_mm={str(x):fraction((absolute<=x).sum(),len(t)) for x in (1,2,5)},
                           within_relative={str(x):fraction((relative<=x/100).sum(),len(relative)) for x in (5,10,20)})

@@ -24,8 +24,30 @@ def preprocess_image(rgb,evidence=None,resolution=256,crop_resolution=None):
         ref=np.median(f[allowed],axis=0) if allowed.any() else f[0,0]
         mask=(np.linalg.norm(f-ref,axis=2)>32)&allowed
     else:
-        ref=np.median(np.concatenate([f[:,:2],f[:,-2:]],axis=1),axis=1,keepdims=True)
-        mask=np.linalg.norm(f-ref,axis=2)>26
+        borders = np.concatenate([f[:4, :].reshape(-1, 3), f[-4:, :].reshape(-1, 3), f[:, :4].reshape(-1, 3), f[:, -4:].reshape(-1, 3)], axis=0)
+        border_std = float(np.std(borders, axis=0).mean())
+        if border_std <= 12.0:
+            ref = np.median(np.concatenate([f[:, :2], f[:, -2:]], axis=1), axis=1, keepdims=True)
+            mask = np.linalg.norm(f - ref, axis=2) > 26
+        else:
+            # Patterned/cluttered background: use downsampled center-prior GrabCut + gradient energy fallback
+            gw, gh = min(w, 192), min(h, 192)
+            small = cv2.resize(rgb, (gw, gh), interpolation=cv2.INTER_AREA)
+            gc_mask = np.zeros((gh, gw), np.uint8)
+            bg_model = np.zeros((1, 65), np.float64)
+            fg_model = np.zeros((1, 65), np.float64)
+            rect = (max(1, gw // 8), max(1, gh // 8), max(4, (3 * gw) // 4), max(4, (3 * gh) // 4))
+            try:
+                cv2.grabCut(small, gc_mask, rect, bg_model, fg_model, 3, cv2.GC_INIT_WITH_RECT)
+                fg_small = ((gc_mask == cv2.GC_FGD) | (gc_mask == cv2.GC_PR_FGD)).astype(np.uint8)
+            except cv2.error:
+                fg_small = np.zeros((gh, gw), np.uint8)
+            frac = float(fg_small.mean())
+            if frac < 0.01 or frac > 0.85:
+                gray = cv2.cvtColor(small, cv2.COLOR_RGB2GRAY)
+                edges = cv2.Canny(gray, 50, 150)
+                fg_small = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+            mask = cv2.resize(fg_small, (w, h), interpolation=cv2.INTER_NEAREST) > 0
     num,_,stats,_=cv2.connectedComponentsWithStats(mask.astype(np.uint8))
     if num>1:
         x,y,bw,bh,_=stats[1+stats[1:,4].argmax()]

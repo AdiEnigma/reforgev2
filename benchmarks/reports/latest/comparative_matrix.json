@@ -1,0 +1,332 @@
+{
+  "protocols": [
+    {
+      "protocol_id": "group1_multiview_calibrated",
+      "group": "group1_reforge",
+      "description": "Controlled paradigm comparison (neural vs analytical vs optimized) on multi-view inputs.",
+      "view_mode": "multi_all",
+      "calibration_mode": "calibrated",
+      "allowed_metric_categories": [
+        "A_classification",
+        "B_segmentation",
+        "C_dimensions",
+        "D_reconstruction_3d",
+        "E_features",
+        "F_cad_validity",
+        "G_engineering",
+        "J_runtime"
+      ],
+      "alignment_rule": "Canonical +Z CAD frame; no post-hoc ICP alignment."
+    },
+    {
+      "protocol_id": "group1_singleview_uncalibrated",
+      "group": "group1_reforge",
+      "description": "Single front-view uncalibrated comparison isolating single-view recognition and normalized shape.",
+      "view_mode": "single_front",
+      "calibration_mode": "uncalibrated",
+      "allowed_metric_categories": [
+        "A_classification",
+        "B_segmentation",
+        "D_reconstruction_3d_normalized",
+        "F_cad_validity",
+        "J_runtime"
+      ],
+      "alignment_rule": "Canonical +Z CAD frame; normalized bounding dimension."
+    },
+    {
+      "protocol_id": "group2_external_normalized_3d",
+      "group": "group2_external_3d",
+      "description": "External image-to-3D baselines evaluated strictly on normalized 3D surface metrics (Track A).",
+      "view_mode": "single_front",
+      "calibration_mode": "uncalibrated",
+      "allowed_metric_categories": [
+        "D_reconstruction_3d_normalized",
+        "J_runtime"
+      ],
+      "alignment_rule": "Report both pre-alignment and Kabsch rigid-aligned (unit-scale) metrics."
+    },
+    {
+      "protocol_id": "group3_external_image_to_cad",
+      "group": "group3_external_image_to_cad",
+      "description": "External image-to-CAD baselines evaluated on Track A (normalized 3D) and Track C (B-Rep validity/completeness); Track B physical mm is N/A (uncalibrated).",
+      "view_mode": "single_front",
+      "calibration_mode": "uncalibrated",
+      "allowed_metric_categories": [
+        "D_reconstruction_3d_normalized",
+        "F_cad_validity",
+        "J_runtime"
+      ],
+      "alignment_rule": "Report pre-alignment and Kabsch rigid-aligned normalized CAD metrics; B-Rep validity via STEP re-import."
+    }
+  ],
+  "matrix": [
+    {
+      "protocol_id": "group1_multiview_calibrated",
+      "baseline_id": "reforge_phase4b_optimized",
+      "display_name": "ReForge-AI Phase 4B Hybrid (Optimized)",
+      "availability": "AVAILABLE",
+      "result_origin": "ready_to_execute",
+      "reasons": [],
+      "metric_categories": [
+        "A_classification",
+        "B_segmentation",
+        "C_dimensions",
+        "D_reconstruction_3d",
+        "E_features",
+        "F_cad_validity",
+        "G_engineering",
+        "J_runtime"
+      ],
+      "alignment_rule": "Canonical +Z CAD frame; no post-hoc ICP alignment."
+    },
+    {
+      "protocol_id": "group1_multiview_calibrated",
+      "baseline_id": "reforge_phase4b_analytical",
+      "display_name": "ReForge-AI Phase 4B Hybrid (Analytical)",
+      "availability": "AVAILABLE",
+      "result_origin": "ready_to_execute",
+      "reasons": [],
+      "metric_categories": [
+        "A_classification",
+        "B_segmentation",
+        "C_dimensions",
+        "D_reconstruction_3d",
+        "E_features",
+        "F_cad_validity",
+        "G_engineering",
+        "J_runtime"
+      ],
+      "alignment_rule": "Canonical +Z CAD frame; no post-hoc ICP alignment."
+    },
+    {
+      "protocol_id": "group1_multiview_calibrated",
+      "baseline_id": "reforge_phase4b_neural",
+      "display_name": "ReForge-AI Phase 4B Hybrid (Neural-Only)",
+      "availability": "AVAILABLE",
+      "result_origin": "ready_to_execute",
+      "reasons": [],
+      "metric_categories": [
+        "A_classification",
+        "B_segmentation",
+        "C_dimensions",
+        "D_reconstruction_3d",
+        "E_features",
+        "F_cad_validity",
+        "G_engineering",
+        "J_runtime"
+      ],
+      "alignment_rule": "Canonical +Z CAD frame; no post-hoc ICP alignment."
+    },
+    {
+      "protocol_id": "group1_multiview_calibrated",
+      "baseline_id": "reforge_phase2b_lite",
+      "display_name": "ReForge-AI Phase 2B-Lite",
+      "availability": "BLOCKED",
+      "result_origin": "not_available",
+      "reasons": [
+        "Missing checkpoint: ml/checkpoints/phase2b-lite/best.pt"
+      ],
+      "metric_categories": [
+        "A_classification",
+        "B_segmentation",
+        "C_dimensions",
+        "D_reconstruction_3d",
+        "E_features",
+        "F_cad_validity",
+        "G_engineering",
+        "J_runtime"
+      ],
+      "alignment_rule": "Canonical +Z CAD frame; no post-hoc ICP alignment."
+    },
+    {
+      "protocol_id": "group1_singleview_uncalibrated",
+      "baseline_id": "reforge_phase4b_optimized",
+      "display_name": "ReForge-AI Phase 4B Hybrid (Optimized)",
+      "availability": "AVAILABLE",
+      "result_origin": "ready_to_execute",
+      "reasons": [],
+      "metric_categories": [
+        "A_classification",
+        "B_segmentation",
+        "D_reconstruction_3d_normalized",
+        "F_cad_validity",
+        "J_runtime"
+      ],
+      "alignment_rule": "Canonical +Z CAD frame; normalized bounding dimension."
+    },
+    {
+      "protocol_id": "group1_singleview_uncalibrated",
+      "baseline_id": "reforge_phase4b_analytical",
+      "display_name": "ReForge-AI Phase 4B Hybrid (Analytical)",
+      "availability": "AVAILABLE",
+      "result_origin": "ready_to_execute",
+      "reasons": [],
+      "metric_categories": [
+        "A_classification",
+        "B_segmentation",
+        "D_reconstruction_3d_normalized",
+        "F_cad_validity",
+        "J_runtime"
+      ],
+      "alignment_rule": "Canonical +Z CAD frame; normalized bounding dimension."
+    },
+    {
+      "protocol_id": "group1_singleview_uncalibrated",
+      "baseline_id": "reforge_phase4b_neural",
+      "display_name": "ReForge-AI Phase 4B Hybrid (Neural-Only)",
+      "availability": "AVAILABLE",
+      "result_origin": "ready_to_execute",
+      "reasons": [],
+      "metric_categories": [
+        "A_classification",
+        "B_segmentation",
+        "D_reconstruction_3d_normalized",
+        "F_cad_validity",
+        "J_runtime"
+      ],
+      "alignment_rule": "Canonical +Z CAD frame; normalized bounding dimension."
+    },
+    {
+      "protocol_id": "group1_singleview_uncalibrated",
+      "baseline_id": "reforge_phase2b_lite",
+      "display_name": "ReForge-AI Phase 2B-Lite",
+      "availability": "BLOCKED",
+      "result_origin": "not_available",
+      "reasons": [
+        "Missing checkpoint: ml/checkpoints/phase2b-lite/best.pt"
+      ],
+      "metric_categories": [
+        "A_classification",
+        "B_segmentation",
+        "D_reconstruction_3d_normalized",
+        "F_cad_validity",
+        "J_runtime"
+      ],
+      "alignment_rule": "Canonical +Z CAD frame; normalized bounding dimension."
+    },
+    {
+      "protocol_id": "group2_external_normalized_3d",
+      "baseline_id": "triposr",
+      "display_name": "TripoSR",
+      "availability": "BLOCKED",
+      "result_origin": "not_available",
+      "reasons": [
+        "Python package 'tsr' is not installed"
+      ],
+      "metric_categories": [
+        "D_reconstruction_3d_normalized",
+        "J_runtime"
+      ],
+      "alignment_rule": "Report both pre-alignment and Kabsch rigid-aligned (unit-scale) metrics."
+    },
+    {
+      "protocol_id": "group2_external_normalized_3d",
+      "baseline_id": "instantmesh",
+      "display_name": "InstantMesh",
+      "availability": "BLOCKED",
+      "result_origin": "not_available",
+      "reasons": [
+        "Python package 'instantmesh' is not installed"
+      ],
+      "metric_categories": [
+        "D_reconstruction_3d_normalized",
+        "J_runtime"
+      ],
+      "alignment_rule": "Report both pre-alignment and Kabsch rigid-aligned (unit-scale) metrics."
+    },
+    {
+      "protocol_id": "group2_external_normalized_3d",
+      "baseline_id": "point_e",
+      "display_name": "Point-E",
+      "availability": "BLOCKED",
+      "result_origin": "not_available",
+      "reasons": [
+        "Python package 'point_e' is not installed"
+      ],
+      "metric_categories": [
+        "D_reconstruction_3d_normalized",
+        "J_runtime"
+      ],
+      "alignment_rule": "Report both pre-alignment and Kabsch rigid-aligned (unit-scale) metrics."
+    },
+    {
+      "protocol_id": "group2_external_normalized_3d",
+      "baseline_id": "dust3r",
+      "display_name": "DUSt3R",
+      "availability": "BLOCKED",
+      "result_origin": "not_available",
+      "reasons": [
+        "Python package 'dust3r' is not installed"
+      ],
+      "metric_categories": [
+        "D_reconstruction_3d_normalized",
+        "J_runtime"
+      ],
+      "alignment_rule": "Report both pre-alignment and Kabsch rigid-aligned (unit-scale) metrics."
+    },
+    {
+      "protocol_id": "group3_external_image_to_cad",
+      "baseline_id": "img2cad",
+      "display_name": "Img2CAD",
+      "availability": "BLOCKED",
+      "result_origin": "not_available",
+      "reasons": [
+        "Python package 'img2cad' is not installed"
+      ],
+      "metric_categories": [
+        "D_reconstruction_3d_normalized",
+        "F_cad_validity",
+        "J_runtime"
+      ],
+      "alignment_rule": "Report pre-alignment and Kabsch rigid-aligned normalized CAD metrics; B-Rep validity via STEP re-import."
+    },
+    {
+      "protocol_id": "group3_external_image_to_cad",
+      "baseline_id": "cadcrafter",
+      "display_name": "CADCrafter",
+      "availability": "BLOCKED",
+      "result_origin": "not_available",
+      "reasons": [
+        "Python package 'cadcrafter' is not installed"
+      ],
+      "metric_categories": [
+        "D_reconstruction_3d_normalized",
+        "F_cad_validity",
+        "J_runtime"
+      ],
+      "alignment_rule": "Report pre-alignment and Kabsch rigid-aligned normalized CAD metrics; B-Rep validity via STEP re-import."
+    },
+    {
+      "protocol_id": "group3_external_image_to_cad",
+      "baseline_id": "gencad",
+      "display_name": "GenCAD",
+      "availability": "BLOCKED",
+      "result_origin": "not_available",
+      "reasons": [
+        "Python package 'gencad' is not installed"
+      ],
+      "metric_categories": [
+        "D_reconstruction_3d_normalized",
+        "F_cad_validity",
+        "J_runtime"
+      ],
+      "alignment_rule": "Report pre-alignment and Kabsch rigid-aligned normalized CAD metrics; B-Rep validity via STEP re-import."
+    },
+    {
+      "protocol_id": "group3_external_image_to_cad",
+      "baseline_id": "image_3d_cad",
+      "display_name": "Image-3D-CAD",
+      "availability": "BLOCKED",
+      "result_origin": "not_available",
+      "reasons": [
+        "Python package 'image_3d_cad' is not installed"
+      ],
+      "metric_categories": [
+        "D_reconstruction_3d_normalized",
+        "F_cad_validity",
+        "J_runtime"
+      ],
+      "alignment_rule": "Report pre-alignment and Kabsch rigid-aligned normalized CAD metrics; B-Rep validity via STEP re-import."
+    }
+  ]
+}

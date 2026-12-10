@@ -1,0 +1,322 @@
+{
+  "baselines": [
+    {
+      "baseline_id": "reforge_phase4b_optimized",
+      "display_name": "ReForge-AI Phase 4B Hybrid (Optimized)",
+      "group": "group1_reforge",
+      "citation": "ReForge-AI V2 (this repository)",
+      "official_repo": "https://github.com/AdiEnigma/reforgev2",
+      "intended_task": "Mechanical component recognition, segmentation, dimensioning, and parametric CAD",
+      "input_modality": "1-8 RGB views + optional A4/manual calibration",
+      "output_representation": "Masks, ratios, counts, physical mm, parametric STEP/STL",
+      "min_views": 1,
+      "max_views": 8,
+      "training_data": "Frozen synthetic + Phase 4A ABC subset",
+      "license": "Repository license",
+      "hardware_requirements": "CPU or CUDA GPU",
+      "applicability_to_mechanical_cad": "Direct target system (full Categories A-J)",
+      "checkpoint_path": "ml/checkpoints/phase4b-hybrid/best.pt",
+      "python_package": null,
+      "availability": {
+        "baseline_id": "reforge_phase4b_optimized",
+        "display_name": "ReForge-AI Phase 4B Hybrid (Optimized)",
+        "group": "group1_reforge",
+        "status": "AVAILABLE",
+        "reasons": []
+      }
+    },
+    {
+      "baseline_id": "reforge_phase4b_analytical",
+      "display_name": "ReForge-AI Phase 4B Hybrid (Analytical)",
+      "group": "group1_reforge",
+      "citation": "ReForge-AI V2 (this repository)",
+      "official_repo": "https://github.com/AdiEnigma/reforgev2",
+      "intended_task": "Mechanical component reconstruction with analytical feature refinement",
+      "input_modality": "1-8 RGB views + optional A4/manual calibration",
+      "output_representation": "Masks, ratios, counts, physical mm, parametric STEP/STL",
+      "min_views": 1,
+      "max_views": 8,
+      "training_data": "Frozen synthetic + Phase 4A ABC subset",
+      "license": "Repository license",
+      "hardware_requirements": "CPU or CUDA GPU",
+      "applicability_to_mechanical_cad": "Direct target system (full Categories A-J)",
+      "checkpoint_path": "ml/checkpoints/phase4b-hybrid/best.pt",
+      "python_package": null,
+      "availability": {
+        "baseline_id": "reforge_phase4b_analytical",
+        "display_name": "ReForge-AI Phase 4B Hybrid (Analytical)",
+        "group": "group1_reforge",
+        "status": "AVAILABLE",
+        "reasons": []
+      }
+    },
+    {
+      "baseline_id": "reforge_phase4b_neural",
+      "display_name": "ReForge-AI Phase 4B Hybrid (Neural-Only)",
+      "group": "group1_reforge",
+      "citation": "ReForge-AI V2 (this repository)",
+      "official_repo": "https://github.com/AdiEnigma/reforgev2",
+      "intended_task": "Neural-only baseline without analytical contour refinement or least-squares solver",
+      "input_modality": "1-8 RGB views + optional A4/manual calibration",
+      "output_representation": "Masks, ratios, counts, physical mm, parametric STEP/STL",
+      "min_views": 1,
+      "max_views": 8,
+      "training_data": "Frozen synthetic + Phase 4A ABC subset",
+      "license": "Repository license",
+      "hardware_requirements": "CPU or CUDA GPU",
+      "applicability_to_mechanical_cad": "Direct internal paradigm baseline",
+      "checkpoint_path": "ml/checkpoints/phase4b-hybrid/best.pt",
+      "python_package": null,
+      "availability": {
+        "baseline_id": "reforge_phase4b_neural",
+        "display_name": "ReForge-AI Phase 4B Hybrid (Neural-Only)",
+        "group": "group1_reforge",
+        "status": "AVAILABLE",
+        "reasons": []
+      }
+    },
+    {
+      "baseline_id": "reforge_phase2b_lite",
+      "display_name": "ReForge-AI Phase 2B-Lite",
+      "group": "group1_reforge",
+      "citation": "ReForge-AI V2 (Phase 2B baseline)",
+      "official_repo": "https://github.com/AdiEnigma/reforgev2",
+      "intended_task": "Earlier synthetic-only checkpoint baseline",
+      "input_modality": "1-8 RGB views + optional calibration",
+      "output_representation": "Masks, ratios, counts, physical mm, parametric STEP/STL",
+      "min_views": 1,
+      "max_views": 8,
+      "training_data": "Synthetic Phase 2B-Lite (3,000 components)",
+      "license": "Repository license",
+      "hardware_requirements": "CPU or CUDA GPU",
+      "applicability_to_mechanical_cad": "Direct internal checkpoint baseline",
+      "checkpoint_path": "ml/checkpoints/phase2b-lite/best.pt",
+      "python_package": null,
+      "availability": {
+        "baseline_id": "reforge_phase2b_lite",
+        "display_name": "ReForge-AI Phase 2B-Lite",
+        "group": "group1_reforge",
+        "status": "BLOCKED",
+        "reasons": [
+          "Missing checkpoint: ml/checkpoints/phase2b-lite/best.pt"
+        ]
+      }
+    },
+    {
+      "baseline_id": "triposr",
+      "display_name": "TripoSR",
+      "group": "group2_external_3d",
+      "citation": "Tochilkin et al. (2024), TripoSR: Fast 3D Object Reconstruction from a Single Image",
+      "official_repo": "https://github.com/VAST-AI-Research/TripoSR",
+      "intended_task": "Feed-forward single-image to 3D textured mesh",
+      "input_modality": "Single RGB image (uncalibrated)",
+      "output_representation": "Normalized 3D triangle mesh (arbitrary scale/pose)",
+      "min_views": 1,
+      "max_views": 1,
+      "training_data": "Objaverse",
+      "license": "MIT",
+      "hardware_requirements": "CUDA GPU >= 6 GB VRAM",
+      "applicability_to_mechanical_cad": "Group 2 only: no category, segmentation, physical scale, or parametric CAD; requires rigid alignment for 3D surface metrics.",
+      "checkpoint_path": null,
+      "python_package": "tsr",
+      "availability": {
+        "baseline_id": "triposr",
+        "display_name": "TripoSR",
+        "group": "group2_external_3d",
+        "status": "BLOCKED",
+        "reasons": [
+          "Python package 'tsr' is not installed"
+        ]
+      }
+    },
+    {
+      "baseline_id": "instantmesh",
+      "display_name": "InstantMesh",
+      "group": "group2_external_3d",
+      "citation": "Xu et al. (2024), InstantMesh: Efficient 3D Mesh Generation from a Single Image with Sparse-view Large Reconstruction Models",
+      "official_repo": "https://github.com/TencentARC/InstantMesh",
+      "intended_task": "Single-image multi-view diffusion + LRM 3D mesh reconstruction",
+      "input_modality": "Single RGB image (uncalibrated)",
+      "output_representation": "Normalized 3D triangle mesh",
+      "min_views": 1,
+      "max_views": 1,
+      "training_data": "Objaverse",
+      "license": "Apache-2.0",
+      "hardware_requirements": "CUDA GPU >= 16 GB VRAM",
+      "applicability_to_mechanical_cad": "Group 2 only: stochastic diffusion; no physical scale, segmentation, or editable CAD.",
+      "checkpoint_path": null,
+      "python_package": "instantmesh",
+      "availability": {
+        "baseline_id": "instantmesh",
+        "display_name": "InstantMesh",
+        "group": "group2_external_3d",
+        "status": "BLOCKED",
+        "reasons": [
+          "Python package 'instantmesh' is not installed"
+        ]
+      }
+    },
+    {
+      "baseline_id": "point_e",
+      "display_name": "Point-E",
+      "group": "group2_external_3d",
+      "citation": "Nichol et al. (2022), Point-E: A System for Generating 3D Point Clouds from Complex Prompts",
+      "official_repo": "https://github.com/openai/point-e",
+      "intended_task": "Single-image to 3D point cloud diffusion",
+      "input_modality": "Single RGB image",
+      "output_representation": "Sparse 3D point cloud (4096 pts)",
+      "min_views": 1,
+      "max_views": 1,
+      "training_data": "Proprietary 3D dataset",
+      "license": "MIT",
+      "hardware_requirements": "CUDA GPU >= 8 GB VRAM",
+      "applicability_to_mechanical_cad": "Group 2 only: sparse point cloud (no watertight B-Rep/mesh); compare via aligned Chamfer/F-score only.",
+      "checkpoint_path": null,
+      "python_package": "point_e",
+      "availability": {
+        "baseline_id": "point_e",
+        "display_name": "Point-E",
+        "group": "group2_external_3d",
+        "status": "BLOCKED",
+        "reasons": [
+          "Python package 'point_e' is not installed"
+        ]
+      }
+    },
+    {
+      "baseline_id": "dust3r",
+      "display_name": "DUSt3R",
+      "group": "group2_external_3d",
+      "citation": "Wang et al. (2024), DUSt3R: Geometric 3D Vision Made Easy (CVPR 2024)",
+      "official_repo": "https://github.com/naver/dust3r",
+      "intended_task": "Uncalibrated multi-view stereo / dense 3D pointmap & camera pose estimation",
+      "input_modality": "2+ uncalibrated RGB views",
+      "output_representation": "Dense 3D pointmap (arbitrary global scale)",
+      "min_views": 2,
+      "max_views": null,
+      "training_data": "Mixed indoor/outdoor/synthetic 3D datasets",
+      "license": "CC-BY-NC-4.0",
+      "hardware_requirements": "CUDA GPU >= 8 GB VRAM",
+      "applicability_to_mechanical_cad": "Group 2 multi-view only: no semantic features, physical scale, or parametric CAD.",
+      "checkpoint_path": null,
+      "python_package": "dust3r",
+      "availability": {
+        "baseline_id": "dust3r",
+        "display_name": "DUSt3R",
+        "group": "group2_external_3d",
+        "status": "BLOCKED",
+        "reasons": [
+          "Python package 'dust3r' is not installed"
+        ]
+      }
+    },
+    {
+      "baseline_id": "img2cad",
+      "display_name": "Img2CAD",
+      "group": "group3_external_image_to_cad",
+      "citation": "You et al. (SIGGRAPH Asia 2024), Img2CAD: Reverse Engineering 3D CAD Models from Images through VLM-Assisted Conditional Factorization",
+      "official_repo": "https://github.com/qq456cvb/Img2CAD",
+      "intended_task": "Single-image VLM + transformer reverse engineering to parametric CAD",
+      "input_modality": "Single RGB image (uncalibrated)",
+      "output_representation": "Normalized parametric CAD command sequence (no physical mm scale)",
+      "min_views": 1,
+      "max_views": 1,
+      "training_data": "Synthetic CAD + ABC-style datasets",
+      "license": "MIT",
+      "hardware_requirements": "CUDA GPU >= 16-24 GB VRAM (Llama VLM + TrAssembler)",
+      "applicability_to_mechanical_cad": "Group 3 Image-to-CAD (Track A + Track C): outputs normalized CAD; no physical calibration, semantic masks, or multi-view fusion.",
+      "checkpoint_path": null,
+      "python_package": "img2cad",
+      "availability": {
+        "baseline_id": "img2cad",
+        "display_name": "Img2CAD",
+        "group": "group3_external_image_to_cad",
+        "status": "BLOCKED",
+        "reasons": [
+          "Python package 'img2cad' is not installed"
+        ]
+      }
+    },
+    {
+      "baseline_id": "cadcrafter",
+      "display_name": "CADCrafter",
+      "group": "group3_external_image_to_cad",
+      "citation": "Chen et al. (CVPR 2025), CADCrafter: Generating Computer-Aided Design Models from Unconstrained Images",
+      "official_repo": "https://arxiv.org/abs/2504.04753",
+      "intended_task": "Latent diffusion + geometry encoder from unconstrained images to parametric CAD",
+      "input_modality": "Single/unconstrained RGB image (uncalibrated)",
+      "output_representation": "Normalized parametric CAD sequence",
+      "min_views": 1,
+      "max_views": 1,
+      "training_data": "Synthetic & real-world CAD image pairs",
+      "license": "CC BY 4.0 (paper); repo-dependent",
+      "hardware_requirements": "CUDA GPU >= 16 GB VRAM",
+      "applicability_to_mechanical_cad": "Group 3 Image-to-CAD (Track A + Track C): outputs normalized CAD; no physical mm calibration or engineering clearance validation.",
+      "checkpoint_path": null,
+      "python_package": "cadcrafter",
+      "availability": {
+        "baseline_id": "cadcrafter",
+        "display_name": "CADCrafter",
+        "group": "group3_external_image_to_cad",
+        "status": "BLOCKED",
+        "reasons": [
+          "Python package 'cadcrafter' is not installed"
+        ]
+      }
+    },
+    {
+      "baseline_id": "gencad",
+      "display_name": "GenCAD",
+      "group": "group3_external_image_to_cad",
+      "citation": "Alam & Ahmed (TMLR 2024), GenCAD: Image-conditioned Computer-Aided Design Generation with Transformer-based Contrastive Representation and Diffusion Priors",
+      "official_repo": "https://github.com/ferdous-alam/GenCAD",
+      "intended_task": "Single-image/sketch to parametric CAD command sequence",
+      "input_modality": "Single RGB image or CAD sketch (uncalibrated)",
+      "output_representation": "Normalized CAD program (DeepCAD-style sketch+extrude)",
+      "min_views": 1,
+      "max_views": 1,
+      "training_data": "DeepCAD",
+      "license": "MIT",
+      "hardware_requirements": "CUDA GPU >= 8 GB VRAM",
+      "applicability_to_mechanical_cad": "Group 3 Image-to-CAD (Track A + Track C): sketch+extrude only; lacks gears/bearings/revolve/physical mm calibration.",
+      "checkpoint_path": null,
+      "python_package": "gencad",
+      "availability": {
+        "baseline_id": "gencad",
+        "display_name": "GenCAD",
+        "group": "group3_external_image_to_cad",
+        "status": "BLOCKED",
+        "reasons": [
+          "Python package 'gencad' is not installed"
+        ]
+      }
+    },
+    {
+      "baseline_id": "image_3d_cad",
+      "display_name": "Image-3D-CAD",
+      "group": "group3_external_image_to_cad",
+      "citation": "Image-3D-CAD (benchmark candidate)",
+      "official_repo": "No verified official public package/checkpoint",
+      "intended_task": "Image-to-3D-CAD reconstruction",
+      "input_modality": "Single RGB image",
+      "output_representation": "CAD / 3D model",
+      "min_views": 1,
+      "max_views": 1,
+      "training_data": "Unknown / unverified",
+      "license": "Unknown",
+      "hardware_requirements": "Unknown",
+      "applicability_to_mechanical_cad": "Group 3 Image-to-CAD: blocked due to missing verified public package/checkpoint.",
+      "checkpoint_path": null,
+      "python_package": "image_3d_cad",
+      "availability": {
+        "baseline_id": "image_3d_cad",
+        "display_name": "Image-3D-CAD",
+        "group": "group3_external_image_to_cad",
+        "status": "BLOCKED",
+        "reasons": [
+          "Python package 'image_3d_cad' is not installed"
+        ]
+      }
+    }
+  ]
+}
