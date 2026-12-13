@@ -1,5 +1,6 @@
 """Bounded, image-only Phase 4G.2B candidates with explicit baseline routing."""
 import json
+import copy
 
 import cv2
 import numpy as np
@@ -11,12 +12,13 @@ from .models import bbox, crop, quality
 from .pipeline import ROOT, classify_image, localized, measure
 
 PROFILE = ROOT / "reports/phase4g/improvements/profile.json"
+GEAR_PROFILE = ROOT / "reports/phase4g/gear-recovery/profile.json"
 COMPONENTS = ("localization", "classification", "engineering")
 
 
-def load_profile(checkpoint_sha256=None):
-    data = json.loads(PROFILE.read_bytes())
-    if any(name not in COMPONENTS for name in data["accepted_components"]):
+def load_profile(checkpoint_sha256=None, profile_path=None):
+    data = json.loads((profile_path or PROFILE).read_bytes())
+    if any(name not in (*COMPONENTS,"gear_localization","gear_features") for name in data["accepted_components"]):
         raise ValueError("Unknown improvement component")
     policy = json.loads((ROOT / "reports/phase4f/benchmark.json").read_bytes())["policy"]
     if data["base_policy"] != policy or (checkpoint_sha256 is not None and data["checkpoint_sha256"] != checkpoint_sha256):
@@ -24,6 +26,30 @@ def load_profile(checkpoint_sha256=None):
     if not data["accepted_components"]:
         raise ValueError("No candidate passed measured acceptance. Use the baseline inference profile.")
     return data["accepted_components"]
+
+
+def refine_gear_geometry(rgb, row):
+    geometry = copy.deepcopy(row["geometry"])
+    observed = analyze(rgb, row["mask"], "spur_gear", semantic=row["semantic"],
+                       source=row["source"], observe_openings=True)
+    for key in ("bore", "keyway", "hub", "hole_count", "web_holes"):
+        old = geometry["features"].get(key, {})
+        new = observed["features"].get(key, {})
+        if key not in ("hole_count","web_holes") and old.get("value") is not None and old.get("status") in ("observed", "estimated"):
+            continue
+        if new.get("value") is not None and new.get("status") in ("observed","estimated"):
+            geometry["features"][key] = new
+            new["manual_confirmation_required"] = True
+            if key in observed["counts"]:
+                geometry["counts"][key] = observed["counts"][key]
+    for key, value in observed["ratios"].items():
+        if key not in geometry["ratios"] and key != "root_diameter":
+            geometry["ratios"][key] = value
+    geometry["details"]["image_opening_candidates"] = observed["details"].get("image_opening_candidates", [])
+    geometry["details"]["observed_concentric_ratios"] = observed["details"].get("concentric_ratios", [])
+    geometry["details"]["measurement_provenance"] = "Original RGB background-consistent openings and existing outer silhouette. Heights and absolute scale unmeasured."
+    geometry["features"].pop("raised_face", None)
+    return geometry
 
 
 def component_evidence(mask):
@@ -111,6 +137,9 @@ def infer(rgb, model, engine, args, chosen, components=(), trace=None):
                     row.update(alternate)
                     row.update(semantic=alternative_row["semantic"], transform=transform.tolist(), crop_occupancy=.70)
     rows = [row for row in rows if row["rank"] >= chosen["cutoff"]]
+    if "gear_localization" in components:
+        from .gear_recovery import recover_nested
+        rows = recover_nested(rgb, rows, model, engine, args, chosen)
     if "localization" in components:
         rows = [row for row in rows if row["category"] == "unknown" or row["component_evidence"]["whole"]]
         rows.sort(key=lambda row: -(row["rank"]+.15*row["component_evidence"]["whole"]))
@@ -131,6 +160,10 @@ def infer(rgb, model, engine, args, chosen, components=(), trace=None):
             row["geometry"]["inference_profile"] = "phase4g2b"
     else:
         rows = measure(rgb, rows)
+    if "gear_features" in components:
+        for row in rows:
+            if row["category"] == "spur_gear":
+                row["geometry"] = refine_gear_geometry(rgb, row)
     for row in rows:
         row["confidence"] = max(row["probabilities"].values())
         row["fused_counts"] = fused(row, chosen["fusion_threshold"])

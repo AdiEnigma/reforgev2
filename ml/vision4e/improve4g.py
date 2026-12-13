@@ -173,7 +173,7 @@ def comparison_failures(before, after, component):
     return failures
 
 
-def evaluate(name, components, model, engine, args, chosen, output):
+def evaluate(name, components, model, engine, args, chosen, output, cohort_iterator=None):
     scores = {domain: Scores(three_targets=domain == "external",
               engineering_profile="phase4g2b" if "engineering" in components else "baseline")
               for domain in ("external", "real", "synthetic")}
@@ -182,7 +182,7 @@ def evaluate(name, components, model, engine, args, chosen, output):
     records = []
     warmed = False
     started = perf_counter()
-    for domain, index, rgb, scene, crops, gt in cohorts():
+    for domain, index, rgb, scene, crops, gt in (cohort_iterator or cohorts)():
         if not warmed:
             infer(rgb, model, engine, args, chosen, components)
             warmed = True

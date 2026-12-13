@@ -155,11 +155,12 @@ def custom(args):
         if args.device=="cuda": torch.cuda.reset_peak_memory_stats()
         start=perf_counter()
         comparison=None
-        if getattr(args,"inference_profile","baseline")=="phase4g2b":
+        if getattr(args,"inference_profile","baseline") in ("phase4g2b","gear-recovery"):
             if args.model!="phase4f" or args.no_sam or args.depth:
                 raise ValueError("Phase 4G.2B requires Phase 4F RGB SAM inference")
-            from .improvements import infer, load_profile
-            rows=infer(rgb,model,engine,args,chosen,load_profile(model.identifier))
+            from .improvements import GEAR_PROFILE, infer, load_profile
+            profile_path=GEAR_PROFILE if args.inference_profile=="gear-recovery" else None
+            rows=infer(rgb,model,engine,args,chosen,load_profile(model.identifier,profile_path))
         elif args.no_sam:
             rows=[legacy(model,rgb)]
         else:
@@ -194,7 +195,7 @@ def main():
     parser.add_argument("--no-sam",action="store_true")
     parser.add_argument("--variant",choices=["B","C"])
     parser.add_argument("--compare-legacy",action="store_true")
-    parser.add_argument("--inference-profile",choices=["baseline","phase4g2b"],default="baseline")
+    parser.add_argument("--inference-profile",choices=["baseline","phase4g2b","gear-recovery"],default="baseline")
     parser.add_argument("--output-dir",type=Path,default=ROOT/"test_results/phase4e")
     args=parser.parse_args()
     if args.benchmark:

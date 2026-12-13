@@ -19,7 +19,43 @@ def relative(depth,mask):
     return z.astype(np.float32),[]
 
 
-def analyze(rgb,mask,category,depth=None,semantic=None,source="SAM2.1",improved=False):
+def image_openings(rgb, mask, diameter):
+    """Find enclosed regions consistent with the immediately surrounding background."""
+    contours, _ = cv2.findContours(mask.astype("uint8"), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    filled = cv2.drawContours(np.zeros(mask.shape, np.uint8), [max(contours, key=cv2.contourArea)], -1, 1, -1)
+    inner_width = max(3, int(round(diameter*.02)))
+    outer_width = max(inner_width+2, int(round(diameter*.05)))
+    inner_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*inner_width+1, 2*inner_width+1))
+    outer_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*outer_width+1, 2*outer_width+1))
+    band = (cv2.dilate(filled, outer_kernel) > 0) & (cv2.dilate(filled, inner_kernel) == 0)
+    if band.sum() < 20:
+        return []
+    lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
+    background = np.median(lab[band], axis=0)
+    distances = np.linalg.norm(lab-background, axis=2)
+    tolerance = max(12., float(np.percentile(distances[band],95))+5.)
+    if tolerance > 30 or (distances[band] < tolerance).mean() < .65:
+        return []
+    binary = np.uint8((distances < tolerance) & (filled > 0))
+    gray = cv2.bilateralFilter(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), 5, 28, 4)
+    closed = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    off_axis, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    binary[cv2.Canny(gray, 45, 130) > 0] = 0
+    central, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    center = ellipse(max(contours,key=cv2.contourArea))[0]
+    def central_opening(contour):
+        moments = cv2.moments(contour)
+        if not moments["m00"]:
+            return False
+        centroid = np.array([moments["m10"],moments["m01"]])/moments["m00"]
+        return np.linalg.norm(centroid-center) < .10*diameter
+    boundaries = [c for c in off_axis if not central_opening(c)] + [c for c in central if central_opening(c)]
+    distance_inside = cv2.distanceTransform(filled, cv2.DIST_L2, 5)
+    return [contour for contour in boundaries if cv2.contourArea(contour) >= 14
+            and distance_inside[contour[:, 0, 1], contour[:, 0, 0]].min() > max(2., diameter*.005)]
+
+
+def analyze(rgb,mask,category,depth=None,semantic=None,source="SAM2.1",improved=False,observe_openings=False):
     features={}
     result=dict(features=features,counts={},ratios={},details={},pixels=None,anchor=None,flags=[])
     if category not in FIELDS: return result
@@ -72,6 +108,10 @@ def analyze(rgb,mask,category,depth=None,semantic=None,source="SAM2.1",improved=
                 result["flags"].append("weak_depth")
                 z=None
     holes=[c for i,c in enumerate(contours) if hierarchy[0,i,3]>=0]
+    if observe_openings and category=="spur_gear":
+        observed=image_openings(rgb,mask,d)
+        holes=observed
+        result["details"]["image_opening_candidates"]=[dict(box=list(cv2.boundingRect(c)),area=float(cv2.contourArea(c))) for c in observed]
     rings=[]
     candidates=[]
     for channel in [holes,*[cv2.findContours(a*binary,cv2.RETR_TREE,cv2.CHAIN_APPROX_NONE)[0] for a in (edge,adaptive)]]:
@@ -93,7 +133,7 @@ def analyze(rgb,mask,category,depth=None,semantic=None,source="SAM2.1",improved=
                     p=c[:,0]
                     contrast=float(np.median(grad[p[:,1],p[:,0]]))
                 rings.append((ratio,pixel,local,channel is holes,contrast))
-            elif .18<radius<.47 and ratio<.22 and not any(np.linalg.norm(offset-t[0])<.5*diam for t in candidates):
+            elif .18<radius<.47 and (ratio<.22 or (observe_openings and category=="spur_gear" and radius>ratio/2+.03 and radius+ratio/2<.49)) and not any(np.linalg.norm(offset-t[0])<.5*diam for t in candidates):
                 candidates.append((offset,pixel,ratio,radius,channel is holes))
     rings.sort(key=lambda t:t[0])
     result["details"]["concentric_ratios"]=[t[0] for t in rings]
@@ -107,6 +147,9 @@ def analyze(rgb,mask,category,depth=None,semantic=None,source="SAM2.1",improved=
             if key:
                 put("keyway",key,p,confidence=.7,method="arc and notch fit")
                 result["ratios"].update(key)
+                if observe_openings:
+                    put("bore",key["bore_diameter"]*d,p,key["bore_diameter"],.84,
+                        "background-consistent opening + robust circular arc",["keyway excluded from bore diameter"],"estimated")
     elif rings:
         put("bore",rings[0][0]*d,rings[0][1],rings[0][0],.35,"concentric edge",status="ambiguous")
     extra=[t for t in rings if not t[3] and (bore is None or t[0]>bore[0]+.03)]
@@ -117,6 +160,16 @@ def analyze(rgb,mask,category,depth=None,semantic=None,source="SAM2.1",improved=
         strong=contrast>.08
         put(name,r*d,p,r,.72 if strong else .42,"ellipse + relative depth" if strong else "ellipse",
             [dict(median_depth_gradient=contrast)] if z is not None else [],"estimated" if strong else "ambiguous")
+    if observe_openings and category=="spur_gear" and bore is not None:
+        web=[candidate for candidate in candidates if candidate[4]]
+        clearance=min((2*(item[3]-item[2]/2) for item in web),default=.60)
+        hub=next((item for item in reversed(extra) if item[0]<clearance),None)
+        features.pop("raised_face",None)
+        if hub:
+            r,p,_,_,_=hub
+            put("hub",r*d,p,r,.64,"outer concentric boundary inside web-opening clearance",
+                evidence=["separate from central opening","height unmeasured"],status="estimated")
+            result["ratios"]["hub_diameter"]=r
     if category=="spur_gear":
         count=teeth(profile)
         if count and np.ptp(profile)>.012*d and aspect>.55:
@@ -184,6 +237,11 @@ def analyze(rgb,mask,category,depth=None,semantic=None,source="SAM2.1",improved=
             for name,r in [("pitch_circle_diameter",2*np.median([c[3] for c in group])),("hole_diameter",np.median([c[2] for c in group]))]:
                 put(name,float(r*d),points,float(r),.75,"median ellipse")
                 result["ratios"]["web_pitch_circle_diameter" if name.startswith("pitch") and category=="spur_gear" else name]=float(r)
+            if observe_openings and category=="spur_gear":
+                features["hole_count"]["method"]="background-consistent enclosed off-axis openings"
+                features["hole_count"]["evidence"]=["central opening excluded by normalized radius","matched pitch radii and diameters","angular repetition"]
+                features["web_holes"]["method"]="background-consistent enclosed off-axis openings"
+                features["web_holes"]["evidence"]=list(features["hole_count"]["evidence"])
     if improved and category=="spur_gear" and "hole_count" not in result["counts"]:
         complete=not any(a.any() for a in (mask[0],mask[-1],mask[:,0],mask[:,-1]))
         if complete and bore is not None and len(holes)==0 and len([c for i,c in enumerate(contours) if hierarchy[0,i,3]>=0])==1 and result["counts"].get("tooth_count"):

@@ -1,0 +1,41 @@
+{
+  "accepted_components": [
+    "gear_localization",
+    "gear_features"
+  ],
+  "base_policy": {
+    "selected": {
+      "phase2b-lite": {
+        "variant": "B",
+        "cutoff": 0.68,
+        "temperature": 3.0,
+        "fusion_threshold": 0.0
+      },
+      "phase4b-hybrid": {
+        "variant": "B",
+        "cutoff": 0.68,
+        "temperature": 3.0,
+        "fusion_threshold": 0.0
+      },
+      "phase4f": {
+        "variant": "B",
+        "cutoff": 0.52,
+        "temperature": 0.5,
+        "fusion_threshold": 0.0
+      }
+    },
+    "grid": 5,
+    "occupancy": 0.85,
+    "resolution": 384,
+    "sam": "small",
+    "depth": false,
+    "checkpoints": {
+      "phase2b-lite": "9d99988c7a08132fda2544b68252ab5a3ede9c9fda2bbcabd559d7584cc369eb",
+      "phase4b-hybrid": "293d6b660c2997acb92b2bda8fe731dd1ebf6d0acce50cf9d38b0a8c84250e9e",
+      "phase4f": "7b48a124ab202a1545a2b4bbd52e1fe0821d2d321a6c2a4672af919bf67a7249"
+    },
+    "iou": 0.5,
+    "synthetic_view": 1
+  },
+  "checkpoint_sha256": "7b48a124ab202a1545a2b4bbd52e1fe0821d2d321a6c2a4672af919bf67a7249"
+}
