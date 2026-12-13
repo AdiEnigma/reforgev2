@@ -1,0 +1,17 @@
+resolution: 384
+crop_resolution: 256
+batch_size: 8
+workers: 2
+epochs: 40
+patience: 8
+seed: 42
+backbone_lr: 0.00003
+head_lr: 0.0003
+weight_decay: 0.0001
+mixed_precision: true
+provisional_weight: 0.35
+mask_weight: 0.25
+max_repeats: 2
+init_checkpoint: ml/checkpoints/phase2b-lite/inference.pt
+selection_metric: real_validation_macro_f1
+frozen_models: [sam2, depth_anything]

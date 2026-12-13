@@ -1,0 +1,4035 @@
+{
+  "protocol": {
+    "labels": [
+      "spur_gear",
+      "flange",
+      "bearing",
+      "unknown"
+    ],
+    "confusion": "Rows true labels, columns predicted labels plus miss. Extra detections reduce precision.",
+    "matching": "One-to-one maximum cardinality then IoU at 0.5. Unmatched references score zero IoU.",
+    "selection": "Real validation macro F1 then balanced accuracy then fewer extras. Best SAM branch supplies D/E.",
+    "coverage": "Matched non-unknown fraction. Abstention combines rejection and missed localization.",
+    "synthetic": "View 1. Complete gear silhouette and all flange holes visible in reference mask. Ball count uses at least five visible pixels per ball.",
+    "timing": "Sequential stage seconds summed per image, excluding IO. GPU peak allocated bytes includes resident models.",
+    "variants": {
+      "A": "legacy neural mask and original image",
+      "B": "automatic SAM crop",
+      "C": "automatic SAM neutral crop",
+      "D": "selected SAM + OpenCV",
+      "E": "D with optional relative depth",
+      "oracle_box": "COCO crop only, per object"
+    }
+  },
+  "config": {
+    "grid": 5,
+    "size": "small",
+    "depth_size": 518,
+    "resolution": 384,
+    "occupancy": 0.85,
+    "checkpoints": {
+      "phase2b-lite": "9d99988c7a08132fda2544b68252ab5a3ede9c9fda2bbcabd559d7584cc369eb",
+      "phase4b-hybrid": "293d6b660c2997acb92b2bda8fe731dd1ebf6d0acce50cf9d38b0a8c84250e9e"
+    },
+    "selected": {
+      "phase2b-lite": {
+        "variant": "B",
+        "cutoff": 0.68,
+        "best_including_legacy": "B-0.68"
+      },
+      "phase4b-hybrid": {
+        "variant": "B",
+        "cutoff": 0.78,
+        "best_including_legacy": "B-0.78"
+      }
+    }
+  },
+  "selected": {
+    "phase2b-lite": {
+      "variant": "B",
+      "cutoff": 0.68,
+      "best_including_legacy": "B-0.68"
+    },
+    "phase4b-hybrid": {
+      "variant": "B",
+      "cutoff": 0.78,
+      "best_including_legacy": "B-0.78"
+    }
+  },
+  "validation": {
+    "phase2b-lite": {
+      "A": {
+        "images": 77,
+        "objects": 77,
+        "correct": 16,
+        "matched": 25,
+        "missed": 52,
+        "false_positives": 52,
+        "fp_by_class": [
+          19,
+          1,
+          22,
+          10
+        ],
+        "confusion": [
+          [
+            1,
+            0,
+            1,
+            1,
+            6
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            12,
+            3,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            24
+          ]
+        ],
+        "accuracy": 0.2077922077922078,
+        "conditional_accuracy": 0.64,
+        "balanced_accuracy": 0.17094017094017094,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.05,
+            "recall": 0.1111111111111111,
+            "f1": 0.06896551724137931
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.3076923076923077,
+            "recall": 0.46153846153846156,
+            "f1": 0.36923076923076925
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.17647058823529413,
+            "recall": 0.1111111111111111,
+            "f1": 0.13636363636363635
+          }
+        },
+        "unknown_recall": 0.1111111111111111,
+        "unknown_predictions": 7,
+        "coverage": 0.23376623376623376,
+        "abstention": 0.7662337662337663,
+        "box_iou": 0.22850616395771176,
+        "matched_box_iou": 0.7037989849897522,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 4,
+          "missed": 11
+        },
+        "flange_raw_winners": {
+          "bearing": 4
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.028204614285523465,
+        "peak_allocated_bytes": 305899520
+      },
+      "B-0.52": {
+        "images": 77,
+        "objects": 77,
+        "correct": 22,
+        "matched": 49,
+        "missed": 28,
+        "false_positives": 184,
+        "fp_by_class": [
+          47,
+          2,
+          79,
+          56
+        ],
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            11,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            12,
+            3,
+            9
+          ],
+          [
+            4,
+            0,
+            5,
+            4,
+            14
+          ]
+        ],
+        "accuracy": 0.2857142857142857,
+        "conditional_accuracy": 0.4489795918367347,
+        "balanced_accuracy": 0.29686609686609683,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.07017543859649122,
+            "recall": 0.4444444444444444,
+            "f1": 0.12121212121212122
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.5,
+            "recall": 0.13333333333333333,
+            "f1": 0.21052631578947367
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.11214953271028037,
+            "recall": 0.46153846153846156,
+            "f1": 0.18045112781954886
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.06153846153846154,
+            "recall": 0.14814814814814814,
+            "f1": 0.08695652173913043
+          }
+        },
+        "unknown_recall": 0.14814814814814814,
+        "unknown_predictions": 9,
+        "coverage": 0.5194805194805194,
+        "abstention": 0.4805194805194805,
+        "box_iou": 0.5459488849166932,
+        "matched_box_iou": 0.8579196762976609,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 11,
+          "flange": 2,
+          "missed": 2
+        },
+        "flange_raw_winners": {
+          "bearing": 11,
+          "flange": 2
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.44738262727290246,
+        "peak_allocated_bytes": 612756992
+      },
+      "B-0.68": {
+        "images": 77,
+        "objects": 77,
+        "correct": 22,
+        "matched": 49,
+        "missed": 28,
+        "false_positives": 155,
+        "fp_by_class": [
+          36,
+          1,
+          75,
+          43
+        ],
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            11,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            12,
+            3,
+            9
+          ],
+          [
+            4,
+            0,
+            5,
+            4,
+            14
+          ]
+        ],
+        "accuracy": 0.2857142857142857,
+        "conditional_accuracy": 0.4489795918367347,
+        "balanced_accuracy": 0.29686609686609683,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.08695652173913043,
+            "recall": 0.4444444444444444,
+            "f1": 0.14545454545454545
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.6666666666666666,
+            "recall": 0.13333333333333333,
+            "f1": 0.2222222222222222
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.11650485436893204,
+            "recall": 0.46153846153846156,
+            "f1": 0.18604651162790697
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.07692307692307693,
+            "recall": 0.14814814814814814,
+            "f1": 0.10126582278481013
+          }
+        },
+        "unknown_recall": 0.14814814814814814,
+        "unknown_predictions": 9,
+        "coverage": 0.5194805194805194,
+        "abstention": 0.4805194805194805,
+        "box_iou": 0.5459488849166932,
+        "matched_box_iou": 0.8579196762976609,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 11,
+          "flange": 2,
+          "missed": 2
+        },
+        "flange_raw_winners": {
+          "bearing": 11,
+          "flange": 2
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.44738262727290246,
+        "peak_allocated_bytes": 612756992
+      },
+      "B-0.78": {
+        "images": 77,
+        "objects": 77,
+        "correct": 18,
+        "matched": 39,
+        "missed": 38,
+        "false_positives": 84,
+        "fp_by_class": [
+          25,
+          1,
+          49,
+          9
+        ],
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            1,
+            10,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            12,
+            2,
+            12
+          ],
+          [
+            4,
+            0,
+            4,
+            1,
+            18
+          ]
+        ],
+        "accuracy": 0.23376623376623376,
+        "conditional_accuracy": 0.46153846153846156,
+        "balanced_accuracy": 0.25242165242165243,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.12121212121212122,
+            "recall": 0.4444444444444444,
+            "f1": 0.19047619047619047
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.5,
+            "recall": 0.06666666666666667,
+            "f1": 0.11764705882352941
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.16,
+            "recall": 0.46153846153846156,
+            "f1": 0.2376237623762376
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.07692307692307693,
+            "recall": 0.037037037037037035,
+            "f1": 0.05
+          }
+        },
+        "unknown_recall": 0.037037037037037035,
+        "unknown_predictions": 4,
+        "coverage": 0.45454545454545453,
+        "abstention": 0.5454545454545454,
+        "box_iou": 0.44441976562918595,
+        "matched_box_iou": 0.8774441526524953,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 10,
+          "missed": 4,
+          "flange": 1
+        },
+        "flange_raw_winners": {
+          "bearing": 10,
+          "flange": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.44738262727290246,
+        "peak_allocated_bytes": 612756992
+      },
+      "C-0.52": {
+        "images": 77,
+        "objects": 77,
+        "correct": 15,
+        "matched": 49,
+        "missed": 28,
+        "false_positives": 185,
+        "fp_by_class": [
+          48,
+          24,
+          26,
+          87
+        ],
+        "confusion": [
+          [
+            0,
+            1,
+            4,
+            1,
+            3
+          ],
+          [
+            1,
+            4,
+            5,
+            3,
+            2
+          ],
+          [
+            5,
+            2,
+            5,
+            5,
+            9
+          ],
+          [
+            1,
+            5,
+            1,
+            6,
+            14
+          ]
+        ],
+        "accuracy": 0.19480519480519481,
+        "conditional_accuracy": 0.30612244897959184,
+        "balanced_accuracy": 0.1702991452991453,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.1111111111111111,
+            "recall": 0.26666666666666666,
+            "f1": 0.1568627450980392
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.12195121951219512,
+            "recall": 0.19230769230769232,
+            "f1": 0.14925373134328357
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.058823529411764705,
+            "recall": 0.2222222222222222,
+            "f1": 0.09302325581395349
+          }
+        },
+        "unknown_recall": 0.2222222222222222,
+        "unknown_predictions": 15,
+        "coverage": 0.44155844155844154,
+        "abstention": 0.5584415584415584,
+        "box_iou": 0.5459488849166932,
+        "matched_box_iou": 0.8579196762976609,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "flange": 4,
+          "bearing": 5,
+          "unknown": 3,
+          "missed": 2,
+          "spur_gear": 1
+        },
+        "flange_raw_winners": {
+          "flange": 4,
+          "bearing": 5,
+          "bracket": 2,
+          "unknown": 1,
+          "spur_gear": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.44734598051955243,
+        "peak_allocated_bytes": 612756992
+      },
+      "C-0.68": {
+        "images": 77,
+        "objects": 77,
+        "correct": 15,
+        "matched": 49,
+        "missed": 28,
+        "false_positives": 153,
+        "fp_by_class": [
+          44,
+          20,
+          24,
+          65
+        ],
+        "confusion": [
+          [
+            0,
+            1,
+            4,
+            1,
+            3
+          ],
+          [
+            1,
+            4,
+            5,
+            3,
+            2
+          ],
+          [
+            5,
+            2,
+            5,
+            5,
+            9
+          ],
+          [
+            1,
+            5,
+            1,
+            6,
+            14
+          ]
+        ],
+        "accuracy": 0.19480519480519481,
+        "conditional_accuracy": 0.30612244897959184,
+        "balanced_accuracy": 0.1702991452991453,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.125,
+            "recall": 0.26666666666666666,
+            "f1": 0.1702127659574468
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.1282051282051282,
+            "recall": 0.19230769230769232,
+            "f1": 0.15384615384615385
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.075,
+            "recall": 0.2222222222222222,
+            "f1": 0.11214953271028037
+          }
+        },
+        "unknown_recall": 0.2222222222222222,
+        "unknown_predictions": 15,
+        "coverage": 0.44155844155844154,
+        "abstention": 0.5584415584415584,
+        "box_iou": 0.5459488849166932,
+        "matched_box_iou": 0.8579196762976609,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "flange": 4,
+          "bearing": 5,
+          "unknown": 3,
+          "missed": 2,
+          "spur_gear": 1
+        },
+        "flange_raw_winners": {
+          "flange": 4,
+          "bearing": 5,
+          "bracket": 2,
+          "unknown": 1,
+          "spur_gear": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.44734598051955243,
+        "peak_allocated_bytes": 612756992
+      },
+      "C-0.78": {
+        "images": 77,
+        "objects": 77,
+        "correct": 8,
+        "matched": 34,
+        "missed": 43,
+        "false_positives": 78,
+        "fp_by_class": [
+          30,
+          12,
+          15,
+          21
+        ],
+        "confusion": [
+          [
+            0,
+            1,
+            4,
+            0,
+            4
+          ],
+          [
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          [
+            5,
+            1,
+            4,
+            2,
+            14
+          ],
+          [
+            1,
+            4,
+            1,
+            1,
+            20
+          ]
+        ],
+        "accuracy": 0.1038961038961039,
+        "conditional_accuracy": 0.23529411764705882,
+        "balanced_accuracy": 0.09772079772079773,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.14285714285714285,
+            "recall": 0.2,
+            "f1": 0.16666666666666666
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.14285714285714285,
+            "recall": 0.15384615384615385,
+            "f1": 0.14814814814814814
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.038461538461538464,
+            "recall": 0.037037037037037035,
+            "f1": 0.03773584905660377
+          }
+        },
+        "unknown_recall": 0.037037037037037035,
+        "unknown_predictions": 5,
+        "coverage": 0.37662337662337664,
+        "abstention": 0.6233766233766234,
+        "box_iou": 0.39654141870923754,
+        "matched_box_iou": 0.8980496835473911,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "flange": 3,
+          "bearing": 4,
+          "missed": 5,
+          "unknown": 2,
+          "spur_gear": 1
+        },
+        "flange_raw_winners": {
+          "flange": 3,
+          "bearing": 4,
+          "bracket": 1,
+          "unknown": 1,
+          "spur_gear": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.44734598051955243,
+        "peak_allocated_bytes": 612756992
+      }
+    },
+    "phase4b-hybrid": {
+      "A": {
+        "images": 77,
+        "objects": 77,
+        "correct": 14,
+        "matched": 23,
+        "missed": 54,
+        "false_positives": 54,
+        "fp_by_class": [
+          20,
+          1,
+          18,
+          15
+        ],
+        "confusion": [
+          [
+            1,
+            0,
+            0,
+            2,
+            6
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            10,
+            5,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            25
+          ]
+        ],
+        "accuracy": 0.18181818181818182,
+        "conditional_accuracy": 0.6086956521739131,
+        "balanced_accuracy": 0.15911680911680912,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.047619047619047616,
+            "recall": 0.1111111111111111,
+            "f1": 0.06666666666666667
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.5,
+            "recall": 0.06666666666666667,
+            "f1": 0.11764705882352941
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.3333333333333333,
+            "recall": 0.38461538461538464,
+            "f1": 0.35714285714285715
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.08333333333333333,
+            "recall": 0.07407407407407407,
+            "f1": 0.0784313725490196
+          }
+        },
+        "unknown_recall": 0.07407407407407407,
+        "unknown_predictions": 9,
+        "coverage": 0.18181818181818182,
+        "abstention": 0.8181818181818182,
+        "box_iou": 0.2107753367392308,
+        "matched_box_iou": 0.7056391708226422,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 2,
+          "flange": 1,
+          "missed": 12
+        },
+        "flange_raw_winners": {
+          "bearing": 2,
+          "flange": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.025201144155880092,
+        "peak_allocated_bytes": 305899520
+      },
+      "B-0.52": {
+        "images": 77,
+        "objects": 77,
+        "correct": 22,
+        "matched": 49,
+        "missed": 28,
+        "false_positives": 184,
+        "fp_by_class": [
+          42,
+          2,
+          62,
+          78
+        ],
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            3,
+            10,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            10,
+            5,
+            9
+          ],
+          [
+            5,
+            0,
+            3,
+            5,
+            14
+          ]
+        ],
+        "accuracy": 0.2857142857142857,
+        "conditional_accuracy": 0.4489795918367347,
+        "balanced_accuracy": 0.3035612535612535,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.07547169811320754,
+            "recall": 0.4444444444444444,
+            "f1": 0.12903225806451613
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.6,
+            "recall": 0.2,
+            "f1": 0.3
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.11764705882352941,
+            "recall": 0.38461538461538464,
+            "f1": 0.18018018018018017
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.05555555555555555,
+            "recall": 0.18518518518518517,
+            "f1": 0.08547008547008547
+          }
+        },
+        "unknown_recall": 0.18518518518518517,
+        "unknown_predictions": 12,
+        "coverage": 0.4805194805194805,
+        "abstention": 0.5194805194805194,
+        "box_iou": 0.5459488849166932,
+        "matched_box_iou": 0.8579196762976609,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 10,
+          "flange": 3,
+          "missed": 2
+        },
+        "flange_raw_winners": {
+          "bearing": 10,
+          "flange": 3
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.4469159103896168,
+        "peak_allocated_bytes": 612756992
+      },
+      "B-0.68": {
+        "images": 77,
+        "objects": 77,
+        "correct": 22,
+        "matched": 49,
+        "missed": 28,
+        "false_positives": 153,
+        "fp_by_class": [
+          38,
+          2,
+          58,
+          55
+        ],
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            3,
+            10,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            10,
+            5,
+            9
+          ],
+          [
+            5,
+            0,
+            3,
+            5,
+            14
+          ]
+        ],
+        "accuracy": 0.2857142857142857,
+        "conditional_accuracy": 0.4489795918367347,
+        "balanced_accuracy": 0.3035612535612535,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.08163265306122448,
+            "recall": 0.4444444444444444,
+            "f1": 0.13793103448275862
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.6,
+            "recall": 0.2,
+            "f1": 0.3
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.12345679012345678,
+            "recall": 0.38461538461538464,
+            "f1": 0.18691588785046728
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.07462686567164178,
+            "recall": 0.18518518518518517,
+            "f1": 0.10638297872340426
+          }
+        },
+        "unknown_recall": 0.18518518518518517,
+        "unknown_predictions": 12,
+        "coverage": 0.4805194805194805,
+        "abstention": 0.5194805194805194,
+        "box_iou": 0.5459488849166932,
+        "matched_box_iou": 0.8579196762976609,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 10,
+          "flange": 3,
+          "missed": 2
+        },
+        "flange_raw_winners": {
+          "bearing": 10,
+          "flange": 3
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.4469159103896168,
+        "peak_allocated_bytes": 612756992
+      },
+      "B-0.78": {
+        "images": 77,
+        "objects": 77,
+        "correct": 18,
+        "matched": 39,
+        "missed": 38,
+        "false_positives": 81,
+        "fp_by_class": [
+          27,
+          2,
+          38,
+          14
+        ],
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            3,
+            9,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            10,
+            4,
+            12
+          ],
+          [
+            5,
+            0,
+            2,
+            1,
+            19
+          ]
+        ],
+        "accuracy": 0.23376623376623376,
+        "conditional_accuracy": 0.46153846153846156,
+        "balanced_accuracy": 0.2665242165242165,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.1111111111111111,
+            "recall": 0.4444444444444444,
+            "f1": 0.17777777777777778
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.6,
+            "recall": 0.2,
+            "f1": 0.3
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.1694915254237288,
+            "recall": 0.38461538461538464,
+            "f1": 0.23529411764705882
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.05,
+            "recall": 0.037037037037037035,
+            "f1": 0.0425531914893617
+          }
+        },
+        "unknown_recall": 0.037037037037037035,
+        "unknown_predictions": 6,
+        "coverage": 0.42857142857142855,
+        "abstention": 0.5714285714285714,
+        "box_iou": 0.4487969355806112,
+        "matched_box_iou": 0.8860862574283863,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 9,
+          "flange": 3,
+          "missed": 3
+        },
+        "flange_raw_winners": {
+          "bearing": 9,
+          "flange": 3
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.4469159103896168,
+        "peak_allocated_bytes": 612756992
+      },
+      "C-0.52": {
+        "images": 77,
+        "objects": 77,
+        "correct": 16,
+        "matched": 49,
+        "missed": 28,
+        "false_positives": 182,
+        "fp_by_class": [
+          31,
+          20,
+          41,
+          90
+        ],
+        "confusion": [
+          [
+            2,
+            0,
+            3,
+            1,
+            3
+          ],
+          [
+            5,
+            0,
+            6,
+            2,
+            2
+          ],
+          [
+            0,
+            5,
+            4,
+            8,
+            9
+          ],
+          [
+            2,
+            0,
+            1,
+            10,
+            14
+          ]
+        ],
+        "accuracy": 0.2077922077922078,
+        "conditional_accuracy": 0.32653061224489793,
+        "balanced_accuracy": 0.1866096866096866,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.05,
+            "recall": 0.2222222222222222,
+            "f1": 0.08163265306122448
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.07272727272727272,
+            "recall": 0.15384615384615385,
+            "f1": 0.09876543209876543
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.09009009009009009,
+            "recall": 0.37037037037037035,
+            "f1": 0.14492753623188406
+          }
+        },
+        "unknown_recall": 0.37037037037037035,
+        "unknown_predictions": 21,
+        "coverage": 0.36363636363636365,
+        "abstention": 0.6363636363636364,
+        "box_iou": 0.5459488849166932,
+        "matched_box_iou": 0.8579196762976609,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 6,
+          "spur_gear": 5,
+          "unknown": 2,
+          "missed": 2
+        },
+        "flange_raw_winners": {
+          "bearing": 6,
+          "spur_gear": 6,
+          "plate_with_holes": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.44699080129862817,
+        "peak_allocated_bytes": 612756992
+      },
+      "C-0.68": {
+        "images": 77,
+        "objects": 77,
+        "correct": 16,
+        "matched": 49,
+        "missed": 28,
+        "false_positives": 145,
+        "fp_by_class": [
+          27,
+          17,
+          38,
+          63
+        ],
+        "confusion": [
+          [
+            2,
+            0,
+            3,
+            1,
+            3
+          ],
+          [
+            5,
+            0,
+            6,
+            2,
+            2
+          ],
+          [
+            0,
+            5,
+            4,
+            8,
+            9
+          ],
+          [
+            2,
+            0,
+            1,
+            10,
+            14
+          ]
+        ],
+        "accuracy": 0.2077922077922078,
+        "conditional_accuracy": 0.32653061224489793,
+        "balanced_accuracy": 0.1866096866096866,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.05555555555555555,
+            "recall": 0.2222222222222222,
+            "f1": 0.08888888888888889
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.07692307692307693,
+            "recall": 0.15384615384615385,
+            "f1": 0.10256410256410256
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.11904761904761904,
+            "recall": 0.37037037037037035,
+            "f1": 0.18018018018018017
+          }
+        },
+        "unknown_recall": 0.37037037037037035,
+        "unknown_predictions": 21,
+        "coverage": 0.36363636363636365,
+        "abstention": 0.6363636363636364,
+        "box_iou": 0.5459488849166932,
+        "matched_box_iou": 0.8579196762976609,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 6,
+          "spur_gear": 5,
+          "unknown": 2,
+          "missed": 2
+        },
+        "flange_raw_winners": {
+          "bearing": 6,
+          "spur_gear": 6,
+          "plate_with_holes": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.44699080129862817,
+        "peak_allocated_bytes": 612756992
+      },
+      "C-0.78": {
+        "images": 77,
+        "objects": 77,
+        "correct": 8,
+        "matched": 34,
+        "missed": 43,
+        "false_positives": 78,
+        "fp_by_class": [
+          18,
+          10,
+          30,
+          20
+        ],
+        "confusion": [
+          [
+            2,
+            0,
+            3,
+            0,
+            4
+          ],
+          [
+            5,
+            0,
+            6,
+            1,
+            3
+          ],
+          [
+            0,
+            4,
+            4,
+            5,
+            13
+          ],
+          [
+            1,
+            0,
+            1,
+            2,
+            23
+          ]
+        ],
+        "accuracy": 0.1038961038961039,
+        "conditional_accuracy": 0.23529411764705882,
+        "balanced_accuracy": 0.11253561253561253,
+        "per_class": {
+          "spur_gear": {
+            "support": 9,
+            "precision": 0.07692307692307693,
+            "recall": 0.2222222222222222,
+            "f1": 0.11428571428571428
+          },
+          "flange": {
+            "support": 15,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "bearing": {
+            "support": 26,
+            "precision": 0.09090909090909091,
+            "recall": 0.15384615384615385,
+            "f1": 0.11428571428571428
+          },
+          "unknown": {
+            "support": 27,
+            "precision": 0.07142857142857142,
+            "recall": 0.07407407407407407,
+            "f1": 0.07272727272727272
+          }
+        },
+        "unknown_recall": 0.07407407407407407,
+        "unknown_predictions": 8,
+        "coverage": 0.33766233766233766,
+        "abstention": 0.6623376623376623,
+        "box_iou": 0.3874929680865942,
+        "matched_box_iou": 0.8775576041961105,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 6,
+          "spur_gear": 5,
+          "missed": 3,
+          "unknown": 1
+        },
+        "flange_raw_winners": {
+          "bearing": 6,
+          "spur_gear": 5,
+          "plate_with_holes": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.44699080129862817,
+        "peak_allocated_bytes": 612756992
+      }
+    }
+  },
+  "frozen_config_sha256": "fb3471bf85206b6925407f289fe3a8f3c47524599c6e90451f80d8c8fba6a6bf",
+  "real": {
+    "phase2b-lite": {
+      "A": {
+        "images": 74,
+        "objects": 75,
+        "correct": 13,
+        "matched": 20,
+        "missed": 55,
+        "false_positives": 54,
+        "fp_by_class": [
+          27,
+          0,
+          18,
+          9
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            1,
+            1,
+            6,
+            0,
+            10
+          ],
+          [
+            0,
+            0,
+            11,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            27
+          ]
+        ],
+        "accuracy": 0.17333333333333334,
+        "conditional_accuracy": 0.65,
+        "balanced_accuracy": 0.14781746031746032,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "flange": {
+            "support": 18,
+            "precision": 1.0,
+            "recall": 0.05555555555555555,
+            "f1": 0.10526315789473684
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.3142857142857143,
+            "recall": 0.5,
+            "f1": 0.38596491228070173
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.1,
+            "recall": 0.03571428571428571,
+            "f1": 0.05263157894736842
+          }
+        },
+        "unknown_recall": 0.03571428571428571,
+        "unknown_predictions": 1,
+        "coverage": 0.25333333333333335,
+        "abstention": 0.7466666666666667,
+        "box_iou": 0.20024161103234828,
+        "matched_box_iou": 0.7509060413713061,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "missed": 10,
+          "flange": 1,
+          "bearing": 6,
+          "spur_gear": 1
+        },
+        "flange_raw_winners": {
+          "flange": 1,
+          "bearing": 6,
+          "spur_gear": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.026317706756787164,
+        "peak_allocated_bytes": 407276032,
+        "classification_without_iou_gate": 0.48
+      },
+      "B": {
+        "images": 74,
+        "objects": 75,
+        "correct": 23,
+        "matched": 48,
+        "missed": 27,
+        "false_positives": 167,
+        "fp_by_class": [
+          54,
+          1,
+          78,
+          34
+        ],
+        "confusion": [
+          [
+            3,
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            1,
+            1,
+            14,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            13,
+            0,
+            9
+          ],
+          [
+            5,
+            0,
+            4,
+            6,
+            13
+          ]
+        ],
+        "accuracy": 0.30666666666666664,
+        "conditional_accuracy": 0.4791666666666667,
+        "balanced_accuracy": 0.3223304473304473,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.047619047619047616,
+            "recall": 0.42857142857142855,
+            "f1": 0.08571428571428572
+          },
+          "flange": {
+            "support": 18,
+            "precision": 0.5,
+            "recall": 0.05555555555555555,
+            "f1": 0.1
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.11818181818181818,
+            "recall": 0.5909090909090909,
+            "f1": 0.19696969696969696
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.15,
+            "recall": 0.21428571428571427,
+            "f1": 0.17647058823529413
+          }
+        },
+        "unknown_recall": 0.21428571428571427,
+        "unknown_predictions": 6,
+        "coverage": 0.56,
+        "abstention": 0.44,
+        "box_iou": 0.5746124188870317,
+        "matched_box_iou": 0.8978319045109872,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 14,
+          "missed": 2,
+          "flange": 1,
+          "spur_gear": 1
+        },
+        "flange_raw_winners": {
+          "bearing": 14,
+          "flange": 1,
+          "spur_gear": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.21719630405403076,
+        "peak_allocated_bytes": 710644224
+      },
+      "C": {
+        "images": 74,
+        "objects": 75,
+        "correct": 11,
+        "matched": 48,
+        "missed": 27,
+        "false_positives": 151,
+        "fp_by_class": [
+          33,
+          22,
+          31,
+          65
+        ],
+        "confusion": [
+          [
+            2,
+            0,
+            1,
+            1,
+            3
+          ],
+          [
+            6,
+            0,
+            7,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            10,
+            9
+          ],
+          [
+            3,
+            2,
+            2,
+            8,
+            13
+          ]
+        ],
+        "accuracy": 0.14666666666666667,
+        "conditional_accuracy": 0.22916666666666666,
+        "balanced_accuracy": 0.1542207792207792,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.043478260869565216,
+            "recall": 0.2857142857142857,
+            "f1": 0.07547169811320754
+          },
+          "flange": {
+            "support": 18,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.023809523809523808,
+            "recall": 0.045454545454545456,
+            "f1": 0.03125
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.09195402298850575,
+            "recall": 0.2857142857142857,
+            "f1": 0.1391304347826087
+          }
+        },
+        "unknown_recall": 0.2857142857142857,
+        "unknown_predictions": 22,
+        "coverage": 0.3466666666666667,
+        "abstention": 0.6533333333333333,
+        "box_iou": 0.5746124188870317,
+        "matched_box_iou": 0.8978319045109872,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "unknown": 3,
+          "bearing": 7,
+          "spur_gear": 6,
+          "missed": 2
+        },
+        "flange_raw_winners": {
+          "bracket": 3,
+          "bearing": 7,
+          "spur_gear": 6
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.21733227837850447,
+        "peak_allocated_bytes": 710644224
+      },
+      "D": {
+        "images": 74,
+        "objects": 75,
+        "correct": 23,
+        "matched": 48,
+        "missed": 27,
+        "false_positives": 167,
+        "fp_by_class": [
+          54,
+          1,
+          78,
+          34
+        ],
+        "confusion": [
+          [
+            3,
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            1,
+            1,
+            14,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            13,
+            0,
+            9
+          ],
+          [
+            5,
+            0,
+            4,
+            6,
+            13
+          ]
+        ],
+        "accuracy": 0.30666666666666664,
+        "conditional_accuracy": 0.4791666666666667,
+        "balanced_accuracy": 0.3223304473304473,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.047619047619047616,
+            "recall": 0.42857142857142855,
+            "f1": 0.08571428571428572
+          },
+          "flange": {
+            "support": 18,
+            "precision": 0.5,
+            "recall": 0.05555555555555555,
+            "f1": 0.1
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.11818181818181818,
+            "recall": 0.5909090909090909,
+            "f1": 0.19696969696969696
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.15,
+            "recall": 0.21428571428571427,
+            "f1": 0.17647058823529413
+          }
+        },
+        "unknown_recall": 0.21428571428571427,
+        "unknown_predictions": 6,
+        "coverage": 0.56,
+        "abstention": 0.44,
+        "box_iou": 0.5746124188870317,
+        "matched_box_iou": 0.8978319045109872,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 14,
+          "missed": 2,
+          "flange": 1,
+          "spur_gear": 1
+        },
+        "flange_raw_winners": {
+          "bearing": 14,
+          "flange": 1,
+          "spur_gear": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.24351040540544067,
+        "peak_allocated_bytes": 710644224
+      },
+      "E": {
+        "images": 74,
+        "objects": 75,
+        "correct": 23,
+        "matched": 48,
+        "missed": 27,
+        "false_positives": 167,
+        "fp_by_class": [
+          54,
+          1,
+          78,
+          34
+        ],
+        "confusion": [
+          [
+            3,
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            1,
+            1,
+            14,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            13,
+            0,
+            9
+          ],
+          [
+            5,
+            0,
+            4,
+            6,
+            13
+          ]
+        ],
+        "accuracy": 0.30666666666666664,
+        "conditional_accuracy": 0.4791666666666667,
+        "balanced_accuracy": 0.3223304473304473,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.047619047619047616,
+            "recall": 0.42857142857142855,
+            "f1": 0.08571428571428572
+          },
+          "flange": {
+            "support": 18,
+            "precision": 0.5,
+            "recall": 0.05555555555555555,
+            "f1": 0.1
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.11818181818181818,
+            "recall": 0.5909090909090909,
+            "f1": 0.19696969696969696
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.15,
+            "recall": 0.21428571428571427,
+            "f1": 0.17647058823529413
+          }
+        },
+        "unknown_recall": 0.21428571428571427,
+        "unknown_predictions": 6,
+        "coverage": 0.56,
+        "abstention": 0.44,
+        "box_iou": 0.5746124188870317,
+        "matched_box_iou": 0.8978319045109872,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 14,
+          "missed": 2,
+          "flange": 1,
+          "spur_gear": 1
+        },
+        "flange_raw_winners": {
+          "bearing": 14,
+          "flange": 1,
+          "spur_gear": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 37,
+        "depth_supported_boundaries": 7,
+        "seconds_per_image": 0.2914751756755052,
+        "peak_allocated_bytes": 710644224
+      },
+      "oracle_box": {
+        "images": 75,
+        "objects": 75,
+        "correct": 44,
+        "matched": 75,
+        "missed": 0,
+        "false_positives": 0,
+        "fp_by_class": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "confusion": [
+          [
+            3,
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            7,
+            19,
+            0
+          ]
+        ],
+        "accuracy": 0.5866666666666667,
+        "conditional_accuracy": 0.5866666666666667,
+        "balanced_accuracy": 0.5267857142857143,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.6,
+            "recall": 0.42857142857142855,
+            "f1": 0.5
+          },
+          "flange": {
+            "support": 18,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.4583333333333333,
+            "recall": 1.0,
+            "f1": 0.6285714285714286
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.8636363636363636,
+            "recall": 0.6785714285714286,
+            "f1": 0.76
+          }
+        },
+        "unknown_recall": 0.6785714285714286,
+        "unknown_predictions": 22,
+        "coverage": 0.7066666666666667,
+        "abstention": 0.29333333333333333,
+        "box_iou": null,
+        "matched_box_iou": null,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 16,
+          "unknown": 2
+        },
+        "flange_raw_winners": {
+          "bearing": 16,
+          "unknown": 2
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.0165415453332389,
+        "peak_allocated_bytes": 407276032
+      }
+    },
+    "phase4b-hybrid": {
+      "A": {
+        "images": 74,
+        "objects": 75,
+        "correct": 14,
+        "matched": 20,
+        "missed": 55,
+        "false_positives": 54,
+        "fp_by_class": [
+          26,
+          0,
+          16,
+          12
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            1,
+            2,
+            5,
+            0,
+            10
+          ],
+          [
+            0,
+            0,
+            11,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            27
+          ]
+        ],
+        "accuracy": 0.18666666666666668,
+        "conditional_accuracy": 0.7,
+        "balanced_accuracy": 0.16170634920634921,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "flange": {
+            "support": 18,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "f1": 0.2
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.34375,
+            "recall": 0.5,
+            "f1": 0.4074074074074074
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.07692307692307693,
+            "recall": 0.03571428571428571,
+            "f1": 0.04878048780487805
+          }
+        },
+        "unknown_recall": 0.03571428571428571,
+        "unknown_predictions": 1,
+        "coverage": 0.25333333333333335,
+        "abstention": 0.7466666666666667,
+        "box_iou": 0.1993252082030566,
+        "matched_box_iou": 0.7474695307614623,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "missed": 10,
+          "flange": 2,
+          "bearing": 5,
+          "spur_gear": 1
+        },
+        "flange_raw_winners": {
+          "flange": 2,
+          "bearing": 5,
+          "spur_gear": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.025012016216154537,
+        "peak_allocated_bytes": 407276032,
+        "classification_without_iou_gate": 0.4533333333333333
+      },
+      "B": {
+        "images": 74,
+        "objects": 75,
+        "correct": 18,
+        "matched": 42,
+        "missed": 33,
+        "false_positives": 86,
+        "fp_by_class": [
+          29,
+          1,
+          47,
+          9
+        ],
+        "confusion": [
+          [
+            3,
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            2,
+            1,
+            12,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            12,
+            0,
+            10
+          ],
+          [
+            5,
+            0,
+            3,
+            2,
+            18
+          ]
+        ],
+        "accuracy": 0.24,
+        "conditional_accuracy": 0.42857142857142855,
+        "balanced_accuracy": 0.27525252525252525,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.07692307692307693,
+            "recall": 0.42857142857142855,
+            "f1": 0.13043478260869565
+          },
+          "flange": {
+            "support": 18,
+            "precision": 0.5,
+            "recall": 0.05555555555555555,
+            "f1": 0.1
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.16,
+            "recall": 0.5454545454545454,
+            "f1": 0.24742268041237114
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.16666666666666666,
+            "recall": 0.07142857142857142,
+            "f1": 0.1
+          }
+        },
+        "unknown_recall": 0.07142857142857142,
+        "unknown_predictions": 3,
+        "coverage": 0.52,
+        "abstention": 0.48,
+        "box_iou": 0.5020332641303098,
+        "matched_box_iou": 0.8964879716612674,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 12,
+          "spur_gear": 2,
+          "missed": 2,
+          "flange": 1,
+          "unknown": 1
+        },
+        "flange_raw_winners": {
+          "bearing": 12,
+          "spur_gear": 2,
+          "flange": 1,
+          "unknown": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.2161057905405451,
+        "peak_allocated_bytes": 710644224
+      },
+      "C": {
+        "images": 74,
+        "objects": 75,
+        "correct": 8,
+        "matched": 39,
+        "missed": 36,
+        "false_positives": 73,
+        "fp_by_class": [
+          12,
+          18,
+          25,
+          18
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            3,
+            1,
+            3
+          ],
+          [
+            5,
+            1,
+            7,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            5,
+            13
+          ],
+          [
+            3,
+            2,
+            2,
+            4,
+            17
+          ]
+        ],
+        "accuracy": 0.10666666666666667,
+        "conditional_accuracy": 0.20512820512820512,
+        "balanced_accuracy": 0.08369408369408368,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "flange": {
+            "support": 18,
+            "precision": 0.045454545454545456,
+            "recall": 0.05555555555555555,
+            "f1": 0.05
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.075,
+            "recall": 0.13636363636363635,
+            "f1": 0.0967741935483871
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.13333333333333333,
+            "recall": 0.14285714285714285,
+            "f1": 0.13793103448275862
+          }
+        },
+        "unknown_recall": 0.14285714285714285,
+        "unknown_predictions": 12,
+        "coverage": 0.36,
+        "abstention": 0.64,
+        "box_iou": 0.47368646835230616,
+        "matched_box_iou": 0.9109355160621272,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 7,
+          "spur_gear": 5,
+          "unknown": 2,
+          "missed": 3,
+          "flange": 1
+        },
+        "flange_raw_winners": {
+          "bearing": 7,
+          "spur_gear": 5,
+          "unknown": 1,
+          "flange": 2
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.21626915000001032,
+        "peak_allocated_bytes": 710644224
+      },
+      "D": {
+        "images": 74,
+        "objects": 75,
+        "correct": 18,
+        "matched": 42,
+        "missed": 33,
+        "false_positives": 86,
+        "fp_by_class": [
+          29,
+          1,
+          47,
+          9
+        ],
+        "confusion": [
+          [
+            3,
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            2,
+            1,
+            12,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            12,
+            0,
+            10
+          ],
+          [
+            5,
+            0,
+            3,
+            2,
+            18
+          ]
+        ],
+        "accuracy": 0.24,
+        "conditional_accuracy": 0.42857142857142855,
+        "balanced_accuracy": 0.27525252525252525,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.07692307692307693,
+            "recall": 0.42857142857142855,
+            "f1": 0.13043478260869565
+          },
+          "flange": {
+            "support": 18,
+            "precision": 0.5,
+            "recall": 0.05555555555555555,
+            "f1": 0.1
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.16,
+            "recall": 0.5454545454545454,
+            "f1": 0.24742268041237114
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.16666666666666666,
+            "recall": 0.07142857142857142,
+            "f1": 0.1
+          }
+        },
+        "unknown_recall": 0.07142857142857142,
+        "unknown_predictions": 3,
+        "coverage": 0.52,
+        "abstention": 0.48,
+        "box_iou": 0.5020332641303098,
+        "matched_box_iou": 0.8964879716612674,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 12,
+          "spur_gear": 2,
+          "missed": 2,
+          "flange": 1,
+          "unknown": 1
+        },
+        "flange_raw_winners": {
+          "bearing": 12,
+          "spur_gear": 2,
+          "flange": 1,
+          "unknown": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.2351700608108552,
+        "peak_allocated_bytes": 710644224
+      },
+      "E": {
+        "images": 74,
+        "objects": 75,
+        "correct": 18,
+        "matched": 42,
+        "missed": 33,
+        "false_positives": 86,
+        "fp_by_class": [
+          29,
+          1,
+          47,
+          9
+        ],
+        "confusion": [
+          [
+            3,
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            2,
+            1,
+            12,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            12,
+            0,
+            10
+          ],
+          [
+            5,
+            0,
+            3,
+            2,
+            18
+          ]
+        ],
+        "accuracy": 0.24,
+        "conditional_accuracy": 0.42857142857142855,
+        "balanced_accuracy": 0.27525252525252525,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.07692307692307693,
+            "recall": 0.42857142857142855,
+            "f1": 0.13043478260869565
+          },
+          "flange": {
+            "support": 18,
+            "precision": 0.5,
+            "recall": 0.05555555555555555,
+            "f1": 0.1
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.16,
+            "recall": 0.5454545454545454,
+            "f1": 0.24742268041237114
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.16666666666666666,
+            "recall": 0.07142857142857142,
+            "f1": 0.1
+          }
+        },
+        "unknown_recall": 0.07142857142857142,
+        "unknown_predictions": 3,
+        "coverage": 0.52,
+        "abstention": 0.48,
+        "box_iou": 0.5020332641303098,
+        "matched_box_iou": 0.8964879716612674,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 12,
+          "spur_gear": 2,
+          "missed": 2,
+          "flange": 1,
+          "unknown": 1
+        },
+        "flange_raw_winners": {
+          "bearing": 12,
+          "spur_gear": 2,
+          "flange": 1,
+          "unknown": 1
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 33,
+        "depth_supported_boundaries": 7,
+        "seconds_per_image": 0.27930912567559996,
+        "peak_allocated_bytes": 710644224
+      },
+      "oracle_box": {
+        "images": 75,
+        "objects": 75,
+        "correct": 43,
+        "matched": 75,
+        "missed": 0,
+        "false_positives": 0,
+        "fp_by_class": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "confusion": [
+          [
+            3,
+            0,
+            2,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            20,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            6,
+            20,
+            0
+          ]
+        ],
+        "accuracy": 0.5733333333333334,
+        "conditional_accuracy": 0.5733333333333334,
+        "balanced_accuracy": 0.512987012987013,
+        "per_class": {
+          "spur_gear": {
+            "support": 7,
+            "precision": 0.6,
+            "recall": 0.42857142857142855,
+            "f1": 0.5
+          },
+          "flange": {
+            "support": 18,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "bearing": {
+            "support": 22,
+            "precision": 0.45454545454545453,
+            "recall": 0.9090909090909091,
+            "f1": 0.6060606060606061
+          },
+          "unknown": {
+            "support": 28,
+            "precision": 0.7692307692307693,
+            "recall": 0.7142857142857143,
+            "f1": 0.7407407407407407
+          }
+        },
+        "unknown_recall": 0.7142857142857143,
+        "unknown_predictions": 26,
+        "coverage": 0.6533333333333333,
+        "abstention": 0.3466666666666667,
+        "box_iou": null,
+        "matched_box_iou": null,
+        "mask_iou": null,
+        "flange_outcomes": {
+          "bearing": 16,
+          "unknown": 2
+        },
+        "flange_raw_winners": {
+          "bearing": 16,
+          "unknown": 2
+        },
+        "visible_counts": {},
+        "ratio_mae": {},
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.016545061333381454,
+        "peak_allocated_bytes": 407276032
+      }
+    }
+  },
+  "recoveries": [],
+  "synthetic": {
+    "phase2b-lite": {
+      "A": {
+        "images": 112,
+        "objects": 112,
+        "correct": 107,
+        "matched": 111,
+        "missed": 1,
+        "false_positives": 1,
+        "fp_by_class": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "confusion": [
+          [
+            13,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            64,
+            1
+          ]
+        ],
+        "accuracy": 0.9553571428571429,
+        "conditional_accuracy": 0.963963963963964,
+        "balanced_accuracy": 0.9554726368159204,
+        "per_class": {
+          "spur_gear": {
+            "support": 15,
+            "precision": 1.0,
+            "recall": 0.8666666666666667,
+            "f1": 0.9285714285714286
+          },
+          "flange": {
+            "support": 16,
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1": 0.9411764705882353
+          },
+          "bearing": {
+            "support": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "unknown": {
+            "support": 67,
+            "precision": 0.9552238805970149,
+            "recall": 0.9552238805970149,
+            "f1": 0.9552238805970149
+          }
+        },
+        "unknown_recall": 0.9552238805970149,
+        "unknown_predictions": 66,
+        "coverage": 0.4017857142857143,
+        "abstention": 0.5982142857142857,
+        "box_iou": 0.9598635757424284,
+        "matched_box_iou": 0.9685109953437121,
+        "mask_iou": 0.8192593173230373,
+        "flange_outcomes": {
+          "flange": 16
+        },
+        "flange_raw_winners": {
+          "flange": 16
+        },
+        "visible_counts": {
+          "visible_ball_count": {
+            "eligible": 7,
+            "accuracy": null,
+            "end_to_end": 0.0
+          },
+          "hole_count": {
+            "eligible": 16,
+            "returned": 16,
+            "correct": 15,
+            "accuracy": 0.9375,
+            "end_to_end": 0.9375
+          },
+          "tooth_count": {
+            "eligible": 15,
+            "returned": 13,
+            "correct": 4,
+            "accuracy": 0.3076923076923077,
+            "end_to_end": 0.26666666666666666
+          }
+        },
+        "ratio_mae": {
+          "inner_diameter": {
+            "n": 14,
+            "mae": 0.028417643649237493
+          },
+          "bore_diameter": {
+            "n": 29,
+            "mae": 0.020649257874344875
+          },
+          "hole_diameter": {
+            "n": 20,
+            "mae": 0.00874211968068414
+          },
+          "pitch_circle_diameter": {
+            "n": 16,
+            "mae": 0.012007658481597905
+          }
+        },
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.015145417857118966,
+        "peak_allocated_bytes": 407276032,
+        "classification_without_iou_gate": 0.9642857142857143
+      },
+      "B": {
+        "images": 112,
+        "objects": 112,
+        "correct": 111,
+        "matched": 112,
+        "missed": 0,
+        "false_positives": 72,
+        "fp_by_class": [
+          0,
+          0,
+          2,
+          70
+        ],
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            66,
+            0
+          ]
+        ],
+        "accuracy": 0.9910714285714286,
+        "conditional_accuracy": 0.9910714285714286,
+        "balanced_accuracy": 0.9962686567164178,
+        "per_class": {
+          "spur_gear": {
+            "support": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "flange": {
+            "support": 16,
+            "precision": 0.9411764705882353,
+            "recall": 1.0,
+            "f1": 0.9696969696969697
+          },
+          "bearing": {
+            "support": 14,
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333333333333333
+          },
+          "unknown": {
+            "support": 67,
+            "precision": 0.4852941176470588,
+            "recall": 0.9850746268656716,
+            "f1": 0.6502463054187192
+          }
+        },
+        "unknown_recall": 0.9850746268656716,
+        "unknown_predictions": 66,
+        "coverage": 0.4107142857142857,
+        "abstention": 0.5892857142857143,
+        "box_iou": 0.9931195221166271,
+        "matched_box_iou": 0.9931195221166271,
+        "mask_iou": 0.9466919504650895,
+        "flange_outcomes": {
+          "flange": 16
+        },
+        "flange_raw_winners": {
+          "flange": 16
+        },
+        "visible_counts": {
+          "visible_ball_count": {
+            "eligible": 7,
+            "accuracy": null,
+            "end_to_end": 0.0
+          },
+          "hole_count": {
+            "eligible": 16,
+            "returned": 16,
+            "correct": 16,
+            "accuracy": 1.0,
+            "end_to_end": 1.0
+          },
+          "tooth_count": {
+            "eligible": 15,
+            "returned": 15,
+            "correct": 7,
+            "accuracy": 0.4666666666666667,
+            "end_to_end": 0.4666666666666667
+          }
+        },
+        "ratio_mae": {
+          "inner_diameter": {
+            "n": 14,
+            "mae": 0.02560769549437931
+          },
+          "bore_diameter": {
+            "n": 31,
+            "mae": 0.023411887361147774
+          },
+          "hole_diameter": {
+            "n": 20,
+            "mae": 0.008530505329244292
+          },
+          "pitch_circle_diameter": {
+            "n": 16,
+            "mae": 0.019362831264734245
+          }
+        },
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.14665997142856213,
+        "peak_allocated_bytes": 710540800
+      },
+      "C": {
+        "images": 112,
+        "objects": 112,
+        "correct": 82,
+        "matched": 112,
+        "missed": 0,
+        "false_positives": 72,
+        "fp_by_class": [
+          1,
+          3,
+          4,
+          64
+        ],
+        "confusion": [
+          [
+            13,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            3,
+            6,
+            0,
+            7,
+            0
+          ],
+          [
+            1,
+            1,
+            6,
+            6,
+            0
+          ],
+          [
+            1,
+            7,
+            2,
+            57,
+            0
+          ]
+        ],
+        "accuracy": 0.7321428571428571,
+        "conditional_accuracy": 0.7321428571428571,
+        "balanced_accuracy": 0.6302460909737029,
+        "per_class": {
+          "spur_gear": {
+            "support": 15,
+            "precision": 0.6842105263157895,
+            "recall": 0.8666666666666667,
+            "f1": 0.7647058823529411
+          },
+          "flange": {
+            "support": 16,
+            "precision": 0.35294117647058826,
+            "recall": 0.375,
+            "f1": 0.36363636363636365
+          },
+          "bearing": {
+            "support": 14,
+            "precision": 0.5,
+            "recall": 0.42857142857142855,
+            "f1": 0.46153846153846156
+          },
+          "unknown": {
+            "support": 67,
+            "precision": 0.41911764705882354,
+            "recall": 0.8507462686567164,
+            "f1": 0.5615763546798029
+          }
+        },
+        "unknown_recall": 0.8507462686567164,
+        "unknown_predictions": 72,
+        "coverage": 0.35714285714285715,
+        "abstention": 0.6428571428571429,
+        "box_iou": 0.9931195221166271,
+        "matched_box_iou": 0.9931195221166271,
+        "mask_iou": 0.9466919504650895,
+        "flange_outcomes": {
+          "spur_gear": 3,
+          "unknown": 7,
+          "flange": 6
+        },
+        "flange_raw_winners": {
+          "spur_gear": 3,
+          "unknown": 1,
+          "stepped_shaft": 1,
+          "flange": 6,
+          "plate_with_holes": 4,
+          "bracket": 1
+        },
+        "visible_counts": {
+          "visible_ball_count": {
+            "eligible": 7,
+            "accuracy": null,
+            "end_to_end": 0.0
+          },
+          "hole_count": {
+            "eligible": 16,
+            "returned": 6,
+            "correct": 0,
+            "accuracy": 0.0,
+            "end_to_end": 0.0
+          },
+          "tooth_count": {
+            "eligible": 15,
+            "returned": 13,
+            "correct": 4,
+            "accuracy": 0.3076923076923077,
+            "end_to_end": 0.26666666666666666
+          }
+        },
+        "ratio_mae": {
+          "inner_diameter": {
+            "n": 6,
+            "mae": 0.044309573570887245
+          },
+          "bore_diameter": {
+            "n": 19,
+            "mae": 0.029741986732592506
+          },
+          "hole_diameter": {
+            "n": 9,
+            "mae": 0.011817892620981436
+          },
+          "pitch_circle_diameter": {
+            "n": 6,
+            "mae": 0.040322410265604604
+          }
+        },
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.14640453392863556,
+        "peak_allocated_bytes": 710540800
+      },
+      "D": {
+        "images": 112,
+        "objects": 112,
+        "correct": 111,
+        "matched": 112,
+        "missed": 0,
+        "false_positives": 72,
+        "fp_by_class": [
+          0,
+          0,
+          2,
+          70
+        ],
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            66,
+            0
+          ]
+        ],
+        "accuracy": 0.9910714285714286,
+        "conditional_accuracy": 0.9910714285714286,
+        "balanced_accuracy": 0.9962686567164178,
+        "per_class": {
+          "spur_gear": {
+            "support": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "flange": {
+            "support": 16,
+            "precision": 0.9411764705882353,
+            "recall": 1.0,
+            "f1": 0.9696969696969697
+          },
+          "bearing": {
+            "support": 14,
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333333333333333
+          },
+          "unknown": {
+            "support": 67,
+            "precision": 0.4852941176470588,
+            "recall": 0.9850746268656716,
+            "f1": 0.6502463054187192
+          }
+        },
+        "unknown_recall": 0.9850746268656716,
+        "unknown_predictions": 66,
+        "coverage": 0.4107142857142857,
+        "abstention": 0.5892857142857143,
+        "box_iou": 0.9931195221166271,
+        "matched_box_iou": 0.9931195221166271,
+        "mask_iou": 0.9466919504650895,
+        "flange_outcomes": {
+          "flange": 16
+        },
+        "flange_raw_winners": {
+          "flange": 16
+        },
+        "visible_counts": {
+          "visible_ball_count": {
+            "eligible": 7,
+            "accuracy": null,
+            "end_to_end": 0.0
+          },
+          "hole_count": {
+            "eligible": 16,
+            "returned": 13,
+            "correct": 13,
+            "accuracy": 1.0,
+            "end_to_end": 0.8125
+          },
+          "tooth_count": {
+            "eligible": 15,
+            "returned": 15,
+            "correct": 15,
+            "accuracy": 1.0,
+            "end_to_end": 1.0
+          }
+        },
+        "ratio_mae": {
+          "inner_diameter": {
+            "n": 14,
+            "mae": 0.13825900982420372
+          },
+          "bore_diameter": {
+            "n": 30,
+            "mae": 0.007390476590787515
+          },
+          "hole_diameter": {
+            "n": 17,
+            "mae": 0.007495167175738386
+          },
+          "pitch_circle_diameter": {
+            "n": 13,
+            "mae": 0.005524053844183871
+          }
+        },
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.1482468223213768,
+        "peak_allocated_bytes": 710540800
+      },
+      "E": {
+        "images": 112,
+        "objects": 112,
+        "correct": 111,
+        "matched": 112,
+        "missed": 0,
+        "false_positives": 72,
+        "fp_by_class": [
+          0,
+          0,
+          2,
+          70
+        ],
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            66,
+            0
+          ]
+        ],
+        "accuracy": 0.9910714285714286,
+        "conditional_accuracy": 0.9910714285714286,
+        "balanced_accuracy": 0.9962686567164178,
+        "per_class": {
+          "spur_gear": {
+            "support": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "flange": {
+            "support": 16,
+            "precision": 0.9411764705882353,
+            "recall": 1.0,
+            "f1": 0.9696969696969697
+          },
+          "bearing": {
+            "support": 14,
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333333333333333
+          },
+          "unknown": {
+            "support": 67,
+            "precision": 0.4852941176470588,
+            "recall": 0.9850746268656716,
+            "f1": 0.6502463054187192
+          }
+        },
+        "unknown_recall": 0.9850746268656716,
+        "unknown_predictions": 66,
+        "coverage": 0.4107142857142857,
+        "abstention": 0.5892857142857143,
+        "box_iou": 0.9931195221166271,
+        "matched_box_iou": 0.9931195221166271,
+        "mask_iou": 0.9466919504650895,
+        "flange_outcomes": {
+          "flange": 16
+        },
+        "flange_raw_winners": {
+          "flange": 16
+        },
+        "visible_counts": {
+          "visible_ball_count": {
+            "eligible": 7,
+            "accuracy": null,
+            "end_to_end": 0.0
+          },
+          "hole_count": {
+            "eligible": 16,
+            "returned": 13,
+            "correct": 13,
+            "accuracy": 1.0,
+            "end_to_end": 0.8125
+          },
+          "tooth_count": {
+            "eligible": 15,
+            "returned": 15,
+            "correct": 15,
+            "accuracy": 1.0,
+            "end_to_end": 1.0
+          }
+        },
+        "ratio_mae": {
+          "inner_diameter": {
+            "n": 14,
+            "mae": 0.13825900982420372
+          },
+          "bore_diameter": {
+            "n": 30,
+            "mae": 0.007390476590787515
+          },
+          "hole_diameter": {
+            "n": 17,
+            "mae": 0.007495167175738386
+          },
+          "pitch_circle_diameter": {
+            "n": 13,
+            "mae": 0.005524053844183871
+          }
+        },
+        "relative_transitions": 38,
+        "depth_supported_boundaries": 2,
+        "seconds_per_image": 0.1760425053571128,
+        "peak_allocated_bytes": 710540800
+      }
+    },
+    "phase4b-hybrid": {
+      "A": {
+        "images": 112,
+        "objects": 112,
+        "correct": 108,
+        "matched": 110,
+        "missed": 2,
+        "false_positives": 2,
+        "fp_by_class": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "confusion": [
+          [
+            13,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            65,
+            2
+          ]
+        ],
+        "accuracy": 0.9642857142857143,
+        "conditional_accuracy": 0.9818181818181818,
+        "balanced_accuracy": 0.9592039800995025,
+        "per_class": {
+          "spur_gear": {
+            "support": 15,
+            "precision": 1.0,
+            "recall": 0.8666666666666667,
+            "f1": 0.9285714285714286
+          },
+          "flange": {
+            "support": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "bearing": {
+            "support": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "unknown": {
+            "support": 67,
+            "precision": 0.9420289855072463,
+            "recall": 0.9701492537313433,
+            "f1": 0.9558823529411765
+          }
+        },
+        "unknown_recall": 0.9701492537313433,
+        "unknown_predictions": 67,
+        "coverage": 0.38392857142857145,
+        "abstention": 0.6160714285714286,
+        "box_iou": 0.9523391027487296,
+        "matched_box_iou": 0.9696543591623427,
+        "mask_iou": 0.7596698025945978,
+        "flange_outcomes": {
+          "flange": 16
+        },
+        "flange_raw_winners": {
+          "flange": 16
+        },
+        "visible_counts": {
+          "visible_ball_count": {
+            "eligible": 7,
+            "accuracy": null,
+            "end_to_end": 0.0
+          },
+          "hole_count": {
+            "eligible": 16,
+            "returned": 16,
+            "correct": 16,
+            "accuracy": 1.0,
+            "end_to_end": 1.0
+          },
+          "tooth_count": {
+            "eligible": 15,
+            "returned": 13,
+            "correct": 5,
+            "accuracy": 0.38461538461538464,
+            "end_to_end": 0.3333333333333333
+          }
+        },
+        "ratio_mae": {
+          "inner_diameter": {
+            "n": 14,
+            "mae": 0.031708265287535536
+          },
+          "bore_diameter": {
+            "n": 29,
+            "mae": 0.018503341548052245
+          },
+          "hole_diameter": {
+            "n": 20,
+            "mae": 0.008489186343695405
+          },
+          "pitch_circle_diameter": {
+            "n": 16,
+            "mae": 0.011718266755342488
+          }
+        },
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.014531005357168527,
+        "peak_allocated_bytes": 407276032,
+        "classification_without_iou_gate": 0.9821428571428571
+      },
+      "B": {
+        "images": 112,
+        "objects": 112,
+        "correct": 112,
+        "matched": 112,
+        "missed": 0,
+        "false_positives": 56,
+        "fp_by_class": [
+          0,
+          0,
+          7,
+          49
+        ],
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            67,
+            0
+          ]
+        ],
+        "accuracy": 1.0,
+        "conditional_accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "per_class": {
+          "spur_gear": {
+            "support": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "flange": {
+            "support": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "bearing": {
+            "support": 14,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "unknown": {
+            "support": 67,
+            "precision": 0.5775862068965517,
+            "recall": 1.0,
+            "f1": 0.73224043715847
+          }
+        },
+        "unknown_recall": 1.0,
+        "unknown_predictions": 67,
+        "coverage": 0.4017857142857143,
+        "abstention": 0.5982142857142857,
+        "box_iou": 0.9931195221166271,
+        "matched_box_iou": 0.9931195221166271,
+        "mask_iou": 0.9466919504650895,
+        "flange_outcomes": {
+          "flange": 16
+        },
+        "flange_raw_winners": {
+          "flange": 16
+        },
+        "visible_counts": {
+          "visible_ball_count": {
+            "eligible": 7,
+            "accuracy": null,
+            "end_to_end": 0.0
+          },
+          "hole_count": {
+            "eligible": 16,
+            "returned": 16,
+            "correct": 16,
+            "accuracy": 1.0,
+            "end_to_end": 1.0
+          },
+          "tooth_count": {
+            "eligible": 15,
+            "returned": 15,
+            "correct": 6,
+            "accuracy": 0.4,
+            "end_to_end": 0.4
+          }
+        },
+        "ratio_mae": {
+          "inner_diameter": {
+            "n": 14,
+            "mae": 0.029668635385377073
+          },
+          "bore_diameter": {
+            "n": 31,
+            "mae": 0.02200275466902609
+          },
+          "hole_diameter": {
+            "n": 20,
+            "mae": 0.007407441568519355
+          },
+          "pitch_circle_diameter": {
+            "n": 16,
+            "mae": 0.025022749453783022
+          }
+        },
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.14599418303574957,
+        "peak_allocated_bytes": 710540800
+      },
+      "C": {
+        "images": 112,
+        "objects": 112,
+        "correct": 91,
+        "matched": 110,
+        "missed": 2,
+        "false_positives": 58,
+        "fp_by_class": [
+          0,
+          0,
+          8,
+          50
+        ],
+        "confusion": [
+          [
+            11,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            8,
+            1,
+            7,
+            0
+          ],
+          [
+            1,
+            0,
+            7,
+            4,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            65,
+            0
+          ]
+        ],
+        "accuracy": 0.8125,
+        "conditional_accuracy": 0.8272727272727273,
+        "balanced_accuracy": 0.6758706467661691,
+        "per_class": {
+          "spur_gear": {
+            "support": 15,
+            "precision": 0.9166666666666666,
+            "recall": 0.7333333333333333,
+            "f1": 0.8148148148148148
+          },
+          "flange": {
+            "support": 16,
+            "precision": 0.8888888888888888,
+            "recall": 0.5,
+            "f1": 0.64
+          },
+          "bearing": {
+            "support": 14,
+            "precision": 0.4117647058823529,
+            "recall": 0.5,
+            "f1": 0.45161290322580644
+          },
+          "unknown": {
+            "support": 67,
+            "precision": 0.5,
+            "recall": 0.9701492537313433,
+            "f1": 0.6598984771573604
+          }
+        },
+        "unknown_recall": 0.9701492537313433,
+        "unknown_predictions": 80,
+        "coverage": 0.26785714285714285,
+        "abstention": 0.7321428571428571,
+        "box_iou": 0.9752623792594842,
+        "matched_box_iou": 0.9929944225187476,
+        "mask_iou": 0.9354250840765427,
+        "flange_outcomes": {
+          "bearing": 1,
+          "unknown": 7,
+          "flange": 8
+        },
+        "flange_raw_winners": {
+          "bearing": 1,
+          "unknown": 1,
+          "stepped_shaft": 1,
+          "flange": 8,
+          "plate_with_holes": 4,
+          "bracket": 1
+        },
+        "visible_counts": {
+          "visible_ball_count": {
+            "eligible": 7,
+            "accuracy": null,
+            "end_to_end": 0.0
+          },
+          "hole_count": {
+            "eligible": 16,
+            "returned": 8,
+            "correct": 0,
+            "accuracy": 0.0,
+            "end_to_end": 0.0
+          },
+          "tooth_count": {
+            "eligible": 15,
+            "returned": 11,
+            "correct": 5,
+            "accuracy": 0.45454545454545453,
+            "end_to_end": 0.3333333333333333
+          }
+        },
+        "ratio_mae": {
+          "inner_diameter": {
+            "n": 7,
+            "mae": 0.051502265419278825
+          },
+          "bore_diameter": {
+            "n": 19,
+            "mae": 0.03212954224438477
+          },
+          "hole_diameter": {
+            "n": 11,
+            "mae": 0.014269446158967808
+          },
+          "pitch_circle_diameter": {
+            "n": 8,
+            "mae": 0.05658512890338896
+          }
+        },
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.1464188964284046,
+        "peak_allocated_bytes": 710540800
+      },
+      "D": {
+        "images": 112,
+        "objects": 112,
+        "correct": 112,
+        "matched": 112,
+        "missed": 0,
+        "false_positives": 56,
+        "fp_by_class": [
+          0,
+          0,
+          7,
+          49
+        ],
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            67,
+            0
+          ]
+        ],
+        "accuracy": 1.0,
+        "conditional_accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "per_class": {
+          "spur_gear": {
+            "support": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "flange": {
+            "support": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "bearing": {
+            "support": 14,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "unknown": {
+            "support": 67,
+            "precision": 0.5775862068965517,
+            "recall": 1.0,
+            "f1": 0.73224043715847
+          }
+        },
+        "unknown_recall": 1.0,
+        "unknown_predictions": 67,
+        "coverage": 0.4017857142857143,
+        "abstention": 0.5982142857142857,
+        "box_iou": 0.9931195221166271,
+        "matched_box_iou": 0.9931195221166271,
+        "mask_iou": 0.9466919504650895,
+        "flange_outcomes": {
+          "flange": 16
+        },
+        "flange_raw_winners": {
+          "flange": 16
+        },
+        "visible_counts": {
+          "visible_ball_count": {
+            "eligible": 7,
+            "accuracy": null,
+            "end_to_end": 0.0
+          },
+          "hole_count": {
+            "eligible": 16,
+            "returned": 13,
+            "correct": 13,
+            "accuracy": 1.0,
+            "end_to_end": 0.8125
+          },
+          "tooth_count": {
+            "eligible": 15,
+            "returned": 15,
+            "correct": 15,
+            "accuracy": 1.0,
+            "end_to_end": 1.0
+          }
+        },
+        "ratio_mae": {
+          "inner_diameter": {
+            "n": 14,
+            "mae": 0.13825900982420372
+          },
+          "bore_diameter": {
+            "n": 30,
+            "mae": 0.007390476590787515
+          },
+          "hole_diameter": {
+            "n": 17,
+            "mae": 0.007495167175738386
+          },
+          "pitch_circle_diameter": {
+            "n": 13,
+            "mae": 0.005524053844183871
+          }
+        },
+        "relative_transitions": 0,
+        "depth_supported_boundaries": 0,
+        "seconds_per_image": 0.14758938125008367,
+        "peak_allocated_bytes": 710540800
+      },
+      "E": {
+        "images": 112,
+        "objects": 112,
+        "correct": 112,
+        "matched": 112,
+        "missed": 0,
+        "false_positives": 56,
+        "fp_by_class": [
+          0,
+          0,
+          7,
+          49
+        ],
+        "confusion": [
+          [
+            15,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            67,
+            0
+          ]
+        ],
+        "accuracy": 1.0,
+        "conditional_accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "per_class": {
+          "spur_gear": {
+            "support": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "flange": {
+            "support": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "bearing": {
+            "support": 14,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "unknown": {
+            "support": 67,
+            "precision": 0.5775862068965517,
+            "recall": 1.0,
+            "f1": 0.73224043715847
+          }
+        },
+        "unknown_recall": 1.0,
+        "unknown_predictions": 67,
+        "coverage": 0.4017857142857143,
+        "abstention": 0.5982142857142857,
+        "box_iou": 0.9931195221166271,
+        "matched_box_iou": 0.9931195221166271,
+        "mask_iou": 0.9466919504650895,
+        "flange_outcomes": {
+          "flange": 16
+        },
+        "flange_raw_winners": {
+          "flange": 16
+        },
+        "visible_counts": {
+          "visible_ball_count": {
+            "eligible": 7,
+            "accuracy": null,
+            "end_to_end": 0.0
+          },
+          "hole_count": {
+            "eligible": 16,
+            "returned": 13,
+            "correct": 13,
+            "accuracy": 1.0,
+            "end_to_end": 0.8125
+          },
+          "tooth_count": {
+            "eligible": 15,
+            "returned": 15,
+            "correct": 15,
+            "accuracy": 1.0,
+            "end_to_end": 1.0
+          }
+        },
+        "ratio_mae": {
+          "inner_diameter": {
+            "n": 14,
+            "mae": 0.13825900982420372
+          },
+          "bore_diameter": {
+            "n": 30,
+            "mae": 0.007390476590787515
+          },
+          "hole_diameter": {
+            "n": 17,
+            "mae": 0.007495167175738386
+          },
+          "pitch_circle_diameter": {
+            "n": 13,
+            "mae": 0.005524053844183871
+          }
+        },
+        "relative_transitions": 37,
+        "depth_supported_boundaries": 2,
+        "seconds_per_image": 0.17552639196432146,
+        "peak_allocated_bytes": 710540800
+      }
+    }
+  },
+  "release_sha256": {
+    "real-test.jsonl": "02ac9f13b2517d3629c01764649761fe169c5ba93140724a17f5b2a3b6ee7ffc",
+    "real-train.jsonl": "e6e0b15edc1a418f932a3ff1b6af01d367e9c8df9aa2f7f68609234596caca19",
+    "real-validation.jsonl": "977a0419132c03318fb5a19b36e3007c337f9300599b4aa3738673cfcca825cc",
+    "synthetic-test.jsonl": "8ba6bbf2984901a96a1a21ad2953910e3c50d48ca87c7a0b3a74d1849fe070d6",
+    "synthetic-train.jsonl": "c5a5aad085e8c39de82abb1803cd1921c0d38d196379cf0fa2d198f03c558d57",
+    "synthetic-validation.jsonl": "bc6c88809894d869c32f203a8e1119a1472d91af569d44e5ac0ffed040cea1fa"
+  },
+  "dataset_preparation": {
+    "mode": "COCO box prompts only",
+    "images": 1542,
+    "masks": 3887,
+    "empty": 1,
+    "crop_pairs": 3886,
+    "flagged": 812,
+    "proposals_with_anchor": 1333,
+    "flags": {
+      "unstable": 296,
+      "clipped": 271,
+      "tiny": 326,
+      "low_score": 27,
+      "prompt_disagreement": 3,
+      "empty": 1,
+      "background_border": 25,
+      "background": 1
+    },
+    "hints": {
+      "ambiguous": 792,
+      "photo_candidate": 397,
+      "render_candidate": 344,
+      "illustration_candidate": 9
+    },
+    "elapsed_seconds": 195.7297935000006,
+    "peak_allocated_bytes": 565833728,
+    "resume_reused": 1542,
+    "logical_dataset_bytes": 1762855771,
+    "allocated_upper_bytes": 2062098432,
+    "limit": 8000000000
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "gpu": "RTX 5050 Laptop GPU",
+    "transformers": "4.57.6",
+    "autocast": "bfloat16 for SAM2 and depth"
+  },
+  "validation_checks": {
+    "passed": 45,
+    "failed": 0,
+    "duplicate_pairs_reviewed": 11
+  },
+  "sources": {
+    "mechanical": {
+      "url": "https://universe.roboflow.com/abdalrahmangamal/mechanical-parts-detection-rrbfx",
+      "catalog_versions": 1,
+      "author": "abdalrahmangamal",
+      "license": "CC BY 4.0",
+      "version": 1,
+      "attribution": "Credit author, link project and https://creativecommons.org/licenses/by/4.0/ and indicate filtering, grouping, crops and relabeling.",
+      "status": "available",
+      "sha256": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e",
+      "counts": {
+        "empty_images": 1
+      },
+      "source_labels": {
+        "spring": 2704,
+        "gear": 4574,
+        "nut": 6266,
+        "bearing": 4041,
+        "bolt": 5223,
+        "flange": 1241
+      },
+      "archive_bytes": 243705691,
+      "images": 5914,
+      "boxes": 24049,
+      "readme_images": 5914,
+      "export_resolution": 640,
+      "augmented": false
+    },
+    "0428parts": {
+      "url": "https://universe.roboflow.com/new-workspace-jdteu/0428parts",
+      "catalog_versions": 1,
+      "author": "new-workspace-jdteu",
+      "license": "CC BY 4.0",
+      "version": 1,
+      "attribution": "Credit author, link project and https://creativecommons.org/licenses/by/4.0/ and indicate filtering, grouping, crops and relabeling.",
+      "status": "available",
+      "sha256": "1a6fc111998e44d237f6a5796c6fb06b31c0ab3e98e0eb702decc0533fbd8ab3",
+      "counts": {},
+      "source_labels": {
+        "spring": 2704,
+        "bearing": 1942,
+        "flange": 1241,
+        "retaining_ring": 243,
+        "gear": 1912,
+        "bolt": 2489,
+        "nut": 3164,
+        "-1": 28,
+        "washer": 32
+      },
+      "archive_bytes": 81290837,
+      "images": 3665,
+      "boxes": 13755,
+      "readme_images": 3711,
+      "export_resolution": 416,
+      "augmented": false
+    }
+  },
+  "visuals": {
+    "bearing-24": [
+      "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/78"
+    ],
+    "flange-6": [
+      "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/258"
+    ],
+    "flange-7": [
+      "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/1674"
+    ],
+    "flange-8": [
+      "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/2404"
+    ],
+    "flange-9": [
+      "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/2962"
+    ],
+    "spur_gear-0": [
+      "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/3791",
+      "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/3792"
+    ],
+    "unknown-46": [
+      "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/734"
+    ]
+  }
+}

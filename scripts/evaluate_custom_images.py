@@ -324,6 +324,9 @@ def run(checkpoint, output, jobs, args):
 
 
 def main():
+    if "--phase4e" in sys.argv:
+        from ml.vision4e.pipeline import main as vision
+        return vision()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input",type=Path,required=True)
     parser.add_argument("--checkpoint",type=Path,default=ROOT/"ml/checkpoints/phase4b-hybrid/best.pt")

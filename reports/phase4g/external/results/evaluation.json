@@ -1,0 +1,256 @@
+{
+  "policy_sha256": "e4ee9682a338e10a2a890ca081d07842e994602b82564cb159153f7cd8b2a7ff",
+  "checkpoint_sha256": "7b48a124ab202a1545a2b4bbd52e1fe0821d2d321a6c2a4672af919bf67a7249",
+  "classes": [
+    "spur_gear",
+    "flange",
+    "bearing",
+    "unknown"
+  ],
+  "annotations_sha256": "5ef629bba37a49e3e8cf65e2517451bdfc433036c5e24397ea2f85def748e73c",
+  "images": 30,
+  "physical_parts": 38,
+  "objects": 38,
+  "exhaustive_images": 11,
+  "matched": 25,
+  "missed": 13,
+  "localization_recall": 0.6578947368421053,
+  "box_iou_all": 0.5564234841904397,
+  "box_iou_matched": 0.8457636959694683,
+  "annotated_crop_accuracy": 0.5526315789473685,
+  "automatic_accuracy": 0.47368421052631576,
+  "accuracy_given_match": 0.72,
+  "automatic_confusion_all": [
+    [
+      6,
+      0,
+      3,
+      0,
+      4
+    ],
+    [
+      0,
+      2,
+      3,
+      1,
+      9
+    ],
+    [
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "annotated_crop": {
+    "per_class": {
+      "spur_gear": {
+        "support": 13,
+        "assigned": 11,
+        "precision": 0.9090909090909091,
+        "recall": 0.7692307692307693,
+        "f1": 0.8333333333333334
+      },
+      "flange": {
+        "support": 15,
+        "assigned": 1,
+        "precision": 1.0,
+        "recall": 0.06666666666666667,
+        "f1": 0.125
+      },
+      "bearing": {
+        "support": 10,
+        "assigned": 25,
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714285714285714
+      },
+      "unknown": {
+        "support": 0,
+        "assigned": 1,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      }
+    },
+    "macro_f1_supported": 0.5099206349206349,
+    "macro_f1_four_class": null,
+    "confusion": [
+      [
+        10,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        12,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "unmatched_by_class": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "macro_f1_three_target": 0.5099206349206349
+  },
+  "automatic_exhaustive": {
+    "per_class": {
+      "spur_gear": {
+        "support": 4,
+        "assigned": 7,
+        "precision": 0.2857142857142857,
+        "recall": 0.5,
+        "f1": 0.36363636363636365
+      },
+      "flange": {
+        "support": 0,
+        "assigned": 1,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "bearing": {
+        "support": 7,
+        "assigned": 26,
+        "precision": 0.2692307692307692,
+        "recall": 1.0,
+        "f1": 0.42424242424242425
+      },
+      "unknown": {
+        "support": 0,
+        "assigned": 5,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      }
+    },
+    "macro_f1_supported": 0.3939393939393939,
+    "macro_f1_four_class": null,
+    "confusion": [
+      [
+        2,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "unmatched_by_class": [
+      5,
+      1,
+      18,
+      5
+    ],
+    "macro_f1_three_target": null
+  },
+  "false_positives_per_exhaustive_image": 2.1818181818181817,
+  "unmatched_in_partial_scenes": 35,
+  "feature_counts": {
+    "spur_gear/hole_count/neural": {
+      "eligible": 2,
+      "returned": 1,
+      "correct": 0
+    },
+    "spur_gear/hole_count/analytical": {
+      "eligible": 2,
+      "returned": 0,
+      "correct": 0
+    },
+    "spur_gear/hole_count/fused": {
+      "eligible": 2,
+      "returned": 1,
+      "correct": 0
+    },
+    "flange/hole_count/neural": {
+      "eligible": 2,
+      "returned": 0,
+      "correct": 0
+    },
+    "flange/hole_count/analytical": {
+      "eligible": 2,
+      "returned": 0,
+      "correct": 0
+    },
+    "flange/hole_count/fused": {
+      "eligible": 2,
+      "returned": 0,
+      "correct": 0
+    },
+    "bearing/visible_ball_count/neural": {
+      "eligible": 6,
+      "returned": 0,
+      "correct": 0
+    },
+    "bearing/visible_ball_count/analytical": {
+      "eligible": 6,
+      "returned": 0,
+      "correct": 0
+    },
+    "bearing/visible_ball_count/fused": {
+      "eligible": 6,
+      "returned": 0,
+      "correct": 0
+    }
+  },
+  "ratio_errors": {},
+  "dimensions_mm_reference_counts": {},
+  "absolute_mm_mae": null,
+  "failure_counts": {
+    "classification error": 7,
+    "unresolved": 2,
+    "candidate filtering rejection": 9,
+    "engineering feature extraction failure": 7,
+    "no suitable proposal": 4
+  },
+  "unknown_predictions_on_targets": 1,
+  "unknown_unmatched_exhaustive": 5
+}

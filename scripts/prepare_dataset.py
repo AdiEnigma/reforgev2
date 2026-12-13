@@ -39,16 +39,16 @@ def parser():
     return p
 
 def main():
-    args=parser().parse_args()
-    start=time.monotonic()
-    if not 1<=args.workers<=4 or not 32<=args.resolution<=1024 or not 1<=args.views_per_model<=32:
-        raise SystemExit("Supported workers 1..4, resolution 32..1024, views 1..32")
-    from ml.preprocessing.validation.audit import finalize
-    count,unknown=TIERS[args.tier]
-    count=args.samples_per_category if args.samples_per_category is not None else count
-    unknown=args.unknown_count if args.unknown_count is not None else unknown
-    if min(count,unknown)<0 or not 0<args.storage_limit<=4_000_000_000 or args.time_limit<=0:
-        raise SystemExit("Invalid tier or budget")
+    phase4d = "--phase4d" in sys.argv
+    if "--phase4e" in sys.argv:
+        from ml.vision4e.data import options,prepare
+        args=options(argparse.ArgumentParser()).parse_args()
+    elif phase4d:
+        from ml.preprocessing.release4d import arguments, run_phase4d
+        args = arguments()
+    else:
+        args=parser().parse_args()
+        count,unknown=validate_options(args)
     (DATA/".work").mkdir(exist_ok=True,parents=True)
     # Windows releases the byte-range lock if the writer exits or is interrupted.
     import msvcrt
@@ -56,6 +56,12 @@ def main():
         lock.seek(0)
         msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
         try:
+            if getattr(args,"phase4e",False):
+                return prepare(args)
+            if phase4d:
+                return run_phase4d(DATA,args)
+            start=time.monotonic()
+            from ml.preprocessing.validation.audit import finalize
             from ml.preprocessing.pipeline import recover
             recover(DATA)
             if args.phase4a:
@@ -74,6 +80,16 @@ def main():
         finally:
             lock.seek(0)
             msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1)
+
+def validate_options(args):
+    if not 1<=args.workers<=4 or not 32<=args.resolution<=1024 or not 1<=args.views_per_model<=32:
+        raise SystemExit("Supported workers 1..4, resolution 32..1024, views 1..32")
+    count,unknown=TIERS[args.tier]
+    count=args.samples_per_category if args.samples_per_category is not None else count
+    unknown=args.unknown_count if args.unknown_count is not None else unknown
+    if min(count,unknown)<0 or not 0<args.storage_limit<=4_000_000_000 or args.time_limit<=0:
+        raise SystemExit("Invalid tier or budget")
+    return count,unknown
 
 PHASE2B_ATTEMPTS = 8
 

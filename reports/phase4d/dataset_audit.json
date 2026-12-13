@@ -1,0 +1,261 @@
+{
+  "sources": {
+    "mechanical": {
+      "url": "https://universe.roboflow.com/abdalrahmangamal/mechanical-parts-detection-rrbfx",
+      "catalog_versions": 1,
+      "author": "abdalrahmangamal",
+      "license": "CC BY 4.0",
+      "version": 1,
+      "attribution": "Credit author, link project and https://creativecommons.org/licenses/by/4.0/ and indicate filtering, grouping, crops and relabeling.",
+      "status": "available",
+      "sha256": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e",
+      "counts": {
+        "empty_images": 1
+      },
+      "source_labels": {
+        "spring": 2704,
+        "gear": 4574,
+        "nut": 6266,
+        "bearing": 4041,
+        "bolt": 5223,
+        "flange": 1241
+      },
+      "archive_bytes": 243705691,
+      "images": 5914,
+      "boxes": 24049,
+      "readme_images": 5914,
+      "export_resolution": 640,
+      "augmented": false
+    },
+    "0428parts": {
+      "url": "https://universe.roboflow.com/new-workspace-jdteu/0428parts",
+      "catalog_versions": 1,
+      "author": "new-workspace-jdteu",
+      "license": "CC BY 4.0",
+      "version": 1,
+      "attribution": "Credit author, link project and https://creativecommons.org/licenses/by/4.0/ and indicate filtering, grouping, crops and relabeling.",
+      "status": "available",
+      "sha256": "1a6fc111998e44d237f6a5796c6fb06b31c0ab3e98e0eb702decc0533fbd8ab3",
+      "counts": {},
+      "source_labels": {
+        "spring": 2704,
+        "bearing": 1942,
+        "flange": 1241,
+        "retaining_ring": 243,
+        "gear": 1912,
+        "bolt": 2489,
+        "nut": 3164,
+        "-1": 28,
+        "washer": 32
+      },
+      "archive_bytes": 81290837,
+      "images": 3665,
+      "boxes": 13755,
+      "readme_images": 3711,
+      "export_resolution": 416,
+      "augmented": false
+    }
+  },
+  "synthetic_components": 3212,
+  "synthetic_views": 25696,
+  "original_counts": {
+    "bearing": 351,
+    "bracket": 519,
+    "flange": 448,
+    "plate_with_holes": 506,
+    "spur_gear": 520,
+    "stepped_shaft": 540,
+    "unknown": 328
+  },
+  "retained_counts": {
+    "bearing": 351,
+    "unknown": 1893,
+    "flange": 448,
+    "spur_gear": 520
+  },
+  "splits": {
+    "train": {
+      "synthetic": {
+        "bearing": 320,
+        "unknown": 1768,
+        "flange": 419,
+        "spur_gear": 490
+      },
+      "views": 23976,
+      "real_objects": {
+        "bearing": 1188,
+        "unknown": 1901,
+        "flange": 549,
+        "spur_gear": 97
+      },
+      "real_groups": 2564
+    },
+    "validation": {
+      "synthetic": {
+        "bearing": 17,
+        "unknown": 58,
+        "flange": 13,
+        "spur_gear": 15
+      },
+      "views": 824,
+      "real_objects": {
+        "spur_gear": 9,
+        "bearing": 26,
+        "unknown": 27,
+        "flange": 15
+      },
+      "real_groups": 316
+    },
+    "test": {
+      "synthetic": {
+        "bearing": 14,
+        "unknown": 67,
+        "flange": 16,
+        "spur_gear": 15
+      },
+      "views": 896,
+      "real_objects": {
+        "bearing": 22,
+        "flange": 18,
+        "unknown": 28,
+        "spur_gear": 7
+      },
+      "real_groups": 328
+    }
+  },
+  "real": {
+    "photos": {
+      "spur_gear": 112,
+      "flange": 367,
+      "bearing": 588,
+      "unknown": 500
+    },
+    "accepted": 3887,
+    "verified": 250,
+    "ambiguous": 5924,
+    "unique_images": 1542,
+    "verified_images": {
+      "spur_gear": 112,
+      "flange": 34,
+      "bearing": 48,
+      "unknown": 55
+    },
+    "verified_objects": {
+      "spur_gear": 113,
+      "bearing": 48,
+      "flange": 34,
+      "unknown": 55
+    },
+    "provisional_train": 3637,
+    "pending_review": 16203,
+    "rejected": 674,
+    "duplicates": {
+      "exact": 197,
+      "near": 5197,
+      "duplicate_objects": 20677,
+      "duplicate_annotations": 0,
+      "cross_archive": 3665,
+      "reviewed_near": 78,
+      "filtered_objects": 674
+    },
+    "frozen": true,
+    "verified_unique_images": 249,
+    "active_images_by_split": {
+      "train": 1391,
+      "validation": 77,
+      "test": 74
+    },
+    "review_method": "Visual crop screening with selected full-frame checks. Provisional source images may include non-photographic material.",
+    "invalid_boxes": 0,
+    "corrupt_annotated_images": 0
+  },
+  "storage": {
+    "logical_bytes": 1580108849,
+    "allocation_upper_bytes": 1876180992,
+    "files": 118129,
+    "cluster_bytes": 4096
+  },
+  "peak_allocation_bound": 1890009088,
+  "limit": 8000000000,
+  "baseline": {
+    "phase2b-lite": {
+      "checkpoint_sha256": "9d99988c7a08132fda2544b68252ab5a3ede9c9fda2bbcabd559d7584cc369eb",
+      "threshold": 0.95,
+      "scores": {
+        "synthetic": {
+          "n": 112,
+          "correct": 108,
+          "accuracy": 0.9642857142857143,
+          "recall": {
+            "bearing": 1.0,
+            "unknown": 0.9701492537313433,
+            "flange": 1.0,
+            "spur_gear": 0.8666666666666667
+          }
+        },
+        "real": {
+          "n": 75,
+          "correct": 44,
+          "accuracy": 0.5866666666666667,
+          "recall": {
+            "bearing": 1.0,
+            "flange": 0.0,
+            "unknown": 0.6785714285714286,
+            "spur_gear": 0.42857142857142855
+          }
+        }
+      }
+    },
+    "phase4b-hybrid": {
+      "checkpoint_sha256": "293d6b660c2997acb92b2bda8fe731dd1ebf6d0acce50cf9d38b0a8c84250e9e",
+      "threshold": 0.6,
+      "scores": {
+        "synthetic": {
+          "n": 112,
+          "correct": 110,
+          "accuracy": 0.9821428571428571,
+          "recall": {
+            "bearing": 1.0,
+            "unknown": 1.0,
+            "flange": 1.0,
+            "spur_gear": 0.8666666666666667
+          }
+        },
+        "real": {
+          "n": 75,
+          "correct": 43,
+          "accuracy": 0.5733333333333334,
+          "recall": {
+            "bearing": 0.9090909090909091,
+            "flange": 0.0,
+            "unknown": 0.7142857142857143,
+            "spur_gear": 0.42857142857142855
+          }
+        }
+      }
+    }
+  },
+  "validation": {
+    "focused_passed": 17,
+    "focused_failed": 0,
+    "validate_only": "passed",
+    "cross_split_collisions": 0,
+    "keys_checked": [
+      "group",
+      "member",
+      "pixel_hash",
+      "id"
+    ]
+  },
+  "release_sha256": {
+    "duplicates.json": "a0914747b961794d3fae81461505e3a6e6df8698397f8b7f078cdae5b0ab9750",
+    "reviews.json": "c0e28d9f40382b51b1878feafcc157c2d6814e607f3b42d2d6826e6ca3ae9658",
+    "real-test.jsonl": "02ac9f13b2517d3629c01764649761fe169c5ba93140724a17f5b2a3b6ee7ffc",
+    "real-train.jsonl": "e6e0b15edc1a418f932a3ff1b6af01d367e9c8df9aa2f7f68609234596caca19",
+    "real-validation.jsonl": "977a0419132c03318fb5a19b36e3007c337f9300599b4aa3738673cfcca825cc",
+    "review.jsonl": "094d43dcd3f7603046f935b15505c8e8ecdf7bbbdff7918258b8946c52007ab6",
+    "synthetic-test.jsonl": "8ba6bbf2984901a96a1a21ad2953910e3c50d48ca87c7a0b3a74d1849fe070d6",
+    "synthetic-train.jsonl": "c5a5aad085e8c39de82abb1803cd1921c0d38d196379cf0fa2d198f03c558d57",
+    "synthetic-validation.jsonl": "bc6c88809894d869c32f203a8e1119a1472d91af569d44e5ac0ffed040cea1fa"
+  }
+}

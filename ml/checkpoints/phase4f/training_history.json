@@ -1,0 +1,6246 @@
+[
+  {
+    "epoch": 1,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 2.9325668518144914,
+      "loss_components": {
+        "category": 0.7262009707922789,
+        "engineering": 1.7947453122675623,
+        "object": 0.41162056875465025
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.5051546096801758,
+        "macro_f1": 0.492542028427124,
+        "recall": {
+          "spur_gear": 0.8092783689498901,
+          "flange": 0.48969072103500366,
+          "bearing": 0.4536082446575165,
+          "unknown": 0.2680412232875824
+        },
+        "confusion": [
+          [
+            157,
+            12,
+            15,
+            10
+          ],
+          [
+            57,
+            95,
+            28,
+            14
+          ],
+          [
+            65,
+            13,
+            88,
+            28
+          ],
+          [
+            88,
+            14,
+            40,
+            52
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.7203608155250549,
+        "macro_f1": 0.7205658555030823,
+        "recall": {
+          "spur_gear": 0.7989690899848938,
+          "flange": 0.6546391844749451,
+          "bearing": 0.7216494679450989,
+          "unknown": 0.7061855792999268
+        },
+        "confusion": [
+          [
+            155,
+            24,
+            0,
+            15
+          ],
+          [
+            38,
+            127,
+            21,
+            8
+          ],
+          [
+            16,
+            9,
+            140,
+            29
+          ],
+          [
+            24,
+            23,
+            10,
+            137
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028416990371152456,
+        "count_accuracy": 0.504149377593361,
+        "object_iou": 0.7729368887400043,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1363,
+          "ratios": 3066,
+          "counts": 482,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 2.581880155110153,
+      "loss_components": {
+        "category": 0.6629418242520153,
+        "engineering": 1.5362805512216355,
+        "object": 0.3826577796365021
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.7142857313156128,
+        "macro_f1": 0.6989622116088867,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 0.8666666746139526,
+          "bearing": 0.9615384340286255,
+          "unknown": 0.3333333432674408
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            13,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            25,
+            0
+          ],
+          [
+            12,
+            0,
+            6,
+            9
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9526699185371399,
+        "macro_f1": 0.9451513886451721,
+        "recall": {
+          "spur_gear": 0.9916666746139526,
+          "flange": 0.9230769276618958,
+          "bearing": 0.9852941036224365,
+          "unknown": 0.9396551847457886
+        },
+        "confusion": [
+          [
+            119,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            96,
+            4,
+            4
+          ],
+          [
+            1,
+            0,
+            134,
+            1
+          ],
+          [
+            4,
+            12,
+            12,
+            436
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.021446431771500296,
+        "count_accuracy": 0.39267015706806285,
+        "object_iou": 0.82807447248035,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/spur_gear": 194,
+        "real/flange": 194,
+        "synthetic/bearing": 194,
+        "synthetic/unknown": 194,
+        "synthetic/flange": 194,
+        "real/unknown": 194,
+        "real/bearing": 194,
+        "synthetic/spur_gear": 194
+      }
+    },
+    "duration_s": 96.20299999999997,
+    "peak_cuda": {
+      "allocated_mib": 954.16650390625,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 1,
+    "early_stopping_counter": 0,
+    "best_checkpoint": true
+  },
+  {
+    "epoch": 2,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 2.254705380230903,
+      "loss_components": {
+        "category": 0.3384265891593142,
+        "engineering": 1.5837119874061178,
+        "object": 0.33256680366547114
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.7203608155250549,
+        "macro_f1": 0.7164612412452698,
+        "recall": {
+          "spur_gear": 0.9484536051750183,
+          "flange": 0.7371134161949158,
+          "bearing": 0.6804123520851135,
+          "unknown": 0.5154638886451721
+        },
+        "confusion": [
+          [
+            184,
+            3,
+            2,
+            5
+          ],
+          [
+            18,
+            143,
+            21,
+            12
+          ],
+          [
+            41,
+            6,
+            132,
+            15
+          ],
+          [
+            54,
+            4,
+            36,
+            100
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9574742317199707,
+        "macro_f1": 0.9573830962181091,
+        "recall": {
+          "spur_gear": 0.9742268323898315,
+          "flange": 0.9226804375648499,
+          "bearing": 0.9896907210350037,
+          "unknown": 0.9432989954948425
+        },
+        "confusion": [
+          [
+            189,
+            0,
+            0,
+            5
+          ],
+          [
+            1,
+            179,
+            8,
+            6
+          ],
+          [
+            1,
+            0,
+            192,
+            1
+          ],
+          [
+            2,
+            5,
+            4,
+            183
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.02941525378382675,
+        "count_accuracy": 0.5212121212121212,
+        "object_iou": 0.8129476410339993,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1369,
+          "ratios": 3152,
+          "counts": 495,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 2.1527062802409365,
+      "loss_components": {
+        "category": 0.36727264540044635,
+        "engineering": 1.399366275469462,
+        "object": 0.3860673593710283
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.8051947951316833,
+        "macro_f1": 0.795051634311676,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 0.9333333373069763,
+          "bearing": 1.0,
+          "unknown": 0.5185185074806213
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            14,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            7,
+            0,
+            6,
+            14
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9599514603614807,
+        "macro_f1": 0.9547624588012695,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.942307710647583,
+          "bearing": 0.9852941036224365,
+          "unknown": 0.9461206793785095
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            98,
+            2,
+            4
+          ],
+          [
+            0,
+            1,
+            134,
+            1
+          ],
+          [
+            1,
+            11,
+            13,
+            439
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.02016871825754446,
+        "count_accuracy": 0.39267015706806285,
+        "object_iou": 0.8483664605352613,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "synthetic/unknown": 194,
+        "synthetic/flange": 194,
+        "real/spur_gear": 194,
+        "real/bearing": 194,
+        "real/unknown": 194,
+        "real/flange": 194,
+        "synthetic/bearing": 194,
+        "synthetic/spur_gear": 194
+      }
+    },
+    "duration_s": 62.09400000000005,
+    "peak_cuda": {
+      "allocated_mib": 989.96826171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 2,
+    "early_stopping_counter": 0,
+    "best_checkpoint": true
+  },
+  {
+    "epoch": 3,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 2.122985509385772,
+      "loss_components": {
+        "category": 0.2271904774279017,
+        "engineering": 1.578308738793704,
+        "object": 0.31748629316416654
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.7757731676101685,
+        "macro_f1": 0.7728785276412964,
+        "recall": {
+          "spur_gear": 0.9587628841400146,
+          "flange": 0.8041236996650696,
+          "bearing": 0.6340206265449524,
+          "unknown": 0.7061855792999268
+        },
+        "confusion": [
+          [
+            186,
+            0,
+            3,
+            5
+          ],
+          [
+            13,
+            156,
+            18,
+            7
+          ],
+          [
+            33,
+            13,
+            123,
+            25
+          ],
+          [
+            30,
+            5,
+            22,
+            137
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.967783510684967,
+        "macro_f1": 0.967881441116333,
+        "recall": {
+          "spur_gear": 0.9742268323898315,
+          "flange": 0.9587628841400146,
+          "bearing": 0.9845361113548279,
+          "unknown": 0.9536082744598389
+        },
+        "confusion": [
+          [
+            189,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            186,
+            6,
+            2
+          ],
+          [
+            0,
+            2,
+            191,
+            1
+          ],
+          [
+            1,
+            1,
+            7,
+            185
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.0295707365258019,
+        "count_accuracy": 0.5162689804772235,
+        "object_iou": 0.8225649718668863,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1375,
+          "ratios": 3051,
+          "counts": 461,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.8713873361930964,
+      "loss_components": {
+        "category": 0.20599829323680763,
+        "engineering": 1.3412673632303873,
+        "object": 0.32412167972590133
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9350649118423462,
+        "macro_f1": 0.9207732081413269,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.8518518805503845
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            23
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9745145440101624,
+        "macro_f1": 0.9693697094917297,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9519230723381042,
+          "bearing": 0.9852941036224365,
+          "unknown": 0.9698275923728943
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            99,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            134,
+            1
+          ],
+          [
+            0,
+            9,
+            5,
+            450
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.019515671223971746,
+        "count_accuracy": 0.3769633507853403,
+        "object_iou": 0.8673390666643779,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/bearing": 194,
+        "synthetic/bearing": 194,
+        "synthetic/flange": 194,
+        "synthetic/spur_gear": 194,
+        "real/spur_gear": 194,
+        "real/unknown": 194,
+        "synthetic/unknown": 194,
+        "real/flange": 194
+      }
+    },
+    "duration_s": 64.59400000000005,
+    "peak_cuda": {
+      "allocated_mib": 955.10400390625,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 3,
+    "early_stopping_counter": 0,
+    "best_checkpoint": true
+  },
+  {
+    "epoch": 4,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.9478173218635293,
+      "loss_components": {
+        "category": 0.17879792341251963,
+        "engineering": 1.4966070147109605,
+        "object": 0.2724123837400491
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.8157216310501099,
+        "macro_f1": 0.8140977621078491,
+        "recall": {
+          "spur_gear": 0.9484536051750183,
+          "flange": 0.8195876479148865,
+          "bearing": 0.6907216310501099,
+          "unknown": 0.8041236996650696
+        },
+        "confusion": [
+          [
+            184,
+            1,
+            3,
+            6
+          ],
+          [
+            5,
+            159,
+            22,
+            8
+          ],
+          [
+            27,
+            10,
+            134,
+            23
+          ],
+          [
+            20,
+            4,
+            14,
+            156
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.969072163105011,
+        "macro_f1": 0.96919846534729,
+        "recall": {
+          "spur_gear": 0.969072163105011,
+          "flange": 0.9742268323898315,
+          "bearing": 0.969072163105011,
+          "unknown": 0.9639175534248352
+        },
+        "confusion": [
+          [
+            188,
+            1,
+            0,
+            5
+          ],
+          [
+            0,
+            189,
+            3,
+            2
+          ],
+          [
+            0,
+            1,
+            188,
+            5
+          ],
+          [
+            0,
+            2,
+            5,
+            187
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.02852532108624776,
+        "count_accuracy": 0.4989429175475687,
+        "object_iou": 0.8569351102119869,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1371,
+          "ratios": 3075,
+          "counts": 473,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.7933021511806677,
+      "loss_components": {
+        "category": 0.15653526321566197,
+        "engineering": 1.308360723654429,
+        "object": 0.32840616431057656
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9350649118423462,
+        "macro_f1": 0.926757276058197,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.8518518805503845
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            23
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9781553149223328,
+        "macro_f1": 0.9755083322525024,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9711538553237915,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9698275923728943
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            101,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            135,
+            1
+          ],
+          [
+            0,
+            7,
+            7,
+            450
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.01847996233164989,
+        "count_accuracy": 0.387434554973822,
+        "object_iou": 0.8582137386004131,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/flange": 194,
+        "synthetic/unknown": 194,
+        "real/bearing": 194,
+        "synthetic/bearing": 194,
+        "real/unknown": 194,
+        "synthetic/flange": 194,
+        "real/spur_gear": 194,
+        "synthetic/spur_gear": 194
+      }
+    },
+    "duration_s": 58.266000000000076,
+    "peak_cuda": {
+      "allocated_mib": 989.96826171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 4,
+    "early_stopping_counter": 0,
+    "best_checkpoint": true
+  },
+  {
+    "epoch": 5,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.898796017467046,
+      "loss_components": {
+        "category": 0.14834295599193303,
+        "engineering": 1.4684193810748891,
+        "object": 0.2820336804002238
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.8492268323898315,
+        "macro_f1": 0.848595380783081,
+        "recall": {
+          "spur_gear": 0.9484536051750183,
+          "flange": 0.8350515365600586,
+          "bearing": 0.7783505320549011,
+          "unknown": 0.8350515365600586
+        },
+        "confusion": [
+          [
+            184,
+            1,
+            7,
+            2
+          ],
+          [
+            11,
+            162,
+            13,
+            8
+          ],
+          [
+            14,
+            9,
+            151,
+            20
+          ],
+          [
+            14,
+            4,
+            14,
+            162
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9768041372299194,
+        "macro_f1": 0.9768303632736206,
+        "recall": {
+          "spur_gear": 0.9793814420700073,
+          "flange": 0.969072163105011,
+          "bearing": 0.9845361113548279,
+          "unknown": 0.9742268323898315
+        },
+        "confusion": [
+          [
+            190,
+            3,
+            0,
+            1
+          ],
+          [
+            2,
+            188,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            191,
+            2
+          ],
+          [
+            0,
+            4,
+            1,
+            189
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.029085718669897488,
+        "count_accuracy": 0.5230460921843687,
+        "object_iou": 0.8520419138045245,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1359,
+          "ratios": 3112,
+          "counts": 499,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.837533724823733,
+      "loss_components": {
+        "category": 0.16224174330488558,
+        "engineering": 1.3578515436914231,
+        "object": 0.3174404378274242
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9350649118423462,
+        "macro_f1": 0.9234156012535095,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 0.9333333373069763,
+          "bearing": 1.0,
+          "unknown": 0.8888888955116272
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            14,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            24
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9720873832702637,
+        "macro_f1": 0.9681112170219421,
+        "recall": {
+          "spur_gear": 0.9750000238418579,
+          "flange": 0.9711538553237915,
+          "bearing": 0.9852941036224365,
+          "unknown": 0.9676724076271057
+        },
+        "confusion": [
+          [
+            117,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            101,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            134,
+            1
+          ],
+          [
+            0,
+            8,
+            7,
+            449
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.017831759265794042,
+        "count_accuracy": 0.3769633507853403,
+        "object_iou": 0.8639673974778918,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "synthetic/spur_gear": 194,
+        "real/unknown": 194,
+        "real/bearing": 194,
+        "real/flange": 194,
+        "synthetic/flange": 194,
+        "synthetic/bearing": 194,
+        "synthetic/unknown": 194,
+        "real/spur_gear": 194
+      }
+    },
+    "duration_s": 59.827999999999975,
+    "peak_cuda": {
+      "allocated_mib": 955.10400390625,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 4,
+    "early_stopping_counter": 1,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 6,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.902276955963948,
+      "loss_components": {
+        "category": 0.1370430314078082,
+        "engineering": 1.4720742651277392,
+        "object": 0.2931596594284008
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.8402062058448792,
+        "macro_f1": 0.8394073247909546,
+        "recall": {
+          "spur_gear": 0.9639175534248352,
+          "flange": 0.8350515365600586,
+          "bearing": 0.7783505320549011,
+          "unknown": 0.7835051417350769
+        },
+        "confusion": [
+          [
+            187,
+            1,
+            2,
+            4
+          ],
+          [
+            11,
+            162,
+            11,
+            10
+          ],
+          [
+            19,
+            7,
+            151,
+            17
+          ],
+          [
+            19,
+            4,
+            19,
+            152
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9793814420700073,
+        "macro_f1": 0.9794390797615051,
+        "recall": {
+          "spur_gear": 0.9896907210350037,
+          "flange": 0.969072163105011,
+          "bearing": 0.9742268323898315,
+          "unknown": 0.9845361113548279
+        },
+        "confusion": [
+          [
+            192,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            188,
+            1,
+            5
+          ],
+          [
+            0,
+            2,
+            189,
+            3
+          ],
+          [
+            0,
+            2,
+            1,
+            191
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028580972862555388,
+        "count_accuracy": 0.5238095238095238,
+        "object_iou": 0.8394560697152442,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1352,
+          "ratios": 3021,
+          "counts": 483,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.7717097139096867,
+      "loss_components": {
+        "category": 0.1479331878707491,
+        "engineering": 1.312606496943368,
+        "object": 0.3111700290955696
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.948051929473877,
+        "macro_f1": 0.9307692050933838,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.8888888955116272
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            24
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9733009934425354,
+        "macro_f1": 0.9690757989883423,
+        "recall": {
+          "spur_gear": 0.9916666746139526,
+          "flange": 0.9615384340286255,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9655172228813171
+        },
+        "confusion": [
+          [
+            119,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            100,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            135,
+            1
+          ],
+          [
+            0,
+            10,
+            6,
+            448
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.018092126911536752,
+        "count_accuracy": 0.4031413612565445,
+        "object_iou": 0.8665516111585829,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "synthetic/unknown": 194,
+        "synthetic/flange": 194,
+        "real/bearing": 194,
+        "real/flange": 194,
+        "synthetic/spur_gear": 194,
+        "real/unknown": 194,
+        "synthetic/bearing": 194,
+        "real/spur_gear": 194
+      }
+    },
+    "duration_s": 57.797000000000025,
+    "peak_cuda": {
+      "allocated_mib": 955.65087890625,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 6,
+    "early_stopping_counter": 0,
+    "best_checkpoint": true
+  },
+  {
+    "epoch": 7,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.7870865539670808,
+      "loss_components": {
+        "category": 0.11753375551269687,
+        "engineering": 1.403920244719974,
+        "object": 0.26563255373440997
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.8634020686149597,
+        "macro_f1": 0.8622698783874512,
+        "recall": {
+          "spur_gear": 0.9742268323898315,
+          "flange": 0.8865979313850403,
+          "bearing": 0.7680412530899048,
+          "unknown": 0.8247422575950623
+        },
+        "confusion": [
+          [
+            189,
+            0,
+            3,
+            2
+          ],
+          [
+            4,
+            172,
+            6,
+            12
+          ],
+          [
+            15,
+            8,
+            149,
+            22
+          ],
+          [
+            16,
+            4,
+            14,
+            160
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9806700944900513,
+        "macro_f1": 0.9806894063949585,
+        "recall": {
+          "spur_gear": 0.9742268323898315,
+          "flange": 0.9845361113548279,
+          "bearing": 0.9896907210350037,
+          "unknown": 0.9742268323898315
+        },
+        "confusion": [
+          [
+            189,
+            1,
+            0,
+            4
+          ],
+          [
+            0,
+            191,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            192,
+            2
+          ],
+          [
+            1,
+            3,
+            1,
+            189
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.029045586302934377,
+        "count_accuracy": 0.5278350515463918,
+        "object_iou": 0.8523870427737531,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1349,
+          "ratios": 3088,
+          "counts": 485,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.7768493574423003,
+      "loss_components": {
+        "category": 0.16323825634280004,
+        "engineering": 1.2321845531463622,
+        "object": 0.381426547953138
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.948051929473877,
+        "macro_f1": 0.9365785717964172,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.8888888955116272
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            24
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9623786211013794,
+        "macro_f1": 0.9562448859214783,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9519230723381042,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9461206793785095
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            99,
+            3,
+            2
+          ],
+          [
+            0,
+            1,
+            135,
+            0
+          ],
+          [
+            0,
+            15,
+            10,
+            439
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.018616807268258373,
+        "count_accuracy": 0.4083769633507853,
+        "object_iou": 0.8707604514227973,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/bearing": 194,
+        "real/flange": 194,
+        "real/spur_gear": 194,
+        "synthetic/bearing": 194,
+        "synthetic/flange": 194,
+        "real/unknown": 194,
+        "synthetic/spur_gear": 194,
+        "synthetic/unknown": 194
+      }
+    },
+    "duration_s": 59.922000000000025,
+    "peak_cuda": {
+      "allocated_mib": 955.10400390625,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 7,
+    "early_stopping_counter": 0,
+    "best_checkpoint": true
+  },
+  {
+    "epoch": 8,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.8082752799627415,
+      "loss_components": {
+        "category": 0.12433090365789447,
+        "engineering": 1.3940510514265894,
+        "object": 0.2898933248782577
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.8634020686149597,
+        "macro_f1": 0.8626134991645813,
+        "recall": {
+          "spur_gear": 0.9793814420700073,
+          "flange": 0.8505154848098755,
+          "bearing": 0.8144329786300659,
+          "unknown": 0.8092783689498901
+        },
+        "confusion": [
+          [
+            190,
+            2,
+            1,
+            1
+          ],
+          [
+            12,
+            165,
+            13,
+            4
+          ],
+          [
+            12,
+            7,
+            158,
+            17
+          ],
+          [
+            16,
+            3,
+            18,
+            157
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9716494679450989,
+        "macro_f1": 0.9716950058937073,
+        "recall": {
+          "spur_gear": 0.9793814420700073,
+          "flange": 0.9639175534248352,
+          "bearing": 0.9845361113548279,
+          "unknown": 0.9587628841400146
+        },
+        "confusion": [
+          [
+            190,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            187,
+            5,
+            2
+          ],
+          [
+            0,
+            2,
+            191,
+            1
+          ],
+          [
+            0,
+            7,
+            1,
+            186
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.027979707968277884,
+        "count_accuracy": 0.5189873417721519,
+        "object_iou": 0.8513500311530333,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1366,
+          "ratios": 3059,
+          "counts": 474,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.7933158900799515,
+      "loss_components": {
+        "category": 0.1154071532156769,
+        "engineering": 1.2792950173219044,
+        "object": 0.39861371954237024
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.948051929473877,
+        "macro_f1": 0.9365785717964172,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.8888888955116272
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            24
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9720873832702637,
+        "macro_f1": 0.9684270024299622,
+        "recall": {
+          "spur_gear": 0.9916666746139526,
+          "flange": 0.9615384340286255,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9633620977401733
+        },
+        "confusion": [
+          [
+            119,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            100,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            135,
+            1
+          ],
+          [
+            0,
+            8,
+            9,
+            447
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.019667011778371934,
+        "count_accuracy": 0.42408376963350786,
+        "object_iou": 0.8533689790301853,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/flange": 194,
+        "real/spur_gear": 194,
+        "synthetic/bearing": 194,
+        "real/unknown": 194,
+        "real/bearing": 194,
+        "synthetic/unknown": 194,
+        "synthetic/flange": 194,
+        "synthetic/spur_gear": 194
+      }
+    },
+    "duration_s": 57.608999999999924,
+    "peak_cuda": {
+      "allocated_mib": 989.96826171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 7,
+    "early_stopping_counter": 1,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 9,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.7943563638341071,
+      "loss_components": {
+        "category": 0.09733288116349849,
+        "engineering": 1.400968605710059,
+        "object": 0.2960548769605495
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.8891752362251282,
+        "macro_f1": 0.8889356851577759,
+        "recall": {
+          "spur_gear": 0.9639175534248352,
+          "flange": 0.8969072103500366,
+          "bearing": 0.8505154848098755,
+          "unknown": 0.8453608155250549
+        },
+        "confusion": [
+          [
+            187,
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            174,
+            13,
+            6
+          ],
+          [
+            11,
+            8,
+            165,
+            10
+          ],
+          [
+            16,
+            0,
+            14,
+            164
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9845361113548279,
+        "macro_f1": 0.9845490455627441,
+        "recall": {
+          "spur_gear": 0.9845361113548279,
+          "flange": 0.9845361113548279,
+          "bearing": 0.9793814420700073,
+          "unknown": 0.9896907210350037
+        },
+        "confusion": [
+          [
+            191,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            191,
+            0,
+            3
+          ],
+          [
+            1,
+            1,
+            190,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            192
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028493990372963154,
+        "count_accuracy": 0.5609243697478992,
+        "object_iou": 0.8534940804300439,
+        "target_counts": {
+          "category": 1552,
+          "object": 1352,
+          "engineering": 582,
+          "ratios": 3080,
+          "counts": 476,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.8201778005440805,
+      "loss_components": {
+        "category": 0.1494260508480268,
+        "engineering": 1.263404749499427,
+        "object": 0.40734700019662684
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.948051929473877,
+        "macro_f1": 0.9365785717964172,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.8888888955116272
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            24
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9648058414459229,
+        "macro_f1": 0.9596869945526123,
+        "recall": {
+          "spur_gear": 0.9833333492279053,
+          "flange": 0.9615384340286255,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9525862336158752
+        },
+        "confusion": [
+          [
+            118,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            100,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            135,
+            0
+          ],
+          [
+            0,
+            12,
+            10,
+            442
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.019080165643478274,
+        "count_accuracy": 0.39267015706806285,
+        "object_iou": 0.8527747246954176,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/bearing": 194,
+        "real/flange": 194,
+        "real/unknown": 194,
+        "synthetic/unknown": 194,
+        "synthetic/bearing": 194,
+        "synthetic/flange": 194,
+        "synthetic/spur_gear": 194,
+        "real/spur_gear": 194
+      }
+    },
+    "duration_s": 56.75,
+    "peak_cuda": {
+      "allocated_mib": 989.56201171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 7,
+    "early_stopping_counter": 2,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 10,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.7780995080764697,
+      "loss_components": {
+        "category": 0.09373152798243328,
+        "engineering": 1.409151864471714,
+        "object": 0.27521611562232234
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.8891752362251282,
+        "macro_f1": 0.8884784579277039,
+        "recall": {
+          "spur_gear": 0.969072163105011,
+          "flange": 0.9020618796348572,
+          "bearing": 0.8402062058448792,
+          "unknown": 0.8453608155250549
+        },
+        "confusion": [
+          [
+            188,
+            1,
+            3,
+            2
+          ],
+          [
+            5,
+            175,
+            11,
+            3
+          ],
+          [
+            6,
+            12,
+            163,
+            13
+          ],
+          [
+            13,
+            6,
+            11,
+            164
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9832473993301392,
+        "macro_f1": 0.9832636117935181,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9742268323898315,
+          "bearing": 0.9845361113548279,
+          "unknown": 0.9793814420700073
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            189,
+            4,
+            1
+          ],
+          [
+            0,
+            2,
+            191,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            190
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028681926400234033,
+        "count_accuracy": 0.5247933884297521,
+        "object_iou": 0.8550591377663039,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1372,
+          "ratios": 3079,
+          "counts": 484,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.6365496833882436,
+      "loss_components": {
+        "category": 0.12984529165313327,
+        "engineering": 1.2199696289168465,
+        "object": 0.28673476281826393
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9610389471054077,
+        "macro_f1": 0.9533542394638062,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.9259259104728699
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            25
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9648058414459229,
+        "macro_f1": 0.9602324366569519,
+        "recall": {
+          "spur_gear": 0.9833333492279053,
+          "flange": 0.9711538553237915,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9504310488700867
+        },
+        "confusion": [
+          [
+            118,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            101,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            135,
+            0
+          ],
+          [
+            0,
+            14,
+            9,
+            441
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.018109789374790932,
+        "count_accuracy": 0.38219895287958117,
+        "object_iou": 0.8765985647837321,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "synthetic/spur_gear": 194,
+        "synthetic/flange": 194,
+        "real/spur_gear": 194,
+        "synthetic/unknown": 194,
+        "real/bearing": 194,
+        "synthetic/bearing": 194,
+        "real/flange": 194,
+        "real/unknown": 194
+      }
+    },
+    "duration_s": 56.672000000000025,
+    "peak_cuda": {
+      "allocated_mib": 1023.4404296875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 10,
+    "early_stopping_counter": 0,
+    "best_checkpoint": true
+  },
+  {
+    "epoch": 11,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.711871131188643,
+      "loss_components": {
+        "category": 0.08133769449513867,
+        "engineering": 1.3587190215427851,
+        "object": 0.271814415150719
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9123711585998535,
+        "macro_f1": 0.911838173866272,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9020618796348572,
+          "bearing": 0.8608247637748718,
+          "unknown": 0.8917526006698608
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            1,
+            0
+          ],
+          [
+            5,
+            175,
+            11,
+            3
+          ],
+          [
+            7,
+            8,
+            167,
+            12
+          ],
+          [
+            10,
+            2,
+            9,
+            173
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9871134161949158,
+        "macro_f1": 0.9871261119842529,
+        "recall": {
+          "spur_gear": 0.9896907210350037,
+          "flange": 0.9948453903198242,
+          "bearing": 0.9845361113548279,
+          "unknown": 0.9793814420700073
+        },
+        "confusion": [
+          [
+            192,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            193,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            191,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            190
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028706779006689807,
+        "count_accuracy": 0.540948275862069,
+        "object_iou": 0.8615659525509143,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1363,
+          "ratios": 3042,
+          "counts": 464,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.9941278890971745,
+      "loss_components": {
+        "category": 0.13915683067384094,
+        "engineering": 1.3359219564331903,
+        "object": 0.5190491019901433
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9610389471054077,
+        "macro_f1": 0.9533542394638062,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.9259259104728699
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            25
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9672330021858215,
+        "macro_f1": 0.9616038799285889,
+        "recall": {
+          "spur_gear": 0.9833333492279053,
+          "flange": 0.9711538553237915,
+          "bearing": 0.9779411554336548,
+          "unknown": 0.9590517282485962
+        },
+        "confusion": [
+          [
+            118,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            101,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            133,
+            0
+          ],
+          [
+            0,
+            10,
+            9,
+            445
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.019872772434312572,
+        "count_accuracy": 0.4083769633507853,
+        "object_iou": 0.8389692346254984,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/flange": 194,
+        "real/bearing": 194,
+        "synthetic/unknown": 194,
+        "synthetic/bearing": 194,
+        "real/unknown": 194,
+        "real/spur_gear": 194,
+        "synthetic/flange": 194,
+        "synthetic/spur_gear": 194
+      }
+    },
+    "duration_s": 56.51499999999987,
+    "peak_cuda": {
+      "allocated_mib": 987.68701171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 10,
+    "early_stopping_counter": 1,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 12,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.6797804339642577,
+      "loss_components": {
+        "category": 0.08819099327251699,
+        "engineering": 1.3319390422290134,
+        "object": 0.25965039846272736
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.907216489315033,
+        "macro_f1": 0.9068527817726135,
+        "recall": {
+          "spur_gear": 0.9793814420700073,
+          "flange": 0.8865979313850403,
+          "bearing": 0.8556700944900513,
+          "unknown": 0.907216489315033
+        },
+        "confusion": [
+          [
+            190,
+            1,
+            3,
+            0
+          ],
+          [
+            4,
+            172,
+            14,
+            4
+          ],
+          [
+            10,
+            9,
+            166,
+            9
+          ],
+          [
+            8,
+            2,
+            8,
+            176
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9896907210350037,
+        "macro_f1": 0.9897039532661438,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9845361113548279,
+          "bearing": 0.9896907210350037,
+          "unknown": 0.9896907210350037
+        },
+        "confusion": [
+          [
+            193,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            191,
+            3,
+            0
+          ],
+          [
+            0,
+            1,
+            192,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            192
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028806583766695093,
+        "count_accuracy": 0.5454545454545454,
+        "object_iou": 0.8708584032107874,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1367,
+          "ratios": 3121,
+          "counts": 473,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.6836130521136015,
+      "loss_components": {
+        "category": 0.1338534344454915,
+        "engineering": 1.2467928674485949,
+        "object": 0.302966750219515
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.948051929473877,
+        "macro_f1": 0.9334088563919067,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 0.9615384340286255,
+          "unknown": 0.9259259104728699
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            25,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            25
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9648058414459229,
+        "macro_f1": 0.9588662385940552,
+        "recall": {
+          "spur_gear": 0.9833333492279053,
+          "flange": 0.9711538553237915,
+          "bearing": 0.970588207244873,
+          "unknown": 0.9568965435028076
+        },
+        "confusion": [
+          [
+            118,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            101,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            132,
+            1
+          ],
+          [
+            0,
+            12,
+            8,
+            444
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.01909636724285963,
+        "count_accuracy": 0.39790575916230364,
+        "object_iou": 0.87463864352968,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "synthetic/flange": 194,
+        "real/unknown": 194,
+        "real/spur_gear": 194,
+        "real/bearing": 194,
+        "real/flange": 194,
+        "synthetic/unknown": 194,
+        "synthetic/bearing": 194,
+        "synthetic/spur_gear": 194
+      }
+    },
+    "duration_s": 56.766000000000076,
+    "peak_cuda": {
+      "allocated_mib": 989.96826171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 10,
+    "early_stopping_counter": 2,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 13,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.6858636223829762,
+      "loss_components": {
+        "category": 0.0800026815298215,
+        "engineering": 1.3407907659040694,
+        "object": 0.26507017494908525
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9226804375648499,
+        "macro_f1": 0.9223358035087585,
+        "recall": {
+          "spur_gear": 0.9793814420700073,
+          "flange": 0.9329897165298462,
+          "bearing": 0.8659793734550476,
+          "unknown": 0.9123711585998535
+        },
+        "confusion": [
+          [
+            190,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            181,
+            8,
+            3
+          ],
+          [
+            10,
+            9,
+            168,
+            7
+          ],
+          [
+            7,
+            2,
+            8,
+            177
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9832473993301392,
+        "macro_f1": 0.9832372069358826,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9845361113548279,
+          "bearing": 0.9845361113548279,
+          "unknown": 0.969072163105011
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            191,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            191,
+            3
+          ],
+          [
+            0,
+            4,
+            2,
+            188
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.02806991383355732,
+        "count_accuracy": 0.5423728813559322,
+        "object_iou": 0.8646788468578017,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1364,
+          "ratios": 3072,
+          "counts": 472,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.6589730610920794,
+      "loss_components": {
+        "category": 0.10708232563026208,
+        "engineering": 1.2421395659446717,
+        "object": 0.3097511695171458
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9610389471054077,
+        "macro_f1": 0.9463753700256348,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.9259259104728699
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            25
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9672330021858215,
+        "macro_f1": 0.9615335464477539,
+        "recall": {
+          "spur_gear": 0.9833333492279053,
+          "flange": 0.9711538553237915,
+          "bearing": 0.970588207244873,
+          "unknown": 0.9612069129943848
+        },
+        "confusion": [
+          [
+            118,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            101,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            132,
+            1
+          ],
+          [
+            0,
+            10,
+            8,
+            446
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.019184580958038863,
+        "count_accuracy": 0.418848167539267,
+        "object_iou": 0.8775614102681478,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/flange": 194,
+        "synthetic/spur_gear": 194,
+        "real/spur_gear": 194,
+        "synthetic/flange": 194,
+        "synthetic/unknown": 194,
+        "real/unknown": 194,
+        "synthetic/bearing": 194,
+        "real/bearing": 194
+      }
+    },
+    "duration_s": 55.141000000000076,
+    "peak_cuda": {
+      "allocated_mib": 955.10400390625,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 10,
+    "early_stopping_counter": 3,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 14,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.8095069629056295,
+      "loss_components": {
+        "category": 0.07493249237892631,
+        "engineering": 1.4504604147574336,
+        "object": 0.28411405576926957
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.907216489315033,
+        "macro_f1": 0.9066380858421326,
+        "recall": {
+          "spur_gear": 0.9845361113548279,
+          "flange": 0.9226804375648499,
+          "bearing": 0.8505154848098755,
+          "unknown": 0.8711340427398682
+        },
+        "confusion": [
+          [
+            191,
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            179,
+            8,
+            6
+          ],
+          [
+            5,
+            11,
+            165,
+            13
+          ],
+          [
+            10,
+            1,
+            14,
+            169
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9884020686149597,
+        "macro_f1": 0.9884216785430908,
+        "recall": {
+          "spur_gear": 0.9896907210350037,
+          "flange": 0.9845361113548279,
+          "bearing": 0.9896907210350037,
+          "unknown": 0.9896907210350037
+        },
+        "confusion": [
+          [
+            192,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            191,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            192,
+            1
+          ],
+          [
+            0,
+            0,
+            2,
+            192
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.02841425109679467,
+        "count_accuracy": 0.5357917570498916,
+        "object_iou": 0.8410149897189484,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1357,
+          "ratios": 3004,
+          "counts": 461,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.7744812386338593,
+      "loss_components": {
+        "category": 0.1040290559411512,
+        "engineering": 1.249189919895596,
+        "object": 0.4212622627971121
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9610389471054077,
+        "macro_f1": 0.9463753700256348,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.9259259104728699
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            25
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9757281541824341,
+        "macro_f1": 0.9721293449401855,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9711538553237915,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9655172228813171
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            101,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            135,
+            0
+          ],
+          [
+            0,
+            8,
+            8,
+            448
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.01902859224327002,
+        "count_accuracy": 0.42408376963350786,
+        "object_iou": 0.8554955919583639,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "synthetic/spur_gear": 194,
+        "real/bearing": 194,
+        "real/spur_gear": 194,
+        "real/flange": 194,
+        "real/unknown": 194,
+        "synthetic/bearing": 194,
+        "synthetic/unknown": 194,
+        "synthetic/flange": 194
+      }
+    },
+    "duration_s": 55.0,
+    "peak_cuda": {
+      "allocated_mib": 988.06201171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 10,
+    "early_stopping_counter": 4,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 15,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.7093058946687039,
+      "loss_components": {
+        "category": 0.06974607441555132,
+        "engineering": 1.377717684019882,
+        "object": 0.26184213623327063
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9175257682800293,
+        "macro_f1": 0.91701740026474,
+        "recall": {
+          "spur_gear": 0.9793814420700073,
+          "flange": 0.938144326210022,
+          "bearing": 0.8505154848098755,
+          "unknown": 0.9020618796348572
+        },
+        "confusion": [
+          [
+            190,
+            2,
+            1,
+            1
+          ],
+          [
+            3,
+            182,
+            9,
+            0
+          ],
+          [
+            8,
+            9,
+            165,
+            12
+          ],
+          [
+            7,
+            1,
+            11,
+            175
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9871134161949158,
+        "macro_f1": 0.9871126413345337,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9845361113548279,
+          "bearing": 0.9948453903198242,
+          "unknown": 0.9742268323898315
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            191,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            193,
+            1
+          ],
+          [
+            0,
+            3,
+            2,
+            189
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028804604368423643,
+        "count_accuracy": 0.5201698513800425,
+        "object_iou": 0.8617613106658778,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1347,
+          "ratios": 3022,
+          "counts": 471,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.5715483669731762,
+      "loss_components": {
+        "category": 0.09761298950203383,
+        "engineering": 1.1954199088944328,
+        "object": 0.2785154685767095
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9740259647369385,
+        "macro_f1": 0.9629629850387573,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.9629629850387573
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            26
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9793689250946045,
+        "macro_f1": 0.976524829864502,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9807692170143127,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9698275923728943
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            102,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            135,
+            0
+          ],
+          [
+            0,
+            8,
+            6,
+            450
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.02095608537968791,
+        "count_accuracy": 0.4397905759162304,
+        "object_iou": 0.8810049639807807,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/spur_gear": 194,
+        "synthetic/spur_gear": 194,
+        "real/flange": 194,
+        "synthetic/flange": 194,
+        "real/bearing": 194,
+        "synthetic/unknown": 194,
+        "synthetic/bearing": 194,
+        "real/unknown": 194
+      }
+    },
+    "duration_s": 55.3119999999999,
+    "peak_cuda": {
+      "allocated_mib": 989.56201171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 15,
+    "early_stopping_counter": 0,
+    "best_checkpoint": true
+  },
+  {
+    "epoch": 16,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.664930877871936,
+      "loss_components": {
+        "category": 0.07852670862387444,
+        "engineering": 1.3182569871243743,
+        "object": 0.26814718212368743
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9033505320549011,
+        "macro_f1": 0.9029459953308105,
+        "recall": {
+          "spur_gear": 0.9793814420700073,
+          "flange": 0.9329897165298462,
+          "bearing": 0.8402062058448792,
+          "unknown": 0.8608247637748718
+        },
+        "confusion": [
+          [
+            190,
+            0,
+            4,
+            0
+          ],
+          [
+            2,
+            181,
+            7,
+            4
+          ],
+          [
+            12,
+            7,
+            163,
+            12
+          ],
+          [
+            5,
+            2,
+            20,
+            167
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9896907210350037,
+        "macro_f1": 0.9896873831748962,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9793814420700073,
+          "bearing": 0.9896907210350037,
+          "unknown": 0.9896907210350037
+        },
+        "confusion": [
+          [
+            194,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            190,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            192,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            192
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028450444351760147,
+        "count_accuracy": 0.5440860215053763,
+        "object_iou": 0.8691572224356464,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1355,
+          "ratios": 3033,
+          "counts": 465,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.5158623051783073,
+      "loss_components": {
+        "category": 0.1022076423256167,
+        "engineering": 1.1741588089201185,
+        "object": 0.23949585393257228
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9740259647369385,
+        "macro_f1": 0.9629629850387573,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.9629629850387573
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            26
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9757281541824341,
+        "macro_f1": 0.9728439450263977,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9807692170143127,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9633620977401733
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            102,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            135,
+            0
+          ],
+          [
+            0,
+            9,
+            8,
+            447
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.018417730249695348,
+        "count_accuracy": 0.43455497382198954,
+        "object_iou": 0.8887056125534906,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "synthetic/bearing": 194,
+        "real/spur_gear": 194,
+        "real/flange": 194,
+        "synthetic/unknown": 194,
+        "real/bearing": 194,
+        "synthetic/spur_gear": 194,
+        "synthetic/flange": 194,
+        "real/unknown": 194
+      }
+    },
+    "duration_s": 56.6869999999999,
+    "peak_cuda": {
+      "allocated_mib": 988.06201171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 15,
+    "early_stopping_counter": 1,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 17,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.6749010664264987,
+      "loss_components": {
+        "category": 0.07211211956461373,
+        "engineering": 1.3417764904163139,
+        "object": 0.26101245644557125
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9201030731201172,
+        "macro_f1": 0.9195646643638611,
+        "recall": {
+          "spur_gear": 0.9845361113548279,
+          "flange": 0.938144326210022,
+          "bearing": 0.8608247637748718,
+          "unknown": 0.8969072103500366
+        },
+        "confusion": [
+          [
+            191,
+            0,
+            0,
+            3
+          ],
+          [
+            2,
+            182,
+            4,
+            6
+          ],
+          [
+            7,
+            11,
+            167,
+            9
+          ],
+          [
+            7,
+            1,
+            12,
+            174
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9922680258750916,
+        "macro_f1": 0.9922778606414795,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9896907210350037,
+          "bearing": 0.9896907210350037,
+          "unknown": 0.9896907210350037
+        },
+        "confusion": [
+          [
+            194,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            192,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            192,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            192
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028621497002543288,
+        "count_accuracy": 0.5260960334029228,
+        "object_iou": 0.8715286797674251,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1360,
+          "ratios": 3057,
+          "counts": 479,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.6690512227675198,
+      "loss_components": {
+        "category": 0.11247533963131123,
+        "engineering": 1.200058748324712,
+        "object": 0.3565171348114966
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9610389471054077,
+        "macro_f1": 0.9463753700256348,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.9259259104728699
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            25
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9733009934425354,
+        "macro_f1": 0.9699344038963318,
+        "recall": {
+          "spur_gear": 0.9916666746139526,
+          "flange": 0.9711538553237915,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9633620977401733
+        },
+        "confusion": [
+          [
+            119,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            101,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            135,
+            0
+          ],
+          [
+            0,
+            7,
+            10,
+            447
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.01842489665719185,
+        "count_accuracy": 0.418848167539267,
+        "object_iou": 0.8734272638956706,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "synthetic/spur_gear": 194,
+        "real/bearing": 194,
+        "synthetic/bearing": 194,
+        "real/spur_gear": 194,
+        "synthetic/unknown": 194,
+        "real/unknown": 194,
+        "real/flange": 194,
+        "synthetic/flange": 194
+      }
+    },
+    "duration_s": 59.40700000000015,
+    "peak_cuda": {
+      "allocated_mib": 989.56201171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 15,
+    "early_stopping_counter": 2,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 18,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.6409572155213135,
+      "loss_components": {
+        "category": 0.06892089721189869,
+        "engineering": 1.3189470817133324,
+        "object": 0.2530892365960823
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.938144326210022,
+        "macro_f1": 0.937944769859314,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9278350472450256,
+          "bearing": 0.907216489315033,
+          "unknown": 0.9226804375648499
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            180,
+            9,
+            2
+          ],
+          [
+            3,
+            8,
+            176,
+            7
+          ],
+          [
+            3,
+            4,
+            8,
+            179
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9793814420700073,
+        "macro_f1": 0.9793806076049805,
+        "recall": {
+          "spur_gear": 0.969072163105011,
+          "flange": 0.9793814420700073,
+          "bearing": 0.9845361113548279,
+          "unknown": 0.9845361113548279
+        },
+        "confusion": [
+          [
+            188,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            190,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            191,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            191
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028129533832951078,
+        "count_accuracy": 0.5147679324894515,
+        "object_iou": 0.8725802275989064,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1362,
+          "ratios": 3035,
+          "counts": 474,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.5577328178912784,
+      "loss_components": {
+        "category": 0.11160905675117037,
+        "engineering": 1.165332324637307,
+        "object": 0.2807914365028009
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9610389471054077,
+        "macro_f1": 0.9463753700256348,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.9259259104728699
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            25
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9757281541824341,
+        "macro_f1": 0.9726137518882751,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9807692170143127,
+          "bearing": 0.9779411554336548,
+          "unknown": 0.9676724076271057
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            102,
+            0,
+            2
+          ],
+          [
+            0,
+            2,
+            133,
+            1
+          ],
+          [
+            0,
+            6,
+            9,
+            449
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.019465791841203946,
+        "count_accuracy": 0.42408376963350786,
+        "object_iou": 0.8856963475545248,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/spur_gear": 194,
+        "real/unknown": 194,
+        "real/bearing": 194,
+        "synthetic/bearing": 194,
+        "synthetic/spur_gear": 194,
+        "real/flange": 194,
+        "synthetic/unknown": 194,
+        "synthetic/flange": 194
+      }
+    },
+    "duration_s": 61.90599999999995,
+    "peak_cuda": {
+      "allocated_mib": 955.65087890625,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 15,
+    "early_stopping_counter": 3,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 19,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.6090517262087927,
+      "loss_components": {
+        "category": 0.04862775696416328,
+        "engineering": 1.3030384300705493,
+        "object": 0.2573855391740799
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9445876479148865,
+        "macro_f1": 0.9444891214370728,
+        "recall": {
+          "spur_gear": 0.9845361113548279,
+          "flange": 0.9432989954948425,
+          "bearing": 0.9123711585998535,
+          "unknown": 0.938144326210022
+        },
+        "confusion": [
+          [
+            191,
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            183,
+            6,
+            4
+          ],
+          [
+            4,
+            4,
+            177,
+            9
+          ],
+          [
+            3,
+            3,
+            6,
+            182
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9909793734550476,
+        "macro_f1": 0.9909826517105103,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9896907210350037,
+          "bearing": 0.9948453903198242,
+          "unknown": 0.9845361113548279
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            192,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            193,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            191
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028358036086061283,
+        "count_accuracy": 0.5605095541401274,
+        "object_iou": 0.8583362682168836,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1375,
+          "ratios": 3040,
+          "counts": 471,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.6150043559129208,
+      "loss_components": {
+        "category": 0.13084117220725025,
+        "engineering": 1.165242644151052,
+        "object": 0.3189205395546187
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.948051929473877,
+        "macro_f1": 0.9334088563919067,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 0.9615384340286255,
+          "unknown": 0.9259259104728699
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            25,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            25
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9733009934425354,
+        "macro_f1": 0.9703315496444702,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9807692170143127,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9590517282485962
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            102,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            135,
+            0
+          ],
+          [
+            0,
+            10,
+            9,
+            445
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.02197613764060667,
+        "count_accuracy": 0.43455497382198954,
+        "object_iou": 0.8783788959185282,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/bearing": 194,
+        "synthetic/flange": 194,
+        "synthetic/spur_gear": 194,
+        "real/spur_gear": 194,
+        "real/flange": 194,
+        "real/unknown": 194,
+        "synthetic/unknown": 194,
+        "synthetic/bearing": 194
+      }
+    },
+    "duration_s": 56.65599999999995,
+    "peak_cuda": {
+      "allocated_mib": 987.68701171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 15,
+    "early_stopping_counter": 4,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 20,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.6405446213649033,
+      "loss_components": {
+        "category": 0.07016322913534037,
+        "engineering": 1.2997745932479905,
+        "object": 0.27060679898157225
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9265463948249817,
+        "macro_f1": 0.9260069131851196,
+        "recall": {
+          "spur_gear": 0.9845361113548279,
+          "flange": 0.9536082744598389,
+          "bearing": 0.8659793734550476,
+          "unknown": 0.9020618796348572
+        },
+        "confusion": [
+          [
+            191,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            185,
+            4,
+            5
+          ],
+          [
+            8,
+            7,
+            168,
+            11
+          ],
+          [
+            7,
+            4,
+            8,
+            175
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9780927896499634,
+        "macro_f1": 0.9781153202056885,
+        "recall": {
+          "spur_gear": 0.9896907210350037,
+          "flange": 0.9793814420700073,
+          "bearing": 0.9793814420700073,
+          "unknown": 0.9639175534248352
+        },
+        "confusion": [
+          [
+            192,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            190,
+            3,
+            1
+          ],
+          [
+            0,
+            2,
+            190,
+            2
+          ],
+          [
+            0,
+            5,
+            2,
+            187
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.02819862899093858,
+        "count_accuracy": 0.565843621399177,
+        "object_iou": 0.8683552922252118,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1365,
+          "ratios": 3067,
+          "counts": 486,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.6205580858761086,
+      "loss_components": {
+        "category": 0.09377271126486468,
+        "engineering": 1.1740728557109832,
+        "object": 0.35271251890026073
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9870129823684692,
+        "macro_f1": 0.9807486534118652,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 1.0
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            27
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9805825352668762,
+        "macro_f1": 0.9790563583374023,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9807692170143127,
+          "bearing": 1.0,
+          "unknown": 0.9698275923728943
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            102,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            136,
+            0
+          ],
+          [
+            0,
+            6,
+            8,
+            450
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.01957315900016161,
+        "count_accuracy": 0.4607329842931937,
+        "object_iou": 0.8678105354309082,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/bearing": 194,
+        "real/spur_gear": 194,
+        "synthetic/flange": 194,
+        "synthetic/spur_gear": 194,
+        "synthetic/bearing": 194,
+        "real/flange": 194,
+        "synthetic/unknown": 194,
+        "real/unknown": 194
+      }
+    },
+    "duration_s": 71.95299999999997,
+    "peak_cuda": {
+      "allocated_mib": 989.96826171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 20,
+    "early_stopping_counter": 0,
+    "best_checkpoint": true
+  },
+  {
+    "epoch": 21,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.6306382837461135,
+      "loss_components": {
+        "category": 0.06428631108443819,
+        "engineering": 1.3038117574764692,
+        "object": 0.2625402151852062
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9432989954948425,
+        "macro_f1": 0.9431143999099731,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9432989954948425,
+          "bearing": 0.907216489315033,
+          "unknown": 0.9278350472450256
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            183,
+            7,
+            1
+          ],
+          [
+            3,
+            6,
+            176,
+            9
+          ],
+          [
+            3,
+            2,
+            9,
+            180
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9768041372299194,
+        "macro_f1": 0.9768425226211548,
+        "recall": {
+          "spur_gear": 0.9742268323898315,
+          "flange": 0.9587628841400146,
+          "bearing": 0.9948453903198242,
+          "unknown": 0.9793814420700073
+        },
+        "confusion": [
+          [
+            189,
+            1,
+            0,
+            4
+          ],
+          [
+            0,
+            186,
+            5,
+            3
+          ],
+          [
+            0,
+            0,
+            193,
+            1
+          ],
+          [
+            0,
+            1,
+            3,
+            190
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.026761565647380973,
+        "count_accuracy": 0.5720338983050848,
+        "object_iou": 0.8564789564543983,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1368,
+          "ratios": 3058,
+          "counts": 472,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.5927176457578032,
+      "loss_components": {
+        "category": 0.11148278310493909,
+        "engineering": 1.1909329414367675,
+        "object": 0.29030192121609655
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9870129823684692,
+        "macro_f1": 0.9807486534118652,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 1.0
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            27
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9757281541824341,
+        "macro_f1": 0.9726254343986511,
+        "recall": {
+          "spur_gear": 0.9833333492279053,
+          "flange": 0.9711538553237915,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9698275923728943
+        },
+        "confusion": [
+          [
+            118,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            101,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            135,
+            1
+          ],
+          [
+            0,
+            8,
+            6,
+            450
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.019740258637587334,
+        "count_accuracy": 0.4031413612565445,
+        "object_iou": 0.8818724181916978,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "synthetic/flange": 194,
+        "real/unknown": 194,
+        "real/bearing": 194,
+        "real/spur_gear": 194,
+        "real/flange": 194,
+        "synthetic/spur_gear": 194,
+        "synthetic/unknown": 194,
+        "synthetic/bearing": 194
+      }
+    },
+    "duration_s": 71.90599999999995,
+    "peak_cuda": {
+      "allocated_mib": 987.68701171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 20,
+    "early_stopping_counter": 1,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 22,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.6183281966373113,
+      "loss_components": {
+        "category": 0.06734548806130032,
+        "engineering": 1.2929471044503535,
+        "object": 0.2580356041256575
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9136598110198975,
+        "macro_f1": 0.9134207367897034,
+        "recall": {
+          "spur_gear": 0.969072163105011,
+          "flange": 0.9432989954948425,
+          "bearing": 0.8505154848098755,
+          "unknown": 0.8917526006698608
+        },
+        "confusion": [
+          [
+            188,
+            0,
+            6,
+            0
+          ],
+          [
+            1,
+            183,
+            6,
+            4
+          ],
+          [
+            12,
+            6,
+            165,
+            11
+          ],
+          [
+            6,
+            1,
+            14,
+            173
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9845361113548279,
+        "macro_f1": 0.9845559000968933,
+        "recall": {
+          "spur_gear": 0.9896907210350037,
+          "flange": 0.9845361113548279,
+          "bearing": 0.9742268323898315,
+          "unknown": 0.9896907210350037
+        },
+        "confusion": [
+          [
+            192,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            191,
+            3,
+            0
+          ],
+          [
+            0,
+            3,
+            189,
+            2
+          ],
+          [
+            0,
+            0,
+            2,
+            192
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.02769746874854367,
+        "count_accuracy": 0.5541666666666667,
+        "object_iou": 0.8715326773751643,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1369,
+          "ratios": 3103,
+          "counts": 480,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.6357360267848464,
+      "loss_components": {
+        "category": 0.13014011287319574,
+        "engineering": 1.2289940416812897,
+        "object": 0.2766018722303609
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9870129823684692,
+        "macro_f1": 0.9807486534118652,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 1.0
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            27
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9660193920135498,
+        "macro_f1": 0.96110600233078,
+        "recall": {
+          "spur_gear": 0.9916666746139526,
+          "flange": 0.9711538553237915,
+          "bearing": 0.9852941036224365,
+          "unknown": 0.9525862336158752
+        },
+        "confusion": [
+          [
+            119,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            101,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            134,
+            0
+          ],
+          [
+            0,
+            12,
+            10,
+            442
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.019959567877204307,
+        "count_accuracy": 0.418848167539267,
+        "object_iou": 0.8875750793351067,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/flange": 194,
+        "synthetic/flange": 194,
+        "synthetic/spur_gear": 194,
+        "synthetic/unknown": 194,
+        "real/bearing": 194,
+        "real/spur_gear": 194,
+        "real/unknown": 194,
+        "synthetic/bearing": 194
+      }
+    },
+    "duration_s": 140.75000000000045,
+    "peak_cuda": {
+      "allocated_mib": 989.96826171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 20,
+    "early_stopping_counter": 2,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 23,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.562506940247966,
+      "loss_components": {
+        "category": 0.04381589757905044,
+        "engineering": 1.2675904293650204,
+        "object": 0.25110061330389527
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9523195624351501,
+        "macro_f1": 0.9522554874420166,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9432989954948425,
+          "bearing": 0.9175257682800293,
+          "unknown": 0.9536082744598389
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            183,
+            4,
+            6
+          ],
+          [
+            2,
+            4,
+            178,
+            10
+          ],
+          [
+            2,
+            1,
+            6,
+            185
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9935566782951355,
+        "macro_f1": 0.9935567378997803,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9896907210350037,
+          "bearing": 0.9896907210350037,
+          "unknown": 1.0
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            192,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            192,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            194
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.02773921673341088,
+        "count_accuracy": 0.600418410041841,
+        "object_iou": 0.876759307042942,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1372,
+          "ratios": 3035,
+          "counts": 478,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.6298251501234648,
+      "loss_components": {
+        "category": 0.11185618779817379,
+        "engineering": 1.1815360175238716,
+        "object": 0.33643294480141933
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9870129823684692,
+        "macro_f1": 0.9807486534118652,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 1.0
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            27
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9745145440101624,
+        "macro_f1": 0.9709543585777283,
+        "recall": {
+          "spur_gear": 0.9916666746139526,
+          "flange": 0.9615384340286255,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9676724076271057
+        },
+        "confusion": [
+          [
+            119,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            100,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            135,
+            1
+          ],
+          [
+            0,
+            7,
+            8,
+            449
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.019041794888188985,
+        "count_accuracy": 0.4083769633507853,
+        "object_iou": 0.8798749089241028,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/flange": 194,
+        "real/spur_gear": 194,
+        "real/bearing": 194,
+        "synthetic/bearing": 194,
+        "synthetic/unknown": 194,
+        "synthetic/flange": 194,
+        "real/unknown": 194,
+        "synthetic/spur_gear": 194
+      }
+    },
+    "duration_s": 64.70300000000043,
+    "peak_cuda": {
+      "allocated_mib": 955.10400390625,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 20,
+    "early_stopping_counter": 3,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 24,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.634775373905521,
+      "loss_components": {
+        "category": 0.05960506249996882,
+        "engineering": 1.3248656073847587,
+        "object": 0.2503047040207935
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9420102834701538,
+        "macro_f1": 0.9417885541915894,
+        "recall": {
+          "spur_gear": 0.9896907210350037,
+          "flange": 0.9587628841400146,
+          "bearing": 0.9226804375648499,
+          "unknown": 0.8969072103500366
+        },
+        "confusion": [
+          [
+            192,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            186,
+            6,
+            1
+          ],
+          [
+            4,
+            3,
+            179,
+            8
+          ],
+          [
+            8,
+            2,
+            10,
+            174
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9819587469100952,
+        "macro_f1": 0.9819915294647217,
+        "recall": {
+          "spur_gear": 0.9845361113548279,
+          "flange": 0.9793814420700073,
+          "bearing": 0.9845361113548279,
+          "unknown": 0.9793814420700073
+        },
+        "confusion": [
+          [
+            191,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            190,
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            191,
+            1
+          ],
+          [
+            0,
+            1,
+            3,
+            190
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.027309503000090538,
+        "count_accuracy": 0.5534979423868313,
+        "object_iou": 0.868592593166017,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1359,
+          "ratios": 3054,
+          "counts": 486,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.5630388375876225,
+      "loss_components": {
+        "category": 0.10405954132921225,
+        "engineering": 1.1801703360345628,
+        "object": 0.27880896022384744
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9740259647369385,
+        "macro_f1": 0.9653846025466919,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.9259259104728699
+        },
+        "confusion": [
+          [
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            25
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9769417643547058,
+        "macro_f1": 0.9746673107147217,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9807692170143127,
+          "bearing": 0.9852941036224365,
+          "unknown": 0.9676724076271057
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            102,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            134,
+            1
+          ],
+          [
+            0,
+            6,
+            9,
+            449
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.017577523629604082,
+        "count_accuracy": 0.42408376963350786,
+        "object_iou": 0.8886257966359457,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/spur_gear": 194,
+        "synthetic/unknown": 194,
+        "synthetic/spur_gear": 194,
+        "real/unknown": 194,
+        "real/flange": 194,
+        "real/bearing": 194,
+        "synthetic/bearing": 194,
+        "synthetic/flange": 194
+      }
+    },
+    "duration_s": 63.3119999999999,
+    "peak_cuda": {
+      "allocated_mib": 955.65087890625,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 20,
+    "early_stopping_counter": 4,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 25,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.5984027210531724,
+      "loss_components": {
+        "category": 0.05990662318522341,
+        "engineering": 1.2771063657970363,
+        "object": 0.2613897320709127
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9291236996650696,
+        "macro_f1": 0.9289461374282837,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9175257682800293,
+          "bearing": 0.8865979313850403,
+          "unknown": 0.9175257682800293
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            178,
+            10,
+            3
+          ],
+          [
+            5,
+            9,
+            172,
+            8
+          ],
+          [
+            2,
+            1,
+            13,
+            178
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9909793734550476,
+        "macro_f1": 0.9909892082214355,
+        "recall": {
+          "spur_gear": 0.9896907210350037,
+          "flange": 0.9948453903198242,
+          "bearing": 0.9896907210350037,
+          "unknown": 0.9896907210350037
+        },
+        "confusion": [
+          [
+            192,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            193,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            192
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.028111456247342962,
+        "count_accuracy": 0.5529661016949152,
+        "object_iou": 0.8726767124384129,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1362,
+          "ratios": 3023,
+          "counts": 472,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.7556028418046163,
+      "loss_components": {
+        "category": 0.09086010454183281,
+        "engineering": 1.2300297869576349,
+        "object": 0.4347129503051485
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9610389471054077,
+        "macro_f1": 0.9463753700256348,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.9259259104728699
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            25
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9793689250946045,
+        "macro_f1": 0.9776998162269592,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9807692170143127,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9698275923728943
+        },
+        "confusion": [
+          [
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            102,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            135,
+            1
+          ],
+          [
+            1,
+            6,
+            7,
+            450
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.018172755022149534,
+        "count_accuracy": 0.41361256544502617,
+        "object_iou": 0.8587415165371365,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/flange": 194,
+        "real/unknown": 194,
+        "real/spur_gear": 194,
+        "real/bearing": 194,
+        "synthetic/bearing": 194,
+        "synthetic/unknown": 194,
+        "synthetic/flange": 194,
+        "synthetic/spur_gear": 194
+      }
+    },
+    "duration_s": 59.96900000000005,
+    "peak_cuda": {
+      "allocated_mib": 989.56201171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 20,
+    "early_stopping_counter": 5,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 26,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.570151618259281,
+      "loss_components": {
+        "category": 0.05769655314218925,
+        "engineering": 1.267048164792487,
+        "object": 0.24540690032460472
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.936855673789978,
+        "macro_f1": 0.9364640712738037,
+        "recall": {
+          "spur_gear": 0.9896907210350037,
+          "flange": 0.9639175534248352,
+          "bearing": 0.876288652420044,
+          "unknown": 0.9175257682800293
+        },
+        "confusion": [
+          [
+            192,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            187,
+            4,
+            3
+          ],
+          [
+            6,
+            5,
+            170,
+            13
+          ],
+          [
+            3,
+            3,
+            10,
+            178
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9896907210350037,
+        "macro_f1": 0.9897230863571167,
+        "recall": {
+          "spur_gear": 0.9896907210350037,
+          "flange": 0.9845361113548279,
+          "bearing": 0.9948453903198242,
+          "unknown": 0.9896907210350037
+        },
+        "confusion": [
+          [
+            192,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            191,
+            3,
+            0
+          ],
+          [
+            1,
+            0,
+            193,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            192
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.027159440703437662,
+        "count_accuracy": 0.5526315789473685,
+        "object_iou": 0.8723563600037106,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1375,
+          "ratios": 2952,
+          "counts": 456,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.6063131404903321,
+      "loss_components": {
+        "category": 0.09398955714937453,
+        "engineering": 1.1872271286116707,
+        "object": 0.32509645472928694
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9740259647369385,
+        "macro_f1": 0.9627882242202759,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 0.9629629850387573
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            26
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9805825352668762,
+        "macro_f1": 0.9788545370101929,
+        "recall": {
+          "spur_gear": 0.9916666746139526,
+          "flange": 0.9807692170143127,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9741379022598267
+        },
+        "confusion": [
+          [
+            119,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            102,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            135,
+            1
+          ],
+          [
+            0,
+            6,
+            6,
+            452
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.020963000166785505,
+        "count_accuracy": 0.38219895287958117,
+        "object_iou": 0.880682803524865,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/bearing": 194,
+        "synthetic/spur_gear": 194,
+        "real/unknown": 194,
+        "synthetic/bearing": 194,
+        "synthetic/unknown": 194,
+        "real/flange": 194,
+        "real/spur_gear": 194,
+        "synthetic/flange": 194
+      }
+    },
+    "duration_s": 58.57800000000043,
+    "peak_cuda": {
+      "allocated_mib": 988.06201171875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 20,
+    "early_stopping_counter": 6,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 27,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.6137640175471981,
+      "loss_components": {
+        "category": 0.06458621137036183,
+        "engineering": 1.3112875830983788,
+        "object": 0.2378902230784573
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9445876479148865,
+        "macro_f1": 0.9444065690040588,
+        "recall": {
+          "spur_gear": 0.9845361113548279,
+          "flange": 0.9536082744598389,
+          "bearing": 0.907216489315033,
+          "unknown": 0.9329897165298462
+        },
+        "confusion": [
+          [
+            191,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            185,
+            6,
+            2
+          ],
+          [
+            2,
+            8,
+            176,
+            8
+          ],
+          [
+            6,
+            1,
+            6,
+            181
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9832473993301392,
+        "macro_f1": 0.9832636117935181,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.9742268323898315,
+          "bearing": 0.9845361113548279,
+          "unknown": 0.9793814420700073
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            189,
+            4,
+            1
+          ],
+          [
+            0,
+            2,
+            191,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            190
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.02837518891152511,
+        "count_accuracy": 0.5433403805496829,
+        "object_iou": 0.8792313141204238,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1349,
+          "ratios": 3065,
+          "counts": 473,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.6645816850900952,
+      "loss_components": {
+        "category": 0.08533199745686218,
+        "engineering": 1.2062447786331176,
+        "object": 0.3730049090001153
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9870129823684692,
+        "macro_f1": 0.9807486534118652,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 1.0
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            27
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.981796145439148,
+        "macro_f1": 0.9800135493278503,
+        "recall": {
+          "spur_gear": 0.9916666746139526,
+          "flange": 0.9807692170143127,
+          "bearing": 0.9926470518112183,
+          "unknown": 0.9762930870056152
+        },
+        "confusion": [
+          [
+            119,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            102,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            135,
+            1
+          ],
+          [
+            0,
+            6,
+            5,
+            453
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.019827343734692176,
+        "count_accuracy": 0.39267015706806285,
+        "object_iou": 0.8674990998374091,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/flange": 194,
+        "synthetic/bearing": 194,
+        "real/unknown": 194,
+        "synthetic/flange": 194,
+        "real/spur_gear": 194,
+        "synthetic/spur_gear": 194,
+        "synthetic/unknown": 194,
+        "real/bearing": 194
+      }
+    },
+    "duration_s": 57.54699999999957,
+    "peak_cuda": {
+      "allocated_mib": 955.10400390625,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 20,
+    "early_stopping_counter": 7,
+    "best_checkpoint": false
+  },
+  {
+    "epoch": 28,
+    "train": {
+      "samples": 1552,
+      "batches": 194,
+      "loss": 1.5412277263014733,
+      "loss_components": {
+        "category": 0.05847373853057152,
+        "engineering": 1.2300683789953744,
+        "object": 0.25268560877552737
+      },
+      "real": {
+        "samples": 776,
+        "accuracy": 0.9445876479148865,
+        "macro_f1": 0.9442756175994873,
+        "recall": {
+          "spur_gear": 1.0,
+          "flange": 0.9587628841400146,
+          "bearing": 0.9020618796348572,
+          "unknown": 0.9175257682800293
+        },
+        "confusion": [
+          [
+            194,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            186,
+            4,
+            1
+          ],
+          [
+            1,
+            7,
+            175,
+            11
+          ],
+          [
+            4,
+            1,
+            11,
+            178
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 776,
+        "accuracy": 0.9832473993301392,
+        "macro_f1": 0.9832369089126587,
+        "recall": {
+          "spur_gear": 0.9948453903198242,
+          "flange": 0.969072163105011,
+          "bearing": 0.9896907210350037,
+          "unknown": 0.9793814420700073
+        },
+        "confusion": [
+          [
+            193,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            188,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            192,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            190
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.029249313487159014,
+        "count_accuracy": 0.5768421052631579,
+        "object_iou": 0.8641393477564415,
+        "target_counts": {
+          "category": 1552,
+          "engineering": 582,
+          "object": 1350,
+          "ratios": 3045,
+          "counts": 475,
+          "iou": 582
+        }
+      }
+    },
+    "validation": {
+      "samples": 901,
+      "batches": 113,
+      "loss": 1.5064534362658046,
+      "loss_components": {
+        "category": 0.0808442503980854,
+        "engineering": 1.1605968217055003,
+        "object": 0.26501236416221885
+      },
+      "real": {
+        "samples": 77,
+        "accuracy": 0.9870129823684692,
+        "macro_f1": 0.9807486534118652,
+        "recall": {
+          "spur_gear": 0.8888888955116272,
+          "flange": 1.0,
+          "bearing": 1.0,
+          "unknown": 1.0
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            27
+          ]
+        ]
+      },
+      "synthetic": {
+        "samples": 824,
+        "accuracy": 0.9769417643547058,
+        "macro_f1": 0.9745265245437622,
+        "recall": {
+          "spur_gear": 0.9833333492279053,
+          "flange": 0.9807692170143127,
+          "bearing": 0.9779411554336548,
+          "unknown": 0.9741379022598267
+        },
+        "confusion": [
+          [
+            118,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            102,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            133,
+            2
+          ],
+          [
+            0,
+            5,
+            7,
+            452
+          ]
+        ]
+      },
+      "engineering": {
+        "ratio_mae": 0.020898481439271095,
+        "count_accuracy": 0.4293193717277487,
+        "object_iou": 0.8878740469614664,
+        "target_counts": {
+          "category": 901,
+          "engineering": 360,
+          "object": 881,
+          "ratios": 1517,
+          "counts": 191,
+          "iou": 360
+        }
+      }
+    },
+    "sampling": {
+      "samples": 1552,
+      "batches": 194,
+      "unique_objects": 1455,
+      "max_object_draws": 2,
+      "repeated_draws": 97,
+      "distribution": {
+        "real/unknown": 194,
+        "real/bearing": 194,
+        "real/spur_gear": 194,
+        "synthetic/bearing": 194,
+        "synthetic/flange": 194,
+        "synthetic/unknown": 194,
+        "real/flange": 194,
+        "synthetic/spur_gear": 194
+      }
+    },
+    "duration_s": 56.64099999999962,
+    "peak_cuda": {
+      "allocated_mib": 1023.4404296875,
+      "reserved_mib": 1118.0
+    },
+    "batch_size": 8,
+    "best_epoch": 20,
+    "early_stopping_counter": 8,
+    "best_checkpoint": false
+  }
+]

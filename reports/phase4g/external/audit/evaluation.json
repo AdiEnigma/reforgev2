@@ -1,0 +1,3030 @@
+{
+  "cohort_role": "development",
+  "original_result_sha256": "93831af27c89d167f5dc53af7033a0bb37a613c5386ecd232929761c68d85730",
+  "annotations_sha256": "5ef629bba37a49e3e8cf65e2517451bdfc433036c5e24397ea2f85def748e73c",
+  "annotation_amendments": [
+    {
+      "scene": "scene-0019",
+      "component_id": "external-flange-024-0",
+      "field": "visible_counts.hole_count",
+      "original": 4,
+      "action": "omit",
+      "reason": "Visible bolts establish bolt positions. Open-hole count is unverified under the current feature target definition."
+    },
+    {
+      "scene": "scene-0019",
+      "component_id": "external-flange-024-2",
+      "field": "visible_counts.hole_count",
+      "original": 4,
+      "action": "omit",
+      "reason": "Visible bolts establish bolt positions. Open-hole count is unverified under the current feature target definition."
+    }
+  ],
+  "corrected_scores": {
+    "images": 30,
+    "physical_parts": 38,
+    "objects": 38,
+    "exhaustive_images": 11,
+    "matched": 25,
+    "missed": 13,
+    "localization_recall": 0.6578947368421053,
+    "box_iou_all": 0.5564234841904397,
+    "box_iou_matched": 0.8457636959694683,
+    "annotated_crop_accuracy": 0.5526315789473685,
+    "automatic_accuracy": 0.47368421052631576,
+    "accuracy_given_match": 0.72,
+    "automatic_confusion_all": [
+      [
+        6,
+        0,
+        3,
+        0,
+        4
+      ],
+      [
+        0,
+        2,
+        3,
+        1,
+        9
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "annotated_crop": {
+      "per_class": {
+        "spur_gear": {
+          "support": 13,
+          "assigned": 11,
+          "precision": 0.9090909090909091,
+          "recall": 0.7692307692307693,
+          "f1": 0.8333333333333334
+        },
+        "flange": {
+          "support": 15,
+          "assigned": 1,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "f1": 0.125
+        },
+        "bearing": {
+          "support": 10,
+          "assigned": 25,
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1": 0.5714285714285714
+        },
+        "unknown": {
+          "support": 0,
+          "assigned": 1,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      },
+      "macro_f1_supported": 0.5099206349206349,
+      "macro_f1_four_class": null,
+      "confusion": [
+        [
+          10,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          12,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "unmatched_by_class": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "macro_f1_three_target": 0.5099206349206349
+    },
+    "automatic_exhaustive": {
+      "per_class": {
+        "spur_gear": {
+          "support": 4,
+          "assigned": 7,
+          "precision": 0.2857142857142857,
+          "recall": 0.5,
+          "f1": 0.36363636363636365
+        },
+        "flange": {
+          "support": 0,
+          "assigned": 1,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        },
+        "bearing": {
+          "support": 7,
+          "assigned": 26,
+          "precision": 0.2692307692307692,
+          "recall": 1.0,
+          "f1": 0.42424242424242425
+        },
+        "unknown": {
+          "support": 0,
+          "assigned": 5,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      },
+      "macro_f1_supported": 0.3939393939393939,
+      "macro_f1_four_class": null,
+      "confusion": [
+        [
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "unmatched_by_class": [
+        5,
+        1,
+        18,
+        5
+      ],
+      "macro_f1_three_target": null
+    },
+    "false_positives_per_exhaustive_image": 2.1818181818181817,
+    "unmatched_in_partial_scenes": 35,
+    "feature_counts": {
+      "spur_gear/hole_count/neural": {
+        "eligible": 2,
+        "returned": 1,
+        "correct": 0
+      },
+      "spur_gear/hole_count/analytical": {
+        "eligible": 2,
+        "returned": 0,
+        "correct": 0
+      },
+      "spur_gear/hole_count/fused": {
+        "eligible": 2,
+        "returned": 1,
+        "correct": 0
+      },
+      "bearing/visible_ball_count/neural": {
+        "eligible": 6,
+        "returned": 0,
+        "correct": 0
+      },
+      "bearing/visible_ball_count/analytical": {
+        "eligible": 6,
+        "returned": 0,
+        "correct": 0
+      },
+      "bearing/visible_ball_count/fused": {
+        "eligible": 6,
+        "returned": 0,
+        "correct": 0
+      }
+    },
+    "feature_diagnostics": {
+      "spur_gear/hole_count/neural": {
+        "unsupported_target": 2
+      },
+      "spur_gear/hole_count/analytical": {
+        "unsupported_target": 2
+      },
+      "spur_gear/hole_count/fused": {
+        "unsupported_target": 2
+      },
+      "bearing/visible_ball_count/neural": {
+        "unsupported_target": 6
+      },
+      "bearing/visible_ball_count/analytical": {
+        "unavailable": 2,
+        "unsupported_target": 4
+      },
+      "bearing/visible_ball_count/fused": {
+        "unavailable": 2,
+        "unsupported_target": 4
+      }
+    },
+    "ratio_errors": {},
+    "dimensions_mm_reference_counts": {},
+    "absolute_mm_mae": null,
+    "failure_counts": {
+      "classification error": 7,
+      "unresolved": 2,
+      "candidate filtering rejection": 9,
+      "engineering feature extraction failure": 7,
+      "no suitable proposal": 4
+    },
+    "unknown_predictions_on_targets": 1,
+    "unknown_unmatched_exhaustive": 5
+  },
+  "scenes": [
+    {
+      "scene": "scene-0000",
+      "image": "spur_gear/001.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-spur_gear-001-0",
+          "category": "spur_gear",
+          "selected_index": 0,
+          "box_iou": 0.8226365510523096,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "spur_gear",
+            "winner": "spur_gear",
+            "neural": {
+              "counts": {
+                "tooth_count": 33,
+                "hole_count": 5
+              },
+              "ratios": {
+                "outer_diameter": 0.8184908032417297,
+                "bore_diameter": 0.21070446074008942,
+                "face_width": 0.14978334307670593,
+                "hub_diameter": 0.3318299949169159,
+                "hub_length": 0.07596856355667114,
+                "keyway_width": 0.005189651623368263,
+                "keyway_depth": 0.0016688813921064138,
+                "hole_diameter": 0.06201349198818207,
+                "web_pitch_circle_diameter": 0.495362788438797,
+                "reference_chord_ratio": 0.7899147868156433
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.6110106841996056,
+              "flange": 0.00023152463020619651,
+              "bearing": 0.3887577613882666,
+              "unknown": 2.9781921584168368e-08
+            }
+          },
+          "failures": [
+            "classification error",
+            "unresolved"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": "prediction_changes_with_framing",
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0001",
+      "image": "spur_gear/007.jpg",
+      "exhaustive": true,
+      "objects": [
+        {
+          "component_id": "external-spur_gear-007-0",
+          "category": "spur_gear",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "spur_gear",
+            "winner": "spur_gear",
+            "neural": {
+              "counts": {
+                "tooth_count": 28,
+                "hole_count": 5
+              },
+              "ratios": {
+                "outer_diameter": 0.8973276615142822,
+                "bore_diameter": 0.22335177659988403,
+                "face_width": 0.1868038922548294,
+                "hub_diameter": 0.37202033400535583,
+                "hub_length": 0.10852547734975815,
+                "keyway_width": 0.034735873341560364,
+                "keyway_depth": 0.017771098762750626,
+                "hole_diameter": 0.06926361471414566,
+                "web_pitch_circle_diameter": 0.5560133457183838,
+                "reference_chord_ratio": 0.8861709833145142
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.9999999374100189,
+              "flange": 2.8090814378088585e-08,
+              "bearing": 3.2972790398459855e-08,
+              "unknown": 1.5263763674187664e-09
+            }
+          },
+          "failures": [
+            "candidate filtering rejection"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [
+              {
+                "stage": "decoder_quality",
+                "count": 6,
+                "best_box_iou": 0.8647177958829663,
+                "example": {
+                  "mask": "proposal-024.png",
+                  "score": 0.0233154296875,
+                  "stability": 0.8680915236473083
+                }
+              }
+            ],
+            "best_selected_box_iou": 0.1663327025121526,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {
+            "hole_count/neural": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "missed_localization",
+              "status": "unsupported_target"
+            },
+            "hole_count/analytical": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "missed_localization",
+              "status": "unsupported_target"
+            },
+            "hole_count/fused": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "missed_localization",
+              "status": "unsupported_target"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "scene-0002",
+      "image": "spur_gear/009.jpg",
+      "exhaustive": true,
+      "objects": [
+        {
+          "component_id": "external-spur_gear-009-0",
+          "category": "spur_gear",
+          "selected_index": 0,
+          "box_iou": 0.9274534000129896,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "spur_gear",
+            "winner": "spur_gear",
+            "neural": {
+              "counts": {
+                "tooth_count": 20,
+                "hole_count": 5
+              },
+              "ratios": {
+                "outer_diameter": 0.8270556330680847,
+                "bore_diameter": 0.18825818598270416,
+                "face_width": 0.12566882371902466,
+                "hub_diameter": 0.32646435499191284,
+                "hub_length": 0.1049184650182724,
+                "keyway_width": 0.03585101664066315,
+                "keyway_depth": 0.009219079278409481,
+                "hole_diameter": 0.06238136440515518,
+                "web_pitch_circle_diameter": 0.44038596749305725,
+                "reference_chord_ratio": 0.7657036781311035
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.9999994425012845,
+              "flange": 3.352050715157989e-09,
+              "bearing": 1.0490221030042466e-08,
+              "unknown": 5.436564435990697e-07
+            }
+          },
+          "failures": [
+            "engineering feature extraction failure"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {
+            "hole_count/neural": {
+              "reference": 0,
+              "estimate": 5,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "hole_count/analytical": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "hole_count/fused": {
+              "reference": 0,
+              "estimate": 5,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "scene-0003",
+      "image": "spur_gear/012.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-spur_gear-012-0",
+          "category": "spur_gear",
+          "selected_index": 0,
+          "box_iou": 0.8604177219663325,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "spur_gear",
+            "winner": "spur_gear",
+            "neural": {
+              "counts": {
+                "tooth_count": 38,
+                "hole_count": 5
+              },
+              "ratios": {
+                "outer_diameter": 0.8923014402389526,
+                "bore_diameter": 0.20654338598251343,
+                "face_width": 0.1576339304447174,
+                "hub_diameter": 0.3972569704055786,
+                "hub_length": 0.10010678321123123,
+                "keyway_width": 0.04157332330942154,
+                "keyway_depth": 0.012412916868925095,
+                "hole_diameter": 0.06217559427022934,
+                "web_pitch_circle_diameter": 0.5223796367645264,
+                "reference_chord_ratio": 0.8912093043327332
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.99999960309183,
+              "flange": 2.2645216018512246e-07,
+              "bearing": 1.6770497529610058e-07,
+              "unknown": 2.7510345484881032e-09
+            }
+          },
+          "failures": [],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        },
+        {
+          "component_id": "external-spur_gear-012-1",
+          "category": "spur_gear",
+          "selected_index": 2,
+          "box_iou": 0.7371471774193549,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "spur_gear",
+            "winner": "spur_gear",
+            "neural": {
+              "counts": {
+                "tooth_count": 34,
+                "hole_count": 5
+              },
+              "ratios": {
+                "outer_diameter": 0.9398515224456787,
+                "bore_diameter": 0.24110904335975647,
+                "face_width": 0.1481422781944275,
+                "hub_diameter": 0.393489271402359,
+                "hub_length": 0.0902496874332428,
+                "keyway_width": 0.04774421453475952,
+                "keyway_depth": 0.02054709941148758,
+                "hole_diameter": 0.06524097174406052,
+                "web_pitch_circle_diameter": 0.5135836601257324,
+                "reference_chord_ratio": 0.9031010866165161
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.99980316680426,
+              "flange": 1.403178075729542e-06,
+              "bearing": 0.00019481465393105763,
+              "unknown": 6.153637334027799e-07
+            }
+          },
+          "failures": [],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        },
+        {
+          "component_id": "external-spur_gear-012-2",
+          "category": "spur_gear",
+          "selected_index": 1,
+          "box_iou": 0.9008157093263476,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "spur_gear",
+            "winner": "spur_gear",
+            "neural": {
+              "counts": {
+                "tooth_count": 38,
+                "hole_count": 5
+              },
+              "ratios": {
+                "outer_diameter": 0.8846390247344971,
+                "bore_diameter": 0.21502608060836792,
+                "face_width": 0.17549443244934082,
+                "hub_diameter": 0.3715750277042389,
+                "hub_length": 0.10012269020080566,
+                "keyway_width": 0.032970041036605835,
+                "keyway_depth": 0.011814353987574577,
+                "hole_diameter": 0.0717557892203331,
+                "web_pitch_circle_diameter": 0.5518742799758911,
+                "reference_chord_ratio": 0.8962938785552979
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.999999927419707,
+              "flange": 1.0561133771205102e-08,
+              "bearing": 6.189703333777476e-08,
+              "unknown": 1.221255336185885e-10
+            }
+          },
+          "failures": [],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0004",
+      "image": "spur_gear/013.jpg",
+      "exhaustive": true,
+      "objects": [
+        {
+          "component_id": "external-spur_gear-013-0",
+          "category": "spur_gear",
+          "selected_index": 0,
+          "box_iou": 0.9161866063162226,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "spur_gear",
+            "winner": "spur_gear",
+            "neural": {
+              "counts": {
+                "tooth_count": 38,
+                "hole_count": 5
+              },
+              "ratios": {
+                "outer_diameter": 0.7485392689704895,
+                "bore_diameter": 0.20122668147087097,
+                "face_width": 0.16589370369911194,
+                "hub_diameter": 0.2958213984966278,
+                "hub_length": 0.08285583555698395,
+                "keyway_width": 0.03228387236595154,
+                "keyway_depth": -0.0004916696343570948,
+                "hole_diameter": 0.045919500291347504,
+                "web_pitch_circle_diameter": 0.44979313015937805,
+                "reference_chord_ratio": 0.6792680621147156
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.9993551908494342,
+              "flange": 9.507021885017885e-06,
+              "bearing": 0.0006352630203760825,
+              "unknown": 3.910830460924565e-08
+            }
+          },
+          "failures": [],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0005",
+      "image": "spur_gear/015.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-spur_gear-015-0",
+          "category": "spur_gear",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "spur_gear",
+            "winner": "spur_gear",
+            "neural": {
+              "counts": {
+                "tooth_count": 20,
+                "hole_count": 5
+              },
+              "ratios": {
+                "outer_diameter": 0.9125959873199463,
+                "bore_diameter": 0.21649743616580963,
+                "face_width": 0.11876684427261353,
+                "hub_diameter": 0.3648388683795929,
+                "hub_length": 0.06695374101400375,
+                "keyway_width": 0.020658748224377632,
+                "keyway_depth": 0.011741146445274353,
+                "hole_diameter": 0.07265867292881012,
+                "web_pitch_circle_diameter": 0.5250303149223328,
+                "reference_chord_ratio": 0.8687589168548584
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.9996276001882601,
+              "flange": 8.397454234152905e-07,
+              "bearing": 8.564678851211007e-05,
+              "unknown": 0.0002859132778042612
+            }
+          },
+          "failures": [
+            "candidate filtering rejection"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [
+              {
+                "stage": "decoder_quality",
+                "count": 22,
+                "best_box_iou": 0.99765625,
+                "example": {
+                  "mask": "proposal-000.png",
+                  "score": 0.703125,
+                  "stability": 0.5346930027008057
+                }
+              },
+              {
+                "stage": "candidate_limit",
+                "count": 1,
+                "best_box_iou": 0.740295796574987,
+                "example": {
+                  "mask": "proposal-064.png",
+                  "rank": 0.7622086524882693
+                }
+              }
+            ],
+            "best_selected_box_iou": 0.10451478982874936,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0006",
+      "image": "spur_gear/018.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-spur_gear-018-0",
+          "category": "spur_gear",
+          "selected_index": 0,
+          "box_iou": 0.9265833906045067,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.7639306783676147,
+                "inner_diameter": 0.3803682029247284,
+                "width": 0.19136910140514374,
+                "inner_ring_od": 0.4871428310871124,
+                "outer_ring_id": 0.6673537492752075,
+                "rolling_element_diameter": 0.09278889000415802,
+                "pitch_diameter": 0.5641513466835022,
+                "reference_chord_ratio": 0.6827263832092285
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.00023199663379178389,
+              "flange": 2.1266428081881455e-05,
+              "bearing": 0.999731180310784,
+              "unknown": 1.5556627342357107e-05
+            }
+          },
+          "failures": [
+            "classification error"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": "reference_crop_also_incorrect",
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0007",
+      "image": "spur_gear/022.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-spur_gear-022-0",
+          "category": "spur_gear",
+          "selected_index": 0,
+          "box_iou": 0.9276923076923077,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "spur_gear",
+            "winner": "spur_gear",
+            "neural": {
+              "counts": {
+                "tooth_count": 38,
+                "hole_count": 5
+              },
+              "ratios": {
+                "outer_diameter": 0.7900072336196899,
+                "bore_diameter": 0.18834571540355682,
+                "face_width": 0.11261101067066193,
+                "hub_diameter": 0.3135632574558258,
+                "hub_length": 0.06502045691013336,
+                "keyway_width": 0.020563559606671333,
+                "keyway_depth": 0.010854232124984264,
+                "hole_diameter": 0.054019294679164886,
+                "web_pitch_circle_diameter": 0.4453398287296295,
+                "reference_chord_ratio": 0.7795955538749695
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.9999989425286546,
+              "flange": 5.251943310530712e-07,
+              "bearing": 8.4552749394672e-09,
+              "unknown": 5.238217394334359e-07
+            }
+          },
+          "failures": [],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0008",
+      "image": "spur_gear/033.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-spur_gear-033-0",
+          "category": "spur_gear",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.8368969559669495,
+                "inner_diameter": 0.36002007126808167,
+                "width": 0.22332371771335602,
+                "inner_ring_od": 0.5118924379348755,
+                "outer_ring_id": 0.7244430780410767,
+                "rolling_element_diameter": 0.11900533735752106,
+                "pitch_diameter": 0.6083664298057556,
+                "reference_chord_ratio": 0.7654243111610413
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.11879056264629087,
+              "flange": 0.0071155481688577,
+              "bearing": 0.8739758786495725,
+              "unknown": 0.00011801053527892347
+            }
+          },
+          "failures": [
+            "candidate filtering rejection"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [
+              {
+                "stage": "decoder_quality",
+                "count": 13,
+                "best_box_iou": 0.9739583333333334,
+                "example": {
+                  "mask": "proposal-014.png",
+                  "score": 0.416015625,
+                  "stability": 0.3275555968284607
+                }
+              },
+              {
+                "stage": "mask_quality",
+                "count": 1,
+                "best_box_iou": 0.5442708333333334,
+                "example": {
+                  "mask": "proposal-056.png",
+                  "score": 0.78515625,
+                  "stability": 0.9677680730819702,
+                  "flags": [
+                    "background_border"
+                  ]
+                }
+              }
+            ],
+            "best_selected_box_iou": 0.13431455158264946,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        },
+        {
+          "component_id": "external-spur_gear-033-1",
+          "category": "spur_gear",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "spur_gear",
+            "winner": "spur_gear",
+            "neural": {
+              "counts": {
+                "tooth_count": 33,
+                "hole_count": 5
+              },
+              "ratios": {
+                "outer_diameter": 0.8396205902099609,
+                "bore_diameter": 0.21112161874771118,
+                "face_width": 0.12143605947494507,
+                "hub_diameter": 0.32817596197128296,
+                "hub_length": 0.1088029220700264,
+                "keyway_width": 0.016067804768681526,
+                "keyway_depth": 0.007803577929735184,
+                "hole_diameter": 0.06923402845859528,
+                "web_pitch_circle_diameter": 0.49163106083869934,
+                "reference_chord_ratio": 0.8495055437088013
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.8911298037243621,
+              "flange": 0.004182722008386831,
+              "bearing": 0.10468685885070945,
+              "unknown": 6.154165415733057e-07
+            }
+          },
+          "failures": [
+            "candidate filtering rejection"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [
+              {
+                "stage": "decoder_quality",
+                "count": 8,
+                "best_box_iou": 0.8545131861056042,
+                "example": {
+                  "mask": "proposal-019.png",
+                  "score": 0.328125,
+                  "stability": 0.06529556959867477
+                }
+              }
+            ],
+            "best_selected_box_iou": 0.1670422001347709,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0009",
+      "image": "spur_gear/039.jpg",
+      "exhaustive": true,
+      "objects": [
+        {
+          "component_id": "external-spur_gear-039-0",
+          "category": "spur_gear",
+          "selected_index": 0,
+          "box_iou": 0.9541534496431404,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 12
+              },
+              "ratios": {
+                "outer_diameter": 0.8357487320899963,
+                "inner_diameter": 0.40040507912635803,
+                "width": 0.19919952750205994,
+                "inner_ring_od": 0.5343136191368103,
+                "outer_ring_id": 0.7236118912696838,
+                "rolling_element_diameter": 0.11461934447288513,
+                "pitch_diameter": 0.6058626174926758,
+                "reference_chord_ratio": 0.8316047787666321
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.38175279786071653,
+              "flange": 2.9578181780663795e-05,
+              "bearing": 0.6182150413197016,
+              "unknown": 2.582637801212807e-06
+            }
+          },
+          "failures": [
+            "classification error"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": "reference_crop_also_incorrect",
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0010",
+      "image": "flange/001.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-flange-001-0",
+          "category": "flange",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "unknown",
+            "winner": "unknown",
+            "neural": {
+              "counts": {},
+              "ratios": {}
+            },
+            "probabilities": {
+              "spur_gear": 0.004978812376433321,
+              "flange": 0.0001260297525642016,
+              "bearing": 0.0005907100150642585,
+              "unknown": 0.9943044478559382
+            }
+          },
+          "failures": [
+            "no suitable proposal"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [],
+            "best_selected_box_iou": 0.4083688383510623,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0011",
+      "image": "flange/004.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-flange-004-0",
+          "category": "flange",
+          "selected_index": 0,
+          "box_iou": 0.9600054488489307,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.9865248799324036,
+                "inner_diameter": 0.5302352905273438,
+                "width": 0.22966307401657104,
+                "inner_ring_od": 0.6542253494262695,
+                "outer_ring_id": 0.8631143569946289,
+                "rolling_element_diameter": 0.1039501279592514,
+                "pitch_diameter": 0.7433899641036987,
+                "reference_chord_ratio": 0.9568745493888855
+              }
+            },
+            "probabilities": {
+              "spur_gear": 1.9361079703057285e-05,
+              "flange": 0.021204118916914372,
+              "bearing": 0.978770523673735,
+              "unknown": 5.996329647597504e-06
+            }
+          },
+          "failures": [],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        },
+        {
+          "component_id": "external-flange-004-1",
+          "category": "flange",
+          "selected_index": 2,
+          "box_iou": 0.6537308845001153,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.9705132842063904,
+                "inner_diameter": 0.47926920652389526,
+                "width": 0.22028711438179016,
+                "inner_ring_od": 0.6103776693344116,
+                "outer_ring_id": 0.8343290090560913,
+                "rolling_element_diameter": 0.12637534737586975,
+                "pitch_diameter": 0.7110633254051208,
+                "reference_chord_ratio": 0.9854575991630554
+              }
+            },
+            "probabilities": {
+              "spur_gear": 2.0162351073796075e-07,
+              "flange": 0.020586431574851457,
+              "bearing": 0.9794129777245322,
+              "unknown": 3.890771056861948e-07
+            }
+          },
+          "failures": [],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0012",
+      "image": "flange/005.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-flange-005-0",
+          "category": "flange",
+          "selected_index": 0,
+          "box_iou": 0.916721832384483,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.9988115429878235,
+                "inner_diameter": 0.4955369830131531,
+                "width": 0.2353447675704956,
+                "inner_ring_od": 0.6311972737312317,
+                "outer_ring_id": 0.8642470836639404,
+                "rolling_element_diameter": 0.13798503577709198,
+                "pitch_diameter": 0.7691121697425842,
+                "reference_chord_ratio": 0.9635857939720154
+              }
+            },
+            "probabilities": {
+              "spur_gear": 9.168267931437971e-09,
+              "flange": 6.326064119206244e-06,
+              "bearing": 0.9999936634324726,
+              "unknown": 1.3351401678235992e-09
+            }
+          },
+          "failures": [
+            "classification error"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": "reference_crop_also_incorrect",
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0013",
+      "image": "flange/007.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-flange-007-0",
+          "category": "flange",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 11
+              },
+              "ratios": {
+                "outer_diameter": 0.993158757686615,
+                "inner_diameter": 0.5154697895050049,
+                "width": 0.21941004693508148,
+                "inner_ring_od": 0.6426097750663757,
+                "outer_ring_id": 0.8597596883773804,
+                "rolling_element_diameter": 0.11686285585165024,
+                "pitch_diameter": 0.7355702519416809,
+                "reference_chord_ratio": 0.9707415103912354
+              }
+            },
+            "probabilities": {
+              "spur_gear": 5.563761378900573e-06,
+              "flange": 0.0025905423311863283,
+              "bearing": 0.99738283970925,
+              "unknown": 2.1054198184902675e-05
+            }
+          },
+          "failures": [
+            "candidate filtering rejection"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [
+              {
+                "stage": "decoder_quality",
+                "count": 11,
+                "best_box_iou": 0.7163295477899985,
+                "example": {
+                  "mask": "proposal-020.png",
+                  "score": 0.2080078125,
+                  "stability": 0.003492246614769101
+                }
+              },
+              {
+                "stage": "mask_quality",
+                "count": 1,
+                "best_box_iou": 0.60341796875,
+                "example": {
+                  "mask": "proposal-039.png",
+                  "score": 0.9296875,
+                  "stability": 0.8954302668571472,
+                  "flags": [
+                    "background_border"
+                  ]
+                }
+              },
+              {
+                "stage": "overlap_suppression",
+                "count": 10,
+                "best_box_iou": 0.6570856689132346,
+                "example": {
+                  "mask": "proposal-063.png",
+                  "rank": 0.6877933418830567
+                }
+              }
+            ],
+            "best_selected_box_iou": 0.4945239636614568,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0014",
+      "image": "flange/008.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-flange-008-0",
+          "category": "flange",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 12
+              },
+              "ratios": {
+                "outer_diameter": 0.8898013234138489,
+                "inner_diameter": 0.4599820077419281,
+                "width": 0.2330663502216339,
+                "inner_ring_od": 0.5769115686416626,
+                "outer_ring_id": 0.7757540941238403,
+                "rolling_element_diameter": 0.10346861928701401,
+                "pitch_diameter": 0.6236487030982971,
+                "reference_chord_ratio": 0.8833118081092834
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.03928821922495074,
+              "flange": 0.0005617225671349668,
+              "bearing": 0.9597331989463722,
+              "unknown": 0.00041685926154213935
+            }
+          },
+          "failures": [
+            "no suitable proposal"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [],
+            "best_selected_box_iou": 0.41358337557019764,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        },
+        {
+          "component_id": "external-flange-008-1",
+          "category": "flange",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 12
+              },
+              "ratios": {
+                "outer_diameter": 0.9045677781105042,
+                "inner_diameter": 0.42978355288505554,
+                "width": 0.238732248544693,
+                "inner_ring_od": 0.5633124709129333,
+                "outer_ring_id": 0.7795524597167969,
+                "rolling_element_diameter": 0.10652612149715424,
+                "pitch_diameter": 0.5800554156303406,
+                "reference_chord_ratio": 0.8786593675613403
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.008395921552265734,
+              "flange": 0.0009971787565705584,
+              "bearing": 0.5853037684845251,
+              "unknown": 0.4053031312066385
+            }
+          },
+          "failures": [
+            "no suitable proposal"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [],
+            "best_selected_box_iou": 0.1251700680272109,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0015",
+      "image": "flange/009.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-flange-009-0",
+          "category": "flange",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "spur_gear",
+            "winner": "spur_gear",
+            "neural": {
+              "counts": {
+                "tooth_count": 25,
+                "hole_count": 5
+              },
+              "ratios": {
+                "outer_diameter": 0.9029741883277893,
+                "bore_diameter": 0.18885427713394165,
+                "face_width": 0.22681672871112823,
+                "hub_diameter": 0.3547365367412567,
+                "hub_length": 0.1300445795059204,
+                "keyway_width": 0.0010953359305858612,
+                "keyway_depth": 0.004610016942024231,
+                "hole_diameter": 0.06492436677217484,
+                "web_pitch_circle_diameter": 0.5599485635757446,
+                "reference_chord_ratio": 0.8743948340415955
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.9999000960450792,
+              "flange": 2.686967983017245e-05,
+              "bearing": 1.9041065808695955e-05,
+              "unknown": 5.399320928192619e-05
+            }
+          },
+          "failures": [
+            "no suitable proposal"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [],
+            "best_selected_box_iou": 0.108637020327948,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0016",
+      "image": "flange/010.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-flange-010-0",
+          "category": "flange",
+          "selected_index": 0,
+          "box_iou": 0.9451280051294594,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.9165287017822266,
+                "inner_diameter": 0.503146767616272,
+                "width": 0.22879540920257568,
+                "inner_ring_od": 0.6196385025978088,
+                "outer_ring_id": 0.8060935735702515,
+                "rolling_element_diameter": 0.10231386870145798,
+                "pitch_diameter": 0.6985601186752319,
+                "reference_chord_ratio": 0.8468884825706482
+              }
+            },
+            "probabilities": {
+              "spur_gear": 6.4159865025544e-05,
+              "flange": 0.008414046044790131,
+              "bearing": 0.9912315990925941,
+              "unknown": 0.0002901949975903645
+            }
+          },
+          "failures": [
+            "classification error"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": "reference_crop_also_incorrect",
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0017",
+      "image": "flange/013.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-flange-013-0",
+          "category": "flange",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 10
+              },
+              "ratios": {
+                "outer_diameter": 0.883605420589447,
+                "inner_diameter": 0.4812832176685333,
+                "width": 0.18965749442577362,
+                "inner_ring_od": 0.6003149151802063,
+                "outer_ring_id": 0.7751609086990356,
+                "rolling_element_diameter": 0.10324238985776901,
+                "pitch_diameter": 0.6518200039863586,
+                "reference_chord_ratio": 0.7992271780967712
+              }
+            },
+            "probabilities": {
+              "spur_gear": 7.23723675118303e-05,
+              "flange": 0.0007523335031241354,
+              "bearing": 0.8423602967319486,
+              "unknown": 0.1568149973974153
+            }
+          },
+          "failures": [
+            "candidate filtering rejection"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [
+              {
+                "stage": "decoder_quality",
+                "count": 3,
+                "best_box_iou": 0.5959898701238354,
+                "example": {
+                  "mask": "proposal-025.png",
+                  "score": 0.189453125,
+                  "stability": 0.08288133889436722
+                }
+              }
+            ],
+            "best_selected_box_iou": 0.33125119336624753,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0018",
+      "image": "flange/021.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-flange-021-0",
+          "category": "flange",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.9485999941825867,
+                "inner_diameter": 0.5463839769363403,
+                "width": 0.20963768661022186,
+                "inner_ring_od": 0.6608580350875854,
+                "outer_ring_id": 0.8304961323738098,
+                "rolling_element_diameter": 0.09108047187328339,
+                "pitch_diameter": 0.7435534596443176,
+                "reference_chord_ratio": 0.9369995594024658
+              }
+            },
+            "probabilities": {
+              "spur_gear": 0.0034123047887670167,
+              "flange": 0.03486280658851776,
+              "bearing": 0.961714581460577,
+              "unknown": 1.0307162138183987e-05
+            }
+          },
+          "failures": [
+            "candidate filtering rejection"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [
+              {
+                "stage": "decoder_quality",
+                "count": 1,
+                "best_box_iou": 0.556085671033288,
+                "example": {
+                  "mask": "proposal-043.png",
+                  "score": 0.36328125,
+                  "stability": 0.6641025543212891
+                }
+              }
+            ],
+            "best_selected_box_iou": 0.45172864351165243,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        },
+        {
+          "component_id": "external-flange-021-1",
+          "category": "flange",
+          "selected_index": 0,
+          "box_iou": 0.7633925875223965,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.9380422234535217,
+                "inner_diameter": 0.5451250076293945,
+                "width": 0.2158227562904358,
+                "inner_ring_od": 0.653398334980011,
+                "outer_ring_id": 0.8295295238494873,
+                "rolling_element_diameter": 0.09483587741851807,
+                "pitch_diameter": 0.7098268866539001,
+                "reference_chord_ratio": 0.9374179244041443
+              }
+            },
+            "probabilities": {
+              "spur_gear": 6.6620209814545286e-06,
+              "flange": 6.268320928287705e-05,
+              "bearing": 0.999901658809716,
+              "unknown": 2.8995960019584346e-05
+            }
+          },
+          "failures": [
+            "classification error"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": "reference_crop_also_incorrect",
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0019",
+      "image": "flange/024.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-flange-024-0",
+          "category": "flange",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 10
+              },
+              "ratios": {
+                "outer_diameter": 0.8129829168319702,
+                "inner_diameter": 0.4005979001522064,
+                "width": 0.15891824662685394,
+                "inner_ring_od": 0.518239438533783,
+                "outer_ring_id": 0.6981480717658997,
+                "rolling_element_diameter": 0.10824809968471527,
+                "pitch_diameter": 0.598179042339325,
+                "reference_chord_ratio": 0.6399281024932861
+              }
+            },
+            "probabilities": {
+              "spur_gear": 5.457641911179741e-06,
+              "flange": 0.3943596178498635,
+              "bearing": 0.5666757076359793,
+              "unknown": 0.03895921687224607
+            }
+          },
+          "failures": [
+            "candidate filtering rejection"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [
+              {
+                "stage": "decoder_quality",
+                "count": 3,
+                "best_box_iou": 0.6668667466986795,
+                "example": {
+                  "mask": "proposal-034.png",
+                  "score": 0.41796875,
+                  "stability": 0.7001944780349731
+                }
+              }
+            ],
+            "best_selected_box_iou": 0.03870501579906607,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        },
+        {
+          "component_id": "external-flange-024-1",
+          "category": "flange",
+          "selected_index": 2,
+          "box_iou": 0.8150031939640107,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "flange",
+            "winner": "flange",
+            "neural": {
+              "counts": {
+                "hole_count": 6
+              },
+              "ratios": {
+                "outer_diameter": 0.9471642971038818,
+                "bore_diameter": 0.34933948516845703,
+                "thickness": 0.13970404863357544,
+                "hole_diameter": 0.12228626012802124,
+                "pitch_circle_diameter": 0.6935674548149109,
+                "hub_diameter": 0.47608673572540283,
+                "hub_height": 0.1030750498175621,
+                "raised_face_diameter": 0.5047959089279175,
+                "raised_face_height": 0.03481099009513855,
+                "reference_chord_ratio": 0.88834148645401
+              }
+            },
+            "probabilities": {
+              "spur_gear": 9.768191440073551e-05,
+              "flange": 0.6260222092527388,
+              "bearing": 0.3738516711470259,
+              "unknown": 2.8437685834775648e-05
+            }
+          },
+          "failures": [
+            "classification error",
+            "unresolved"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": "prediction_changes_with_framing",
+          "engineering_evidence": {}
+        },
+        {
+          "component_id": "external-flange-024-2",
+          "category": "flange",
+          "selected_index": null,
+          "box_iou": 0.0,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 9
+              },
+              "ratios": {
+                "outer_diameter": 0.9077637791633606,
+                "inner_diameter": 0.47220656275749207,
+                "width": 0.19308221340179443,
+                "inner_ring_od": 0.5909824371337891,
+                "outer_ring_id": 0.7897171378135681,
+                "rolling_element_diameter": 0.11106329411268234,
+                "pitch_diameter": 0.6731691956520081,
+                "reference_chord_ratio": 0.8118202090263367
+              }
+            },
+            "probabilities": {
+              "spur_gear": 1.7993040504158506e-06,
+              "flange": 0.024969245964057377,
+              "bearing": 0.9680708167077906,
+              "unknown": 0.006958138024101406
+            }
+          },
+          "failures": [
+            "candidate filtering rejection"
+          ],
+          "localization_evidence": {
+            "matching_rejected_stages": [
+              {
+                "stage": "decoder_quality",
+                "count": 2,
+                "best_box_iou": 0.8614191720564388,
+                "example": {
+                  "mask": "proposal-047.png",
+                  "score": 0.5234375,
+                  "stability": 0.705267071723938
+                }
+              }
+            ],
+            "best_selected_box_iou": 0.19965024991749064,
+            "mask_correctness_verified": false,
+            "cause_confirmed": false
+          },
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0020",
+      "image": "bearing/000.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-bearing-000-0",
+          "category": "bearing",
+          "selected_index": 0,
+          "box_iou": 0.5206511630504905,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.9653434753417969,
+                "inner_diameter": 0.45432865619659424,
+                "width": 0.21851152181625366,
+                "inner_ring_od": 0.5962836146354675,
+                "outer_ring_id": 0.8249251842498779,
+                "rolling_element_diameter": 0.13425418734550476,
+                "pitch_diameter": 0.7131654620170593,
+                "reference_chord_ratio": 0.8908961415290833
+              }
+            },
+            "probabilities": {
+              "spur_gear": 2.4009876126131416e-07,
+              "flange": 0.0008428826185533793,
+              "bearing": 0.9991568570789091,
+              "unknown": 2.0203776129032617e-08
+            }
+          },
+          "failures": [
+            "engineering feature extraction failure"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {
+            "visible_ball_count/neural": {
+              "reference": 8,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "visible_ball_count/analytical": {
+              "reference": 8,
+              "estimate": null,
+              "supported": true,
+              "upstream": "ready",
+              "status": "unavailable"
+            },
+            "visible_ball_count/fused": {
+              "reference": 8,
+              "estimate": null,
+              "supported": true,
+              "upstream": "ready",
+              "status": "unavailable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "scene-0021",
+      "image": "bearing/004.jpg",
+      "exhaustive": true,
+      "objects": [
+        {
+          "component_id": "external-bearing-004-0",
+          "category": "bearing",
+          "selected_index": 0,
+          "box_iou": 0.9101743870947174,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.8501902222633362,
+                "inner_diameter": 0.3948272168636322,
+                "width": 0.23906809091567993,
+                "inner_ring_od": 0.5169059634208679,
+                "outer_ring_id": 0.7220436334609985,
+                "rolling_element_diameter": 0.1206052377820015,
+                "pitch_diameter": 0.6160129904747009,
+                "reference_chord_ratio": 0.7950190901756287
+              }
+            },
+            "probabilities": {
+              "spur_gear": 7.364820807473018e-09,
+              "flange": 2.3515743636601e-08,
+              "bearing": 0.9999999216626964,
+              "unknown": 4.7456739222203985e-08
+            }
+          },
+          "failures": [
+            "engineering feature extraction failure"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {
+            "visible_ball_count/neural": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "visible_ball_count/analytical": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "visible_ball_count/fused": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "scene-0022",
+      "image": "bearing/005.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-bearing-005-0",
+          "category": "bearing",
+          "selected_index": 0,
+          "box_iou": 0.895201037613489,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.9547680020332336,
+                "inner_diameter": 0.4693891108036041,
+                "width": 0.23605772852897644,
+                "inner_ring_od": 0.6045740842819214,
+                "outer_ring_id": 0.8197550773620605,
+                "rolling_element_diameter": 0.12885206937789917,
+                "pitch_diameter": 0.7444784045219421,
+                "reference_chord_ratio": 0.865244448184967
+              }
+            },
+            "probabilities": {
+              "spur_gear": 3.30651875570161e-09,
+              "flange": 5.243790812826999e-06,
+              "bearing": 0.9999947512474567,
+              "unknown": 1.6552116800558305e-09
+            }
+          },
+          "failures": [
+            "engineering feature extraction failure"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {
+            "visible_ball_count/neural": {
+              "reference": 7,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "visible_ball_count/analytical": {
+              "reference": 7,
+              "estimate": null,
+              "supported": true,
+              "upstream": "ready",
+              "status": "unavailable"
+            },
+            "visible_ball_count/fused": {
+              "reference": 7,
+              "estimate": null,
+              "supported": true,
+              "upstream": "ready",
+              "status": "unavailable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "scene-0023",
+      "image": "bearing/009.jpg",
+      "exhaustive": true,
+      "objects": [
+        {
+          "component_id": "external-bearing-009-0",
+          "category": "bearing",
+          "selected_index": 1,
+          "box_iou": 0.908357331413487,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 12
+              },
+              "ratios": {
+                "outer_diameter": 0.9771715998649597,
+                "inner_diameter": 0.5284217596054077,
+                "width": 0.21937349438667297,
+                "inner_ring_od": 0.649911642074585,
+                "outer_ring_id": 0.8549832105636597,
+                "rolling_element_diameter": 0.10886567831039429,
+                "pitch_diameter": 0.7000898718833923,
+                "reference_chord_ratio": 0.9887405633926392
+              }
+            },
+            "probabilities": {
+              "spur_gear": 6.613880162839248e-09,
+              "flange": 3.4110242573568576e-05,
+              "bearing": 0.9999654073053269,
+              "unknown": 4.758382194579946e-07
+            }
+          },
+          "failures": [],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0024",
+      "image": "bearing/012.jpg",
+      "exhaustive": true,
+      "objects": [
+        {
+          "component_id": "external-bearing-012-0",
+          "category": "bearing",
+          "selected_index": 0,
+          "box_iou": 0.8423179750160253,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.9261553883552551,
+                "inner_diameter": 0.4361374080181122,
+                "width": 0.24234113097190857,
+                "inner_ring_od": 0.5708664655685425,
+                "outer_ring_id": 0.7895700335502625,
+                "rolling_element_diameter": 0.11254942417144775,
+                "pitch_diameter": 0.6660153269767761,
+                "reference_chord_ratio": 0.8233059644699097
+              }
+            },
+            "probabilities": {
+              "spur_gear": 1.6342321354778253e-07,
+              "flange": 1.233725450332064e-07,
+              "bearing": 0.999999001100205,
+              "unknown": 7.121040363529263e-07
+            }
+          },
+          "failures": [
+            "engineering feature extraction failure"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {
+            "visible_ball_count/neural": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "visible_ball_count/analytical": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "visible_ball_count/fused": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "scene-0025",
+      "image": "bearing/013.jpg",
+      "exhaustive": true,
+      "objects": [
+        {
+          "component_id": "external-bearing-013-0",
+          "category": "bearing",
+          "selected_index": 0,
+          "box_iou": 0.797752348139945,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 10
+              },
+              "ratios": {
+                "outer_diameter": 0.9459443688392639,
+                "inner_diameter": 0.5000503063201904,
+                "width": 0.22754786908626556,
+                "inner_ring_od": 0.6246829032897949,
+                "outer_ring_id": 0.8223857283592224,
+                "rolling_element_diameter": 0.11721482872962952,
+                "pitch_diameter": 0.7150236964225769,
+                "reference_chord_ratio": 0.9158759117126465
+              }
+            },
+            "probabilities": {
+              "spur_gear": 2.869067011074223e-10,
+              "flange": 1.1129819128683566e-06,
+              "bearing": 0.9999988779629321,
+              "unknown": 8.768248231881798e-09
+            }
+          },
+          "failures": [],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0026",
+      "image": "bearing/017.jpg",
+      "exhaustive": false,
+      "objects": [
+        {
+          "component_id": "external-bearing-017-0",
+          "category": "bearing",
+          "selected_index": 0,
+          "box_iou": 0.7397567764398376,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.9912611842155457,
+                "inner_diameter": 0.47497081756591797,
+                "width": 0.24733880162239075,
+                "inner_ring_od": 0.6151853203773499,
+                "outer_ring_id": 0.8458750247955322,
+                "rolling_element_diameter": 0.1220923364162445,
+                "pitch_diameter": 0.71649569272995,
+                "reference_chord_ratio": 0.9777454733848572
+              }
+            },
+            "probabilities": {
+              "spur_gear": 4.457793363676326e-10,
+              "flange": 2.4019880990208624e-07,
+              "bearing": 0.9999995955267067,
+              "unknown": 1.6382870417030915e-07
+            }
+          },
+          "failures": [
+            "engineering feature extraction failure"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {
+            "visible_ball_count/neural": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "visible_ball_count/analytical": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "visible_ball_count/fused": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scene": "scene-0027",
+      "image": "bearing/019.jpg",
+      "exhaustive": true,
+      "objects": [
+        {
+          "component_id": "external-bearing-019-0",
+          "category": "bearing",
+          "selected_index": 0,
+          "box_iou": 0.8185249519525187,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 12
+              },
+              "ratios": {
+                "outer_diameter": 0.9941332936286926,
+                "inner_diameter": 0.4669255316257477,
+                "width": 0.2504839301109314,
+                "inner_ring_od": 0.6114153861999512,
+                "outer_ring_id": 0.8482769727706909,
+                "rolling_element_diameter": 0.1304616630077362,
+                "pitch_diameter": 0.7159932255744934,
+                "reference_chord_ratio": 0.9946017861366272
+              }
+            },
+            "probabilities": {
+              "spur_gear": 2.1884827391630234e-08,
+              "flange": 2.0213915569308443e-05,
+              "bearing": 0.9999789748972759,
+              "unknown": 7.893023274664473e-07
+            }
+          },
+          "failures": [],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0028",
+      "image": "bearing/021.jpg",
+      "exhaustive": true,
+      "objects": [
+        {
+          "component_id": "external-bearing-021-0",
+          "category": "bearing",
+          "selected_index": 1,
+          "box_iou": 0.8708763164868818,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 11
+              },
+              "ratios": {
+                "outer_diameter": 0.975108802318573,
+                "inner_diameter": 0.5191044807434082,
+                "width": 0.2194480299949646,
+                "inner_ring_od": 0.6417877078056335,
+                "outer_ring_id": 0.8491672277450562,
+                "rolling_element_diameter": 0.10831405222415924,
+                "pitch_diameter": 0.720900297164917,
+                "reference_chord_ratio": 0.9766054153442383
+              }
+            },
+            "probabilities": {
+              "spur_gear": 4.9420433619791695e-09,
+              "flange": 6.375261991213132e-07,
+              "bearing": 0.999999332330242,
+              "unknown": 2.520151561799345e-08
+            }
+          },
+          "failures": [],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {}
+        }
+      ]
+    },
+    {
+      "scene": "scene-0029",
+      "image": "bearing/036.jpg",
+      "exhaustive": true,
+      "objects": [
+        {
+          "component_id": "external-bearing-036-0",
+          "category": "bearing",
+          "selected_index": 0,
+          "box_iou": 0.8134118456464113,
+          "mask_iou": null,
+          "annotated_crop": {
+            "category": "bearing",
+            "winner": "bearing",
+            "neural": {
+              "counts": {
+                "rolling_element_count": 8
+              },
+              "ratios": {
+                "outer_diameter": 0.871597170829773,
+                "inner_diameter": 0.45451828837394714,
+                "width": 0.21154746413230896,
+                "inner_ring_od": 0.5652083158493042,
+                "outer_ring_id": 0.7539875507354736,
+                "rolling_element_diameter": 0.10507586598396301,
+                "pitch_diameter": 0.6457460522651672,
+                "reference_chord_ratio": 0.8483098745346069
+              }
+            },
+            "probabilities": {
+              "spur_gear": 1.0894504068188678e-09,
+              "flange": 2.1291390027324277e-08,
+              "bearing": 0.9999998914604309,
+              "unknown": 8.615872853782177e-08
+            }
+          },
+          "failures": [
+            "engineering feature extraction failure"
+          ],
+          "localization_evidence": null,
+          "classification_evidence": null,
+          "engineering_evidence": {
+            "visible_ball_count/neural": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "visible_ball_count/analytical": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            },
+            "visible_ball_count/fused": {
+              "reference": 0,
+              "estimate": null,
+              "supported": false,
+              "upstream": "ready",
+              "status": "unsupported_target"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "localization_misses": [
+    {
+      "scene": "scene-0001",
+      "component_id": "external-spur_gear-007-0",
+      "reviewed_stage": "decoder_quality",
+      "evidence": {
+        "matching_rejected_stages": [
+          {
+            "stage": "decoder_quality",
+            "count": 6,
+            "best_box_iou": 0.8647177958829663,
+            "example": {
+              "mask": "proposal-024.png",
+              "score": 0.0233154296875,
+              "stability": 0.8680915236473083
+            }
+          }
+        ],
+        "best_selected_box_iou": 0.1663327025121526,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0005",
+      "component_id": "external-spur_gear-015-0",
+      "reviewed_stage": "candidate_limit",
+      "evidence": {
+        "matching_rejected_stages": [
+          {
+            "stage": "decoder_quality",
+            "count": 22,
+            "best_box_iou": 0.99765625,
+            "example": {
+              "mask": "proposal-000.png",
+              "score": 0.703125,
+              "stability": 0.5346930027008057
+            }
+          },
+          {
+            "stage": "candidate_limit",
+            "count": 1,
+            "best_box_iou": 0.740295796574987,
+            "example": {
+              "mask": "proposal-064.png",
+              "rank": 0.7622086524882693
+            }
+          }
+        ],
+        "best_selected_box_iou": 0.10451478982874936,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0008",
+      "component_id": "external-spur_gear-033-0",
+      "reviewed_stage": "decoder_quality",
+      "evidence": {
+        "matching_rejected_stages": [
+          {
+            "stage": "decoder_quality",
+            "count": 13,
+            "best_box_iou": 0.9739583333333334,
+            "example": {
+              "mask": "proposal-014.png",
+              "score": 0.416015625,
+              "stability": 0.3275555968284607
+            }
+          },
+          {
+            "stage": "mask_quality",
+            "count": 1,
+            "best_box_iou": 0.5442708333333334,
+            "example": {
+              "mask": "proposal-056.png",
+              "score": 0.78515625,
+              "stability": 0.9677680730819702,
+              "flags": [
+                "background_border"
+              ]
+            }
+          }
+        ],
+        "best_selected_box_iou": 0.13431455158264946,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0008",
+      "component_id": "external-spur_gear-033-1",
+      "reviewed_stage": "decoder_quality",
+      "evidence": {
+        "matching_rejected_stages": [
+          {
+            "stage": "decoder_quality",
+            "count": 8,
+            "best_box_iou": 0.8545131861056042,
+            "example": {
+              "mask": "proposal-019.png",
+              "score": 0.328125,
+              "stability": 0.06529556959867477
+            }
+          }
+        ],
+        "best_selected_box_iou": 0.1670422001347709,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0010",
+      "component_id": "external-flange-001-0",
+      "reviewed_stage": "no_matching_whole_part_box",
+      "evidence": {
+        "matching_rejected_stages": [],
+        "best_selected_box_iou": 0.4083688383510623,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0013",
+      "component_id": "external-flange-007-0",
+      "reviewed_stage": "overlap_suppression",
+      "evidence": {
+        "matching_rejected_stages": [
+          {
+            "stage": "decoder_quality",
+            "count": 11,
+            "best_box_iou": 0.7163295477899985,
+            "example": {
+              "mask": "proposal-020.png",
+              "score": 0.2080078125,
+              "stability": 0.003492246614769101
+            }
+          },
+          {
+            "stage": "mask_quality",
+            "count": 1,
+            "best_box_iou": 0.60341796875,
+            "example": {
+              "mask": "proposal-039.png",
+              "score": 0.9296875,
+              "stability": 0.8954302668571472,
+              "flags": [
+                "background_border"
+              ]
+            }
+          },
+          {
+            "stage": "overlap_suppression",
+            "count": 10,
+            "best_box_iou": 0.6570856689132346,
+            "example": {
+              "mask": "proposal-063.png",
+              "rank": 0.6877933418830567
+            }
+          }
+        ],
+        "best_selected_box_iou": 0.4945239636614568,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0014",
+      "component_id": "external-flange-008-0",
+      "reviewed_stage": "no_matching_whole_part_box",
+      "evidence": {
+        "matching_rejected_stages": [],
+        "best_selected_box_iou": 0.41358337557019764,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0014",
+      "component_id": "external-flange-008-1",
+      "reviewed_stage": "no_matching_whole_part_box",
+      "evidence": {
+        "matching_rejected_stages": [],
+        "best_selected_box_iou": 0.1251700680272109,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0015",
+      "component_id": "external-flange-009-0",
+      "reviewed_stage": "no_matching_whole_part_box",
+      "evidence": {
+        "matching_rejected_stages": [],
+        "best_selected_box_iou": 0.108637020327948,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0017",
+      "component_id": "external-flange-013-0",
+      "reviewed_stage": "decoder_quality",
+      "evidence": {
+        "matching_rejected_stages": [
+          {
+            "stage": "decoder_quality",
+            "count": 3,
+            "best_box_iou": 0.5959898701238354,
+            "example": {
+              "mask": "proposal-025.png",
+              "score": 0.189453125,
+              "stability": 0.08288133889436722
+            }
+          }
+        ],
+        "best_selected_box_iou": 0.33125119336624753,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0018",
+      "component_id": "external-flange-021-0",
+      "reviewed_stage": "decoder_quality",
+      "evidence": {
+        "matching_rejected_stages": [
+          {
+            "stage": "decoder_quality",
+            "count": 1,
+            "best_box_iou": 0.556085671033288,
+            "example": {
+              "mask": "proposal-043.png",
+              "score": 0.36328125,
+              "stability": 0.6641025543212891
+            }
+          }
+        ],
+        "best_selected_box_iou": 0.45172864351165243,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0019",
+      "component_id": "external-flange-024-0",
+      "reviewed_stage": "decoder_quality",
+      "evidence": {
+        "matching_rejected_stages": [
+          {
+            "stage": "decoder_quality",
+            "count": 3,
+            "best_box_iou": 0.6668667466986795,
+            "example": {
+              "mask": "proposal-034.png",
+              "score": 0.41796875,
+              "stability": 0.7001944780349731
+            }
+          }
+        ],
+        "best_selected_box_iou": 0.03870501579906607,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    },
+    {
+      "scene": "scene-0019",
+      "component_id": "external-flange-024-2",
+      "reviewed_stage": "decoder_quality",
+      "evidence": {
+        "matching_rejected_stages": [
+          {
+            "stage": "decoder_quality",
+            "count": 2,
+            "best_box_iou": 0.8614191720564388,
+            "example": {
+              "mask": "proposal-047.png",
+              "score": 0.5234375,
+              "stability": 0.705267071723938
+            }
+          }
+        ],
+        "best_selected_box_iou": 0.19965024991749064,
+        "mask_correctness_verified": false,
+        "cause_confirmed": false
+      },
+      "qualification": "Trace stage and saved mask review identify where matching coverage is lost. Recovery and mask correctness require further validation."
+    }
+  ],
+  "matched_classification_errors": [
+    {
+      "scene": "scene-0000",
+      "component_id": "external-spur_gear-001-0",
+      "reference_category": "spur_gear",
+      "predicted": "bearing",
+      "confidence": 0.9946348381758217,
+      "reference_crop": "spur_gear",
+      "finding": "prediction_changes_with_framing",
+      "visual_review": "Saved automatic crop retains the target. The framing-sensitive cases do not establish crop loss."
+    },
+    {
+      "scene": "scene-0006",
+      "component_id": "external-spur_gear-018-0",
+      "reference_category": "spur_gear",
+      "predicted": "bearing",
+      "confidence": 0.9923538632990465,
+      "reference_crop": "bearing",
+      "finding": "reference_crop_also_incorrect",
+      "visual_review": "Saved automatic crop retains the target. The framing-sensitive cases do not establish crop loss."
+    },
+    {
+      "scene": "scene-0009",
+      "component_id": "external-spur_gear-039-0",
+      "reference_category": "spur_gear",
+      "predicted": "bearing",
+      "confidence": 0.9989426564140615,
+      "reference_crop": "bearing",
+      "finding": "reference_crop_also_incorrect",
+      "visual_review": "Saved automatic crop retains the target. The framing-sensitive cases do not establish crop loss."
+    },
+    {
+      "scene": "scene-0012",
+      "component_id": "external-flange-005-0",
+      "reference_category": "flange",
+      "predicted": "bearing",
+      "confidence": 0.9999927260302153,
+      "reference_crop": "bearing",
+      "finding": "reference_crop_also_incorrect",
+      "visual_review": "Saved automatic crop retains the target. The framing-sensitive cases do not establish crop loss."
+    },
+    {
+      "scene": "scene-0016",
+      "component_id": "external-flange-010-0",
+      "reference_category": "flange",
+      "predicted": "bearing",
+      "confidence": 0.6434559378520776,
+      "reference_crop": "bearing",
+      "finding": "reference_crop_also_incorrect",
+      "visual_review": "Saved automatic crop retains the target. The framing-sensitive cases do not establish crop loss."
+    },
+    {
+      "scene": "scene-0018",
+      "component_id": "external-flange-021-1",
+      "reference_category": "flange",
+      "predicted": "unknown",
+      "confidence": 0.9984389884885799,
+      "reference_crop": "bearing",
+      "finding": "reference_crop_also_incorrect",
+      "visual_review": "Saved automatic crop retains the target. The framing-sensitive cases do not establish crop loss."
+    },
+    {
+      "scene": "scene-0019",
+      "component_id": "external-flange-024-1",
+      "reference_category": "flange",
+      "predicted": "bearing",
+      "confidence": 0.48470126024319743,
+      "reference_crop": "flange",
+      "finding": "prediction_changes_with_framing",
+      "visual_review": "Saved automatic crop retains the target. The framing-sensitive cases do not establish crop loss."
+    }
+  ],
+  "flange_training_review": {
+    "total": 549,
+    "verified": 1,
+    "provisional": 548,
+    "sample": [
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/valid/_annotations.coco.json/1012",
+        "group": "file/flange343",
+        "member": "valid/flange343_jpg.rf.3935471c5bc8a529a251890a3ead2c81.jpg",
+        "area_fraction": 0.144140625,
+        "quintile": 1,
+        "cache": "ml\\datasets\\phase4e\\a6efc2f87a3fb40fd0664498e6deab587b2ed203614508eb1288bc04c859d98f.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/15591",
+        "group": "file/flange357",
+        "member": "train/flange357_jpg.rf.f695d2f7f97bdfdbefd237b27a3285ee.jpg",
+        "area_fraction": 0.220814208984375,
+        "quintile": 1,
+        "cache": "ml\\datasets\\phase4e\\4ab39a20444b1d4dd5bba3e36723b725dcdeb9db93b5740fef8b1096e1e208fa.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/9344",
+        "group": "file/flange440",
+        "member": "train/flange440_jpg.rf.7d0576226c0c9bd0bb255d45b671bd97.jpg",
+        "area_fraction": 0.22075927734375,
+        "quintile": 1,
+        "cache": "ml\\datasets\\phase4e\\c6114f64cfe66169c87a8bb6fcadc634568306e1dceb700777430e44943586f4.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/8292",
+        "group": "file/flange466",
+        "member": "train/flange466_jpg.rf.e799366e190534b74ca994469825b573.jpg",
+        "area_fraction": 0.20635986328125,
+        "quintile": 1,
+        "cache": "ml\\datasets\\phase4e\\a56bda5488a11f33f41e0bde84549e2df46b5505ecd406d329302c5ac3eaa2c0.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/valid/_annotations.coco.json/2923",
+        "group": "file/flange041",
+        "member": "valid/flange041_jpg.rf.9bf0c0a80bf7d486cb49c37e8190bdd8.jpg",
+        "area_fraction": 0.131663818359375,
+        "quintile": 1,
+        "cache": "ml\\datasets\\phase4e\\393f9fe4c5804c917b8b37e4916822d9be1e5987563ec70b64cfc9aaf8bba3b6.zip",
+        "crop": "5-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/166",
+        "group": "file/flange042",
+        "member": "train/flange042_jpg.rf.2a615ee71fb635a5ff2b50c9644e8935.jpg",
+        "area_fraction": 0.3000732421875,
+        "quintile": 2,
+        "cache": "ml\\datasets\\phase4e\\671300f340903646d3138d9b58b9b7f46f2b757e9377cba246c8bae4d5647cf9.zip",
+        "crop": "2-crop.jpg",
+        "mask_flags": [
+          "unstable"
+        ],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/967",
+        "group": "file/flange429",
+        "member": "train/flange429_jpg.rf.35389c7ca2a5df0361f4471a5814516a.jpg",
+        "area_fraction": 0.2634735107421875,
+        "quintile": 2,
+        "cache": "ml\\datasets\\phase4e\\81ae7a553f37949fdfa89e1d820f11458000b29f517f2d1a4260b11d867d1229.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/valid/_annotations.coco.json/1751",
+        "group": "file/flange066",
+        "member": "valid/flange066_jpg.rf.61e501ae4df2c52435829f30c67e326d.jpg",
+        "area_fraction": 0.319605712890625,
+        "quintile": 2,
+        "cache": "ml\\datasets\\phase4e\\6c4bcc5a270540cc7f0c7c8044c42af40444e675672ae3db447fa4934430cc11.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/valid/_annotations.coco.json/3687",
+        "group": "file/flange241",
+        "member": "valid/flange241_jpg.rf.c21b6324c2aa32c22aa74a9a72c6b159.jpg",
+        "area_fraction": 0.3409423828125,
+        "quintile": 2,
+        "cache": "ml\\datasets\\phase4e\\db38e1beb17c237c75c0b5385d20f1e044c082f942d2f9e996dc856bbba9dcf2.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/10251",
+        "group": "file/flange255",
+        "member": "train/flange255_jpg.rf.8817f0db005f9f52494bf492f5bc700c.jpg",
+        "area_fraction": 0.3231536865234375,
+        "quintile": 2,
+        "cache": "ml\\datasets\\phase4e\\b783f3786cc00a955dd9321f5edfd11dcaf1aac71371e455788af7b362415c4a.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/valid/_annotations.coco.json/566",
+        "group": "file/flange280",
+        "member": "valid/flange280_jpg.rf.21dede27b1dc75bbf952e43d63742a6e.jpg",
+        "area_fraction": 0.3525335693359375,
+        "quintile": 3,
+        "cache": "ml\\datasets\\phase4e\\791fc0d8aae9d10a84110d96b10a219cd3fd054f9f047d2dc70675d08884fe80.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/valid/_annotations.coco.json/3702",
+        "group": "file/flange439",
+        "member": "valid/flange439_jpg.rf.c4c116c3eac6c5162a564b4b7a286034.jpg",
+        "area_fraction": 0.427841796875,
+        "quintile": 3,
+        "cache": "ml\\datasets\\phase4e\\403af753147ca6e4e5f23e6e1ebf8b24ce1e4a9b851f903f1b33f8c0a5b2efb3.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [
+          "unstable"
+        ],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/13851",
+        "group": "file/flange497",
+        "member": "train/flange497_jpg.rf.17aef7ccd07440bd935cf6f23de4f239.jpg",
+        "area_fraction": 0.384342041015625,
+        "quintile": 3,
+        "cache": "ml\\datasets\\phase4e\\ba3f800784bddd34b89e085d6e2ed0f78ac54da8b5f60b6f16299c12aae25d2d.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/15187",
+        "group": "file/flange152",
+        "member": "train/flange152_jpg.rf.effdfab025691729439f411465b96c9b.jpg",
+        "area_fraction": 0.355517578125,
+        "quintile": 3,
+        "cache": "ml\\datasets\\phase4e\\5a97f1f29f554d427fcb1ab2b1e686b6f061add2244e269f3e38176fefa6601f.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/10858",
+        "group": "file/flange053",
+        "member": "train/flange053_jpg.rf.8ecb9fad07970cce5483b2f10c75af52.jpg",
+        "area_fraction": 0.427716064453125,
+        "quintile": 3,
+        "cache": "ml\\datasets\\phase4e\\7c1c1835ddb918ef8a5ae6cf9245c251ba1e95e613c82374db8f0d96d0937de7.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "studded wheel adapter"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/valid/_annotations.coco.json/3233",
+        "group": "file/flange159",
+        "member": "valid/flange159_jpg.rf.a903c3851126f6fd5943a1d7bb1339c8.jpg",
+        "area_fraction": 0.4750732421875,
+        "quintile": 4,
+        "cache": "ml\\datasets\\phase4e\\9f2c00d20d265e37532f4cfc2ff3dbe3b5c52681e224756fe78cdd0b66ae2134.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [
+          "clipped"
+        ],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/4589",
+        "group": "file/flange215",
+        "member": "train/flange215_jpg.rf.633bc3d152c650dfaf184ae7107fb35f.jpg",
+        "area_fraction": 0.50577880859375,
+        "quintile": 4,
+        "cache": "ml\\datasets\\phase4e\\eb0e76e9cacaf976c9bc250295f52d6caf5a62ed075b1b5a32dd0084f8560bb7.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [
+          "clipped",
+          "unstable"
+        ],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "studded wheel adapter"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/12811",
+        "group": "file/flange426",
+        "member": "train/flange426_jpg.rf.07442480d7ac7bb0116f790dfe35158b.jpg",
+        "area_fraction": 0.579315185546875,
+        "quintile": 4,
+        "cache": "ml\\datasets\\phase4e\\0a345e04ef3e0c0a50a8926f9a1538056b4fa75fac5e9d1a98a94adc03937b88.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [
+          "unstable"
+        ],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/9610",
+        "group": "file/flange013",
+        "member": "train/flange013_jpg.rf.8074249c763cc15f8c4f406206e2aa78.jpg",
+        "area_fraction": 0.48640869140625,
+        "quintile": 4,
+        "cache": "ml\\datasets\\phase4e\\5d21786335d3705b43b4b7648f077abedecc522a11e2cffcdc66bc5e41ae49f0.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/valid/_annotations.coco.json/2017",
+        "group": "file/flange420",
+        "member": "valid/flange420_jpg.rf.705a033e6de5f55c5b4b5f8b406df8fa.jpg",
+        "area_fraction": 0.514417724609375,
+        "quintile": 4,
+        "cache": "ml\\datasets\\phase4e\\a8ca5163f78904021be9e8179f94c256acb00e93591e734220692ac498858e07.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/valid/_annotations.coco.json/3616",
+        "group": "file/flange290",
+        "member": "valid/flange290_jpg.rf.bdae268c9dd32cfc3be0edf850fdc452.jpg",
+        "area_fraction": 0.5999658203125,
+        "quintile": 5,
+        "cache": "ml\\datasets\\phase4e\\7c37832f11e458bafd68437a4721315cdadf4d3f08c08ed891e7aac49d80281f.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/valid/_annotations.coco.json/759",
+        "group": "file/flange122",
+        "member": "valid/flange122_jpg.rf.2f18beddf5d1a930b00b76c3d570297b.jpg",
+        "area_fraction": 0.6953460693359375,
+        "quintile": 5,
+        "cache": "ml\\datasets\\phase4e\\d01807b7c988780a351ff63e8d79982b067ae076c7e6491f29d9dded24dd74dc.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [
+          "unstable"
+        ],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "studded wheel adapter"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/1137",
+        "group": "file/flange500",
+        "member": "train/flange500_jpg.rf.3738013d40fd52266209d9dd3a7d3018.jpg",
+        "area_fraction": 0.77562255859375,
+        "quintile": 5,
+        "cache": "ml\\datasets\\phase4e\\6da2f2abeda2f29b329a5c840a60f90c66a4f321e4c3f125956dbc5adf6c44c7.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/9641",
+        "group": "file/flange140",
+        "member": "train/flange140_jpg.rf.8139aee8c5d9ee6af0681bd6b4d7401a.jpg",
+        "area_fraction": 0.745843505859375,
+        "quintile": 5,
+        "cache": "ml\\datasets\\phase4e\\0f73382c6fd7097d55232d4cf4ccbac506e041b998a844c10eca1cce49568215.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [
+          "clipped"
+        ],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "product/catalogue flange image"
+      },
+      {
+        "id": "7711d7254881347fffc956d4bc6bc8f48873663531b397be9565cdbba0ecd91e/train/_annotations.coco.json/12286",
+        "group": "file/flange414",
+        "member": "train/flange414_jpg.rf.00664070540ae7780f1ab0e7e6810c6c.jpg",
+        "area_fraction": 0.993759765625,
+        "quintile": 5,
+        "cache": "ml\\datasets\\phase4e\\968418c12e31864d146e9345333a78f97efb90698ba84e9aa2408159eabc995b.zip",
+        "crop": "0-crop.jpg",
+        "mask_flags": [
+          "background_border",
+          "unstable"
+        ],
+        "visual_review": "plausible flange component; no definite bearing mislabel",
+        "appearance": "studded wheel adapter"
+      }
+    ],
+    "selection": "Five deterministic SHA256-ID selections per box-area quintile after retaining the largest box per filename group. Filename groups do not prove physical identity.",
+    "conclusion": "The reviewed sample supports a product-to-installed-scene visual-domain gap. It does not establish widespread label corruption or its population rate."
+  },
+  "evidence_limits": [
+    "Physical identity is unverified; physical_parts counts assigned annotation IDs.",
+    "All flange scenes remain partial. Per-class exhaustive precision and F1 lack flange support.",
+    "Duplicate comparison covered the target archive ledger and custom photos. Full-inventory independence remains unresolved.",
+    "The cohort has been inspected during development. Fresh photographs are reserved for final independent validation.",
+    "Class labels and boxes remain unchanged. Ambiguous component boundaries, clipped parts and category subtypes remain unresolved.",
+    "Ratio and tooth-count accuracy remain unmeasured. No new ground truth was inferred from predictions."
+  ],
+  "engineering_finding": "Open bearing/005 has seven visible balls, while its matched output reports shield or seal and exits ball extraction. Zero-hole targets and zero visible-ball targets are outside current analytical output support. The neural head lacks visible_ball_count and its hole_count range starts at one."
+}

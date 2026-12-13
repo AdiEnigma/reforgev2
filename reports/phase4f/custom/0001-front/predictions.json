@@ -1,0 +1,702 @@
+{
+  "path": "test_images\\bearing\\bearing_01\\front.jpeg",
+  "model": "phase4f",
+  "policy": {
+    "variant": "B",
+    "cutoff": 0.52,
+    "temperature": 0.5,
+    "fusion_threshold": 0.0
+  },
+  "legacy": null,
+  "seconds": 0.1631120000001829,
+  "classifier_device": "cuda",
+  "sam_size": "small",
+  "input_variant": "B",
+  "peak_gpu_bytes": 589324800,
+  "recoveries": [],
+  "device": "cuda",
+  "decision": "bearing",
+  "objects": [
+    {
+      "box": [
+        27,
+        26,
+        166,
+        178
+      ],
+      "score": 0.96484375,
+      "stability": 0.8017425537109375,
+      "rank": 0.9448756261904344,
+      "flags": [],
+      "category": "bearing",
+      "winner": "bearing",
+      "neural": {
+        "counts": {
+          "rolling_element_count": 8
+        },
+        "ratios": {
+          "outer_diameter": 0.9925537705421448,
+          "inner_diameter": 0.5004181861877441,
+          "width": 0.23217788338661194,
+          "inner_ring_od": 0.6372189521789551,
+          "outer_ring_id": 0.8534050583839417,
+          "rolling_element_diameter": 0.12295735627412796,
+          "pitch_diameter": 0.7307241559028625,
+          "reference_chord_ratio": 0.9444676041603088
+        }
+      },
+      "probabilities": {
+        "spur_gear": 2.2875636696243906e-11,
+        "flange": 2.5306146784337097e-06,
+        "bearing": 0.9999974410194458,
+        "unknown": 2.834300035203647e-08
+      },
+      "transform": [
+        [
+          2.1452513966480447,
+          0.0,
+          -14.44413407821229
+        ],
+        [
+          0.0,
+          2.1452513966480447,
+          -25.170391061452513
+        ]
+      ],
+      "source": "SAM2.1",
+      "geometry": {
+        "features": {
+          "outer_boundary": {
+            "name": "outer_boundary",
+            "value": 150.24928283691406,
+            "xy": [
+              95.77850341796875,
+              100.40966796875
+            ],
+            "ratio": 1.0,
+            "confidence": 0.9908729332486094,
+            "visibility": "visible",
+            "method": "SAM2.1 + ellipse",
+            "evidence": [
+              "major axis in pixels",
+              "affine face approximation"
+            ],
+            "status": "observed"
+          },
+          "bore": {
+            "name": "bore",
+            "value": 64.49024963378906,
+            "xy": [
+              97.1892574107481,
+              102.632078201869
+            ],
+            "ratio": 0.42922168023782903,
+            "confidence": 0.35,
+            "visibility": "visible",
+            "method": "concentric edge",
+            "evidence": [],
+            "status": "ambiguous"
+          },
+          "hub": {
+            "name": "hub",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "visible_width_cue": {
+            "name": "visible_width_cue",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "outer_ring": {
+            "name": "outer_ring",
+            "value": 150.24928283691406,
+            "xy": [
+              95.77850341796875,
+              100.40966796875
+            ],
+            "ratio": 1.0,
+            "confidence": 0.65,
+            "visibility": "visible",
+            "method": "outer ellipse",
+            "evidence": [],
+            "status": "estimated"
+          },
+          "inner_ring": {
+            "name": "inner_ring",
+            "value": 64.49024963378906,
+            "xy": [
+              97.1892574107481,
+              102.632078201869
+            ],
+            "ratio": 0.42922168023782903,
+            "confidence": 0.42,
+            "visibility": "visible",
+            "method": "ellipse",
+            "evidence": [],
+            "status": "ambiguous"
+          },
+          "visible_ball_count": {
+            "name": "visible_ball_count",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "rolling_elements": {
+            "name": "rolling_elements",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "cage": {
+            "name": "cage",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "shield": {
+            "name": "shield",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          }
+        },
+        "counts": {},
+        "ratios": {},
+        "details": {
+          "outer_contour": [
+            [
+              90,
+              26
+            ],
+            [
+              89,
+              27
+            ],
+            [
+              78,
+              28
+            ],
+            [
+              62,
+              35
+            ],
+            [
+              53,
+              41
+            ],
+            [
+              41,
+              53
+            ],
+            [
+              35,
+              62
+            ],
+            [
+              34,
+              66
+            ],
+            [
+              32,
+              68
+            ],
+            [
+              31,
+              73
+            ],
+            [
+              29,
+              76
+            ],
+            [
+              28,
+              89
+            ],
+            [
+              27,
+              90
+            ],
+            [
+              27,
+              102
+            ],
+            [
+              28,
+              103
+            ],
+            [
+              28,
+              112
+            ],
+            [
+              29,
+              113
+            ],
+            [
+              28,
+              114
+            ],
+            [
+              29,
+              116
+            ],
+            [
+              28,
+              117
+            ],
+            [
+              29,
+              118
+            ],
+            [
+              29,
+              123
+            ],
+            [
+              31,
+              124
+            ],
+            [
+              30,
+              126
+            ],
+            [
+              31,
+              129
+            ],
+            [
+              34,
+              131
+            ],
+            [
+              32,
+              132
+            ],
+            [
+              32,
+              133
+            ],
+            [
+              34,
+              134
+            ],
+            [
+              33,
+              135
+            ],
+            [
+              35,
+              137
+            ],
+            [
+              35,
+              139
+            ],
+            [
+              37,
+              140
+            ],
+            [
+              36,
+              141
+            ],
+            [
+              39,
+              143
+            ],
+            [
+              37,
+              144
+            ],
+            [
+              40,
+              146
+            ],
+            [
+              40,
+              148
+            ],
+            [
+              48,
+              148
+            ],
+            [
+              49,
+              149
+            ],
+            [
+              48,
+              150
+            ],
+            [
+              42,
+              150
+            ],
+            [
+              45,
+              152
+            ],
+            [
+              44,
+              153
+            ],
+            [
+              49,
+              154
+            ],
+            [
+              50,
+              155
+            ],
+            [
+              47,
+              156
+            ],
+            [
+              49,
+              157
+            ],
+            [
+              51,
+              160
+            ],
+            [
+              53,
+              160
+            ],
+            [
+              54,
+              161
+            ],
+            [
+              53,
+              162
+            ],
+            [
+              57,
+              164
+            ],
+            [
+              56,
+              165
+            ],
+            [
+              60,
+              166
+            ],
+            [
+              61,
+              168
+            ],
+            [
+              63,
+              168
+            ],
+            [
+              67,
+              171
+            ],
+            [
+              72,
+              172
+            ],
+            [
+              74,
+              174
+            ],
+            [
+              77,
+              174
+            ],
+            [
+              78,
+              175
+            ],
+            [
+              96,
+              175
+            ],
+            [
+              97,
+              176
+            ],
+            [
+              96,
+              177
+            ],
+            [
+              97,
+              177
+            ],
+            [
+              98,
+              175
+            ],
+            [
+              110,
+              175
+            ],
+            [
+              111,
+              174
+            ],
+            [
+              115,
+              174
+            ],
+            [
+              110,
+              174
+            ],
+            [
+              109,
+              173
+            ],
+            [
+              110,
+              172
+            ],
+            [
+              124,
+              171
+            ],
+            [
+              122,
+              171
+            ],
+            [
+              121,
+              170
+            ],
+            [
+              122,
+              169
+            ],
+            [
+              129,
+              168
+            ],
+            [
+              128,
+              167
+            ],
+            [
+              129,
+              166
+            ],
+            [
+              133,
+              165
+            ],
+            [
+              131,
+              164
+            ],
+            [
+              132,
+              163
+            ],
+            [
+              136,
+              162
+            ],
+            [
+              132,
+              162
+            ],
+            [
+              131,
+              161
+            ],
+            [
+              135,
+              158
+            ],
+            [
+              137,
+              160
+            ],
+            [
+              139,
+              159
+            ],
+            [
+              137,
+              158
+            ],
+            [
+              139,
+              156
+            ],
+            [
+              138,
+              155
+            ],
+            [
+              141,
+              153
+            ],
+            [
+              142,
+              151
+            ],
+            [
+              146,
+              150
+            ],
+            [
+              144,
+              149
+            ],
+            [
+              146,
+              148
+            ],
+            [
+              152,
+              141
+            ],
+            [
+              153,
+              141
+            ],
+            [
+              159,
+              132
+            ],
+            [
+              159,
+              130
+            ],
+            [
+              162,
+              125
+            ],
+            [
+              162,
+              121
+            ],
+            [
+              163,
+              120
+            ],
+            [
+              162,
+              118
+            ],
+            [
+              164,
+              115
+            ],
+            [
+              164,
+              111
+            ],
+            [
+              165,
+              110
+            ],
+            [
+              165,
+              83
+            ],
+            [
+              162,
+              75
+            ],
+            [
+              162,
+              72
+            ],
+            [
+              158,
+              65
+            ],
+            [
+              158,
+              63
+            ],
+            [
+              153,
+              55
+            ],
+            [
+              141,
+              42
+            ],
+            [
+              134,
+              37
+            ],
+            [
+              114,
+              28
+            ],
+            [
+              100,
+              27
+            ],
+            [
+              99,
+              26
+            ],
+            [
+              92,
+              26
+            ],
+            [
+              91,
+              27
+            ]
+          ],
+          "concentric_ratios": [
+            0.42922168023782903,
+            0.4882249825500569,
+            0.582632145044597,
+            0.6172451848769801,
+            0.9124134218269463
+          ]
+        },
+        "pixels": 150.24928283691406,
+        "anchor": "outer_diameter",
+        "flags": []
+      },
+      "confidence": 0.9999974410194458,
+      "fused_counts": {
+        "rolling_element_count": 8
+      }
+    }
+  ]
+}

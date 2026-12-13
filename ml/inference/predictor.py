@@ -7,9 +7,16 @@ import numpy as np
 import torch
 from PIL import Image
 from ml.datasets.loader import CLASSES,SEMANTICS
+from ml.scope import active_category
 from ml.models.parameter_registry import CATEGORY_COUNTS,CATEGORY_RATIOS,COUNT_RANGES,DISCRETE_NAMES,FEATURES,RATIO_NAMES,SUBTYPES,DEPENDENCY
 from ml.inference.calibration import normalize_evidence,scale_evidence
 from ml.inference.recipe_adapter import recipe_estimates,recipe_from_parameters,InsufficientEvidence
+
+def classify(probs, threshold):
+    """Apply the legacy confidence threshold before routing to active classes."""
+    if 1-max(probs[:-1]) >= threshold:
+        return "unknown"
+    return active_category(CLASSES[int(probs.argmax())])
 
 def median(values,weights):
     order=np.argsort(values)
@@ -75,8 +82,8 @@ class Predictor:
     def fuse(self,views):
         probs=np.mean([v["category"] for v in views],axis=0)
         idx=int(probs.argmax())
-        rejected=bool(idx==6 or 1-max(probs[:-1])>=self.threshold)
-        if rejected: idx=6
+        rejected=classify(probs,self.threshold)=="unknown"
+        if rejected: idx=CLASSES.index("unknown")
         elif self.solver_mode!="neural" and set(np.argsort(probs)[-2:])=={1,5} and abs(probs[1]-probs[5])<.22:
             from ml.inference.analytical import extract
             evidence=[]
@@ -92,7 +99,10 @@ class Predictor:
                 probs[evidence[0]]+=.22
                 probs/=probs.sum()
                 idx=int(probs.argmax())
-        cat=CLASSES[idx]
+        cat=active_category(CLASSES[idx])
+        if cat=="unknown":
+            rejected=True
+            idx=CLASSES.index(cat)
         selected=[v for v in views if v["category"].argmax()==idx]
         warnings=[]
         if len(selected)!=len(views): warnings.append("View categories disagree with the fused decision.")

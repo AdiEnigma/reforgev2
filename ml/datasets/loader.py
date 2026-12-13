@@ -56,8 +56,12 @@ class ComponentDataset:
         return [self._sample(r["component"],im) for im in r["images"]]
 
     def _sample(self,c,im):
+        return self.load_sample(self.root,c,im)
+
+    @staticmethod
+    def load_sample(root,c,im):
         def pixels(key):
-            with Image.open(self.root/im[key]) as img: return np.array(img)
+            with Image.open(root/im[key]) as img: return np.array(img)
         evidence=im["calibration"]
         inputs=dict(rgb=pixels("rgb"),calibration=evidence_for_model(evidence))
         # Inputs and targets have independent dictionaries. No camera, ID,
