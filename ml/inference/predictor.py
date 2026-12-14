@@ -27,6 +27,8 @@ class Predictor:
     solver_mode="analytical"
     standard_gear_angle=None
     strict_reconstruction=False
+    use_sam=True
+    _sam_models=None
 
     @classmethod
     def from_checkpoint(cls,path,device="cpu"):
@@ -77,7 +79,48 @@ class Predictor:
                 area_frac = float(om.mean())
                 x_o, y_o, bw_o, bh_o = cv2.boundingRect(om.astype(np.uint8)) if om.any() else (0, 0, 0, 0)
                 fill_o = float(om.sum()) / max(float(bw_o * bh_o), 1.0)
-                if area_frac < 0.008 or area_frac > 0.94 or fill_o < 0.14:
+                border_sides = sum(int(a.any()) for a in (om[0], om[-1], om[:, 0], om[:, -1])) if om.any() else 4
+                f_img = image.astype(np.float32)
+                b_px = np.concatenate([f_img[:4].reshape(-1, 3), f_img[-4:].reshape(-1, 3), f_img[:, :4].reshape(-1, 3), f_img[:, -4:].reshape(-1, 3)], 0)
+                border_std = float(np.mean(np.std(b_px, axis=0)))
+                degenerate = area_frac < 0.008 or area_frac > 0.94 or fill_o < 0.14 or border_sides >= 3
+
+                sam_weights = Path(__file__).resolve().parents[2] / "ml/pretrained/phase4e/small/model.safetensors"
+                used_sam = False
+                if self.use_sam and not full_frame_only and sam_weights.exists() and (degenerate or border_std > 12.0):
+                    try:
+                        from ml.vision4e.models import Models, crop as sam_crop
+                        if self._sam_models is None:
+                            self._sam_models = Models(device=str(self.device), size="small", tiny_fallback=False)
+                        props = self._sam_models.run(self._sam_models.segment, image, None, 5)
+                        if props:
+                            c_res = int(getattr(self, "crop_resolution", None) or self.resolution)
+                            best_pair = None
+                            for prop in props[:3]:
+                                p_mask = prop["mask"]
+                                rgb_c, _, _ = sam_crop(image, p_mask, size=c_res, occupancy=0.85)
+                                c_tensor = torch.from_numpy(rgb_c.transpose(2, 0, 1)).float().div(255.0)
+                                mean = torch.tensor([0.485, 0.456, 0.406])[:, None, None]
+                                std = torch.tensor([0.229, 0.224, 0.225])[:, None, None]
+                                c_tensor = (c_tensor - mean) / std
+                                out_s = self.model(t["full"][None].to(self.device), c_tensor[None].to(self.device), t["evidence"][None].to(self.device))
+                                p_cat = out_s["category"][0].float().softmax(-1).cpu().numpy()
+                                target_ev = float(max(p_cat[CLASSES.index(k)] for k in ("spur_gear", "flange", "bearing")))
+                                score_s = 0.88 * float(prop["rank"]) + 0.12 * target_ev
+                                if best_pair is None or score_s > best_pair[0]:
+                                    best_pair = (score_s, p_mask, out_s)
+                            if best_pair is not None:
+                                _, v["object_mask"], out_best = best_pair
+                                def arr_s(k, op): return op(out_best[k][0].float()).cpu().numpy()
+                                v.update({k: arr_s(k, lambda x: x.softmax(-1)) for k in ("category", "subtype", "counts")})
+                                v.update({k: arr_s(k, torch.sigmoid) for k in ("presence", "visibility")})
+                                v["ratios"] = arr_s("ratios", lambda x: x)
+                                v["keypoints"] = arr_s("keypoints", lambda x: x) * [w - 1, h - 1]
+                                used_sam = True
+                    except Exception:
+                        used_sam = False
+
+                if not used_sam and degenerate:
                     from ml.inference.geometric_engine import localize_object
                     loc = localize_object(image, mask=None)
                     if loc["found"] and loc["outer_contour"] is not None:

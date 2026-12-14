@@ -1,0 +1,79 @@
+{
+  "device": "cuda",
+  "checkpoint": "ml/checkpoints/phase5-hybrid/inference.pt",
+  "external": {
+    "bearing": {
+      "total": 39,
+      "correct": 18,
+      "accuracy": 0.4615,
+      "predictions": {
+        "bearing": 18,
+        "spur_gear": 9,
+        "unknown": 11,
+        "flange": 1
+      },
+      "cad_nonstrict_ok": 25,
+      "cad_strict_ok": 1,
+      "step_reimport_valid": 25,
+      "tooth_recovered": 9,
+      "hole_recovered": 5,
+      "ball_recovered": 1
+    },
+    "flange": {
+      "total": 25,
+      "correct": 1,
+      "accuracy": 0.04,
+      "predictions": {
+        "unknown": 15,
+        "bearing": 6,
+        "spur_gear": 3,
+        "flange": 1
+      },
+      "cad_nonstrict_ok": 8,
+      "cad_strict_ok": 0,
+      "step_reimport_valid": 8,
+      "tooth_recovered": 3,
+      "hole_recovered": 1,
+      "ball_recovered": 0
+    },
+    "spur_gear": {
+      "total": 40,
+      "correct": 14,
+      "accuracy": 0.35,
+      "predictions": {
+        "bearing": 7,
+        "unknown": 19,
+        "spur_gear": 14
+      },
+      "cad_nonstrict_ok": 14,
+      "cad_strict_ok": 0,
+      "step_reimport_valid": 14,
+      "tooth_recovered": 14,
+      "hole_recovered": 3,
+      "ball_recovered": 0
+    }
+  },
+  "synthetic_sample": {
+    "bearing": {
+      "total": 5,
+      "correct": 4,
+      "step_valid": 5
+    },
+    "flange": {
+      "total": 5,
+      "correct": 5,
+      "step_valid": 4
+    },
+    "spur_gear": {
+      "total": 5,
+      "correct": 4,
+      "step_valid": 3
+    }
+  },
+  "elapsed_sec": 144.05,
+  "frozen_hashes_verified": {
+    "test_images/independent/external/cohort.lock.json": "c94987c22881b6f1c2b457f0ce1bb4c0d5c73d38b92f36a4b1a82658a9c45bfb",
+    "test_images/independent/external/annotations.json": "5ef629bba37a49e3e8cf65e2517451bdfc433036c5e24397ea2f85def748e73c",
+    "ml/datasets/splits/test.jsonl": "331595362634a43ef2a8709223ab4b1ca1f4d1d37fe461ddf6c8fc1e96532979"
+  }
+}
