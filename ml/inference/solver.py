@@ -243,7 +243,30 @@ def refine(base, views, mode, gear_angle=None, strict=False):
     assumptions=[]
     diagnostics=[]
     status="approximate"
-    if cat=="flange" and any(o["details"].get("irregular_bolt_pattern") for o in observations) and not votes.get("hole_count"):
+    axial_key={"bearing":"width","flange":"thickness","spur_gear":"face_width"}.get(cat)
+    axial_prior_frac={"bearing":0.25,"flange":0.12,"spur_gear":0.15}.get(cat)
+    estimated_priors=set()
+    if not strict and axial_key and "outer_diameter" in ratios and axial_key not in measurements:
+        od_val=ratios["outer_diameter"]
+        cur_ax=ratios.get(axial_key)
+        if cur_ax is None or cur_ax<=0 or cur_ax>0.75*od_val:
+            ratios[axial_key]=od_val*axial_prior_frac
+            estimated_priors.add(axial_key)
+            assumptions.append(f"Estimated {axial_key} from single-view engineering prior ({axial_prior_frac:.0%} of outer_diameter)")
+        if cat=="flange" and sub in ("hubbed","raised_face"):
+            h_key="hub_height" if sub=="hubbed" else "raised_face_height"
+            if ratios.get(h_key,0)<=0:
+                ratios[h_key]=ratios[axial_key]*(0.60 if sub=="hubbed" else 0.15)
+                estimated_priors.add(h_key)
+                assumptions.append(f"Estimated {h_key} from single-view flange prior")
+        if cat=="spur_gear" and sub=="hubbed" and ratios.get("hub_length",0)<=0:
+            ratios["hub_length"]=ratios[axial_key]*0.80
+            estimated_priors.add("hub_length")
+            assumptions.append("Estimated hub_length from single-view gear prior")
+
+    if strict and axial_key and len(views)==1 and axial_key not in measurements:
+        unresolved.append(f"Single axial view cannot verify {axial_key}; supply an oblique or side view or disable strict mode")
+    elif cat=="flange" and any(o["details"].get("irregular_bolt_pattern") for o in observations) and not votes.get("hole_count"):
         unresolved.append("Bolt layout conflicts with regular flange recipe")
     elif cat=="spur_gear" and (analytic_keyway and sub!="keyway" or
                              sub!="webbed" and votes.get("hole_count")):
@@ -277,8 +300,9 @@ def refine(base, views, mode, gear_angle=None, strict=False):
             candidates.append(("Neural fallback",base["ratio_parameters"],base["discrete_parameters"]))
         for label,candidate,discrete in candidates:
             try:
-                recipe,assumptions=recipe_from_parameters(cat,sub,{k:v*(scale or 100) for k,v in candidate.items()},discrete,
+                recipe,recipe_assump=recipe_from_parameters(cat,sub,{k:v*(scale or 100) for k,v in candidate.items()},discrete,
                                                      {"pressure_angle":gear_angle},approximate_gear=not strict)
+                assumptions.extend(recipe_assump)
                 if cat=="spur_gear" and sub in ("keyway","webbed"):
                     assumptions.append("Angular indexing of the bore keyway or web holes against the teeth assumed by the CAD convention")
                 if cat=="flange" and "hole_count" not in accepted_votes:
@@ -307,7 +331,10 @@ def refine(base, views, mode, gear_angle=None, strict=False):
             vals=measurements.get(k,[])
             origin="model_predicted"
             provenance="Phase 2B fused prediction"
-            if vals or k in accepted_votes:
+            if k in estimated_priors:
+                origin="estimated"
+                provenance="Single-view engineering prior (non-strict mode)"
+            elif vals or k in accepted_votes:
                 origin="geometrically_derived"
                 provenance="Image observations and neural prior" if mode=="optimized" else "Image observations"
             if units=="mm":

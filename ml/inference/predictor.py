@@ -72,6 +72,20 @@ class Predictor:
             v.update({k:arr(k,torch.sigmoid) for k in ("presence","visibility")})
             v["ratios"]=arr("ratios",lambda x:x)
             v["object_mask"]=cv2.resize(arr("object",torch.sigmoid)[0],(w,h))>.5
+            if self.solver_mode != "neural":
+                om = v["object_mask"]
+                area_frac = float(om.mean())
+                x_o, y_o, bw_o, bh_o = cv2.boundingRect(om.astype(np.uint8)) if om.any() else (0, 0, 0, 0)
+                fill_o = float(om.sum()) / max(float(bw_o * bh_o), 1.0)
+                if area_frac < 0.008 or area_frac > 0.94 or fill_o < 0.14:
+                    from ml.inference.geometric_engine import localize_object
+                    loc = localize_object(image, mask=None)
+                    if loc["found"] and loc["outer_contour"] is not None:
+                        repaired = np.zeros((h, w), dtype=np.uint8)
+                        cv2.drawContours(repaired, [loc["outer_contour"]], -1, 1, thickness=-1)
+                        for hc in loc["hole_contours"]:
+                            cv2.drawContours(repaired, [hc], -1, 0, thickness=-1)
+                        v["object_mask"] = repaired > 0
             v["semantic_mask"]=cv2.resize(arr("semantic",lambda x:x.argmax(0)).astype("uint8"),(w,h),interpolation=cv2.INTER_NEAREST)
             v["keypoints"]=arr("keypoints",lambda x:x)*[w-1,h-1]
             v["evidence"]=e
@@ -80,7 +94,20 @@ class Predictor:
         return views
 
     def fuse(self,views):
-        probs=np.mean([v["category"] for v in views],axis=0)
+        if len(views) > 1:
+            log_k = float(np.log(len(CLASSES)))
+            view_weights = []
+            for v in views:
+                p = np.clip(np.asarray(v["category"], dtype=np.float64), 1e-8, 1.0)
+                entropy = float(-np.sum(p * np.log(p)))
+                view_weights.append(max(0.05, 1.0 - entropy / log_k))
+            probs = np.average([v["category"] for v in views], axis=0, weights=view_weights)
+        else:
+            probs = np.mean([v["category"] for v in views], axis=0)
+        geo_summary = None
+        if self.solver_mode != "neural" and any(v.get("rgb") is not None for v in views):
+            from ml.inference.geometry_classifier import geometry_assisted_classification
+            probs, geo_summary = geometry_assisted_classification(probs, views)
         idx=int(probs.argmax())
         rejected=classify(probs,self.threshold)=="unknown"
         if rejected: idx=CLASSES.index("unknown")
@@ -174,6 +201,7 @@ class Predictor:
                     parameter_confidence_semantics="Uncalibrated class and feature scores adjusted by cross-view agreement; count scores include their categorical probability.",
                     reconstruction_status=("exterior_only" if recipe and recipe["subtype"]=="exterior_only" else
                                            "approximate" if recipe else "insufficient_evidence"),
+                    geometric_evidence=geo_summary,
                     recipe_assumptions=assumptions,reconstruction_diagnostics=diagnostics,warnings=warnings+assumptions)
         if self.solver_mode!="neural":
             from ml.inference.solver import refine

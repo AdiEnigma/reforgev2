@@ -276,6 +276,19 @@ def extract(rgb, mask, category, subtype, evidence, semantic=None):
     fit=ellipse(outer)
     if fit is None or fit[3]<.55 or fit[4]>.12:
         return result
+    if category in ("spur_gear", "bearing", "flange"):
+        from ml.inference.solvers import solve_bearing, solve_flange, solve_spur_gear
+        solver_fn = {"spur_gear": solve_spur_gear, "bearing": solve_bearing, "flange": solve_flange}[category]
+        solved = solver_fn(rgb, mask, subtype=subtype, evidence=evidence, semantic=semantic)
+        if solved["anchor"]:
+            result.update(anchor=solved["anchor"], pixels=solved["pixels"], ratios=solved["ratios"], counts=solved["counts"])
+            result["details"].update(solved["details"])
+            result["details"]["geometric_observations"] = [o.to_dict() for o in solved["observations"]]
+        center, matrix, diameter, aspect, _ = fit
+        result["details"]["face_aspect"] = float(aspect)
+        result["details"]["major_axis"] = matrix[:, np.argmin(np.linalg.norm(matrix, axis=0))].tolist()
+        result["details"]["transverse_extent_px"] = float(np.ptp(xy @ result["details"]["major_axis"]))
+        return result
     center,matrix,diameter,aspect,_=fit
     profile=radial((xy-center)@matrix)
     if category=="spur_gear":

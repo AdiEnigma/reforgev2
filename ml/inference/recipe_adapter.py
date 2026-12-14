@@ -86,7 +86,7 @@ def recipe_from_parameters(category,subtype,dimensions,counts,angles=None,*,appr
         return xy,d/2
     if category=="spur_gear":
         require(subtype in ("standard","hubbed","webbed","keyway"),"Unknown gear subtype")
-        n=count("tooth_count",12,100)
+        n=count("tooth_count",8,120)
         outer=length("outer_diameter")
         if raw.get("pressure_angle") is None:
             require(approximate_gear,"Confirm standard unshifted involute profile and supply pressure_angle for strict gear reconstruction")
