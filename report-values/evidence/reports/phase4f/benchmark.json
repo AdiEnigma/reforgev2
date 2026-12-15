@@ -1,0 +1,1953 @@
+{
+  "policy": {
+    "selected": {
+      "phase2b-lite": {
+        "variant": "B",
+        "cutoff": 0.68,
+        "temperature": 3.0,
+        "fusion_threshold": 0.0
+      },
+      "phase4b-hybrid": {
+        "variant": "B",
+        "cutoff": 0.68,
+        "temperature": 3.0,
+        "fusion_threshold": 0.0
+      },
+      "phase4f": {
+        "variant": "B",
+        "cutoff": 0.52,
+        "temperature": 0.5,
+        "fusion_threshold": 0.0
+      }
+    },
+    "grid": 5,
+    "occupancy": 0.85,
+    "resolution": 384,
+    "sam": "small",
+    "depth": false,
+    "checkpoints": {
+      "phase2b-lite": "9d99988c7a08132fda2544b68252ab5a3ede9c9fda2bbcabd559d7584cc369eb",
+      "phase4b-hybrid": "293d6b660c2997acb92b2bda8fe731dd1ebf6d0acce50cf9d38b0a8c84250e9e",
+      "phase4f": "7b48a124ab202a1545a2b4bbd52e1fe0821d2d321a6c2a4672af919bf67a7249"
+    },
+    "iou": 0.5,
+    "synthetic_view": 1
+  },
+  "policy_sha256": "e4ee9682a338e10a2a890ca081d07842e994602b82564cb159153f7cd8b2a7ff",
+  "validation": {
+    "phase2b-lite": {
+      "before": {
+        "n": 49,
+        "nll": 2.133864246231386,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.5,
+            "n": 4,
+            "accuracy": 0.25,
+            "confidence": 0.46562359394804353
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.7,
+            "n": 11,
+            "accuracy": 0.2727272727272727,
+            "confidence": 0.6000857360531833
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.9,
+            "n": 6,
+            "accuracy": 0.6666666666666666,
+            "confidence": 0.845987838946458
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 28,
+            "accuracy": 0.5,
+            "confidence": 0.9649925392120976
+          }
+        ]
+      },
+      "after": {
+        "n": 49,
+        "nll": 1.2324961437703663,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.5,
+            "n": 16,
+            "accuracy": 0.3125,
+            "confidence": 0.4063018832638339
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.7,
+            "n": 24,
+            "accuracy": 0.5416666666666666,
+            "confidence": 0.5949816201235408
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.9,
+            "n": 8,
+            "accuracy": 0.5,
+            "confidence": 0.7794822901063349
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 1,
+            "accuracy": 0.0,
+            "confidence": 0.9022040676296255
+          }
+        ]
+      },
+      "candidate_sweep": {
+        "0.0": {
+          "matched": 49,
+          "macro_f1": 0.15063746663898264,
+          "unmatched_predictions": 188
+        },
+        "0.52": {
+          "matched": 49,
+          "macro_f1": 0.15177433054913642,
+          "unmatched_predictions": 183
+        },
+        "0.68": {
+          "matched": 49,
+          "macro_f1": 0.16696786241378272,
+          "unmatched_predictions": 151
+        },
+        "0.78": {
+          "matched": 36,
+          "macro_f1": 0.15526901556313322,
+          "unmatched_predictions": 76
+        }
+      },
+      "fusion_sweep": {
+        "0.0": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 12,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 15,
+            "returned": 15,
+            "eligible": 15
+          }
+        },
+        "0.7": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 12,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 15,
+            "returned": 15,
+            "eligible": 15
+          }
+        },
+        "0.8": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 12,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 4,
+            "returned": 15,
+            "eligible": 15
+          }
+        },
+        "2.0": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 12,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 4,
+            "returned": 15,
+            "eligible": 15
+          }
+        }
+      }
+    },
+    "phase4b-hybrid": {
+      "before": {
+        "n": 49,
+        "nll": 1.8670677482211324,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.5,
+            "n": 3,
+            "accuracy": 0.0,
+            "confidence": 0.4427199838206324
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.7,
+            "n": 10,
+            "accuracy": 0.3,
+            "confidence": 0.5781732804503192
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.9,
+            "n": 18,
+            "accuracy": 0.5,
+            "confidence": 0.8189323870327202
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 18,
+            "accuracy": 0.5555555555555556,
+            "confidence": 0.9718399638500154
+          }
+        ]
+      },
+      "after": {
+        "n": 49,
+        "nll": 1.1912485305194833,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.5,
+            "n": 24,
+            "accuracy": 0.375,
+            "confidence": 0.4314849072193216
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.7,
+            "n": 16,
+            "accuracy": 0.5,
+            "confidence": 0.5667768221142249
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.9,
+            "n": 9,
+            "accuracy": 0.5555555555555556,
+            "confidence": 0.766801441563042
+          }
+        ]
+      },
+      "candidate_sweep": {
+        "0.0": {
+          "matched": 49,
+          "macro_f1": 0.1728617342253706,
+          "unmatched_predictions": 188
+        },
+        "0.52": {
+          "matched": 49,
+          "macro_f1": 0.17422876872029414,
+          "unmatched_predictions": 183
+        },
+        "0.68": {
+          "matched": 49,
+          "macro_f1": 0.18615644008306226,
+          "unmatched_predictions": 148
+        },
+        "0.78": {
+          "matched": 35,
+          "macro_f1": 0.17292807811383662,
+          "unmatched_predictions": 73
+        }
+      },
+      "fusion_sweep": {
+        "0.0": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 12,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 15,
+            "returned": 15,
+            "eligible": 15
+          }
+        },
+        "0.7": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 12,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 15,
+            "returned": 15,
+            "eligible": 15
+          }
+        },
+        "0.8": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 12,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 3,
+            "returned": 15,
+            "eligible": 15
+          }
+        },
+        "2.0": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 12,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 3,
+            "returned": 15,
+            "eligible": 15
+          }
+        }
+      }
+    },
+    "phase4f": {
+      "before": {
+        "n": 49,
+        "nll": 0.035843708068241366,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.5,
+            "n": 1,
+            "accuracy": 1.0,
+            "confidence": 0.47781361438621084
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.9,
+            "n": 4,
+            "accuracy": 1.0,
+            "confidence": 0.8234076481876259
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 44,
+            "accuracy": 1.0,
+            "confidence": 0.9948700479375225
+          }
+        ]
+      },
+      "after": {
+        "n": 49,
+        "nll": 0.014123346879558745,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.7,
+            "n": 1,
+            "accuracy": 1.0,
+            "confidence": 0.6117324723862789
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 48,
+            "accuracy": 1.0,
+            "confidence": 0.99597568501224
+          }
+        ]
+      },
+      "candidate_sweep": {
+        "0.0": {
+          "matched": 49,
+          "macro_f1": 0.362630025484995,
+          "unmatched_predictions": 188
+        },
+        "0.52": {
+          "matched": 49,
+          "macro_f1": 0.364630025484995,
+          "unmatched_predictions": 183
+        },
+        "0.68": {
+          "matched": 48,
+          "macro_f1": 0.3860204081632653,
+          "unmatched_predictions": 150
+        },
+        "0.78": {
+          "matched": 39,
+          "macro_f1": 0.4188778925224709,
+          "unmatched_predictions": 69
+        }
+      },
+      "fusion_sweep": {
+        "0.0": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 10,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 15,
+            "returned": 15,
+            "eligible": 15
+          }
+        },
+        "0.7": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 10,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 15,
+            "returned": 15,
+            "eligible": 15
+          }
+        },
+        "0.8": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 10,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 6,
+            "returned": 15,
+            "eligible": 15
+          }
+        },
+        "2.0": {
+          "bearing/visible_ball_count": {
+            "correct": 0,
+            "returned": 0,
+            "eligible": 8
+          },
+          "flange/hole_count": {
+            "correct": 10,
+            "returned": 12,
+            "eligible": 13
+          },
+          "spur_gear/tooth_count": {
+            "correct": 6,
+            "returned": 15,
+            "eligible": 15
+          }
+        }
+      }
+    }
+  },
+  "results": {
+    "real": {
+      "phase2b-lite": {
+        "automatic": {
+          "images": 74,
+          "objects": 75,
+          "correct": 23,
+          "matched": 48,
+          "missed": 27,
+          "confusion": [
+            [
+              3,
+              0,
+              1,
+              0,
+              3
+            ],
+            [
+              1,
+              1,
+              14,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              13,
+              0,
+              9
+            ],
+            [
+              5,
+              0,
+              4,
+              6,
+              13
+            ]
+          ],
+          "accuracy": 0.30666666666666664,
+          "conditional_accuracy": 0.4791666666666667,
+          "balanced_accuracy": 0.3223304473304473,
+          "per_class": {
+            "spur_gear": {
+              "support": 7,
+              "precision": 0.05357142857142857,
+              "recall": 0.42857142857142855,
+              "f1": 0.09523809523809523
+            },
+            "flange": {
+              "support": 18,
+              "precision": 0.5,
+              "recall": 0.05555555555555555,
+              "f1": 0.1
+            },
+            "bearing": {
+              "support": 22,
+              "precision": 0.125,
+              "recall": 0.5909090909090909,
+              "f1": 0.20634920634920634
+            },
+            "unknown": {
+              "support": 28,
+              "precision": 0.13636363636363635,
+              "recall": 0.21428571428571427,
+              "f1": 0.16666666666666666
+            }
+          },
+          "unknown_recall": 0.21428571428571427,
+          "unknown_predictions": 6,
+          "coverage": 0.56,
+          "abstention": 0.44,
+          "box_iou": 0.5746124188870317,
+          "matched_box_iou": 0.8978319045109872,
+          "mask_iou": null,
+          "flange_outcomes": {
+            "bearing": 14,
+            "missed": 2,
+            "flange": 1,
+            "spur_gear": 1
+          },
+          "flange_raw_winners": {
+            "bearing": 14,
+            "flange": 1,
+            "spur_gear": 1
+          },
+          "visible_counts": {},
+          "ratio_mae": {},
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 158,
+          "unmatched_by_class": [
+            47,
+            1,
+            72,
+            38
+          ],
+          "macro_f1": 0.14206349206349206
+        },
+        "annotated_crop": {
+          "images": 75,
+          "objects": 75,
+          "correct": 44,
+          "matched": 75,
+          "missed": 0,
+          "confusion": [
+            [
+              3,
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              22,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              7,
+              19,
+              0
+            ]
+          ],
+          "accuracy": 0.5866666666666667,
+          "conditional_accuracy": 0.5866666666666667,
+          "balanced_accuracy": 0.5267857142857143,
+          "per_class": {
+            "spur_gear": {
+              "support": 7,
+              "precision": 0.6,
+              "recall": 0.42857142857142855,
+              "f1": 0.5
+            },
+            "flange": {
+              "support": 18,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "bearing": {
+              "support": 22,
+              "precision": 0.4583333333333333,
+              "recall": 1.0,
+              "f1": 0.6285714285714286
+            },
+            "unknown": {
+              "support": 28,
+              "precision": 0.8636363636363636,
+              "recall": 0.6785714285714286,
+              "f1": 0.76
+            }
+          },
+          "unknown_recall": 0.6785714285714286,
+          "unknown_predictions": 22,
+          "coverage": 0.7066666666666667,
+          "abstention": 0.29333333333333333,
+          "box_iou": null,
+          "matched_box_iou": null,
+          "mask_iou": null,
+          "flange_outcomes": {
+            "bearing": 16,
+            "unknown": 2
+          },
+          "flange_raw_winners": {
+            "bearing": 16,
+            "unknown": 2
+          },
+          "visible_counts": {},
+          "ratio_mae": {},
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 0,
+          "unmatched_by_class": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "macro_f1": 0.47214285714285714
+        },
+        "counts": {
+          "neural": {},
+          "analytical": {},
+          "fusion": {}
+        }
+      },
+      "phase4b-hybrid": {
+        "automatic": {
+          "images": 74,
+          "objects": 75,
+          "correct": 22,
+          "matched": 48,
+          "missed": 27,
+          "confusion": [
+            [
+              3,
+              0,
+              1,
+              0,
+              3
+            ],
+            [
+              2,
+              1,
+              12,
+              1,
+              2
+            ],
+            [
+              0,
+              0,
+              13,
+              0,
+              9
+            ],
+            [
+              6,
+              0,
+              4,
+              5,
+              13
+            ]
+          ],
+          "accuracy": 0.29333333333333333,
+          "conditional_accuracy": 0.4583333333333333,
+          "balanced_accuracy": 0.3134018759018759,
+          "per_class": {
+            "spur_gear": {
+              "support": 7,
+              "precision": 0.05263157894736842,
+              "recall": 0.42857142857142855,
+              "f1": 0.09375
+            },
+            "flange": {
+              "support": 18,
+              "precision": 0.5,
+              "recall": 0.05555555555555555,
+              "f1": 0.1
+            },
+            "bearing": {
+              "support": 22,
+              "precision": 0.14772727272727273,
+              "recall": 0.5909090909090909,
+              "f1": 0.23636363636363636
+            },
+            "unknown": {
+              "support": 28,
+              "precision": 0.08928571428571429,
+              "recall": 0.17857142857142858,
+              "f1": 0.11904761904761904
+            }
+          },
+          "unknown_recall": 0.17857142857142858,
+          "unknown_predictions": 6,
+          "coverage": 0.56,
+          "abstention": 0.44,
+          "box_iou": 0.5746124188870317,
+          "matched_box_iou": 0.8978319045109872,
+          "mask_iou": null,
+          "flange_outcomes": {
+            "bearing": 12,
+            "spur_gear": 2,
+            "missed": 2,
+            "flange": 1,
+            "unknown": 1
+          },
+          "flange_raw_winners": {
+            "bearing": 12,
+            "spur_gear": 2,
+            "flange": 1,
+            "unknown": 1
+          },
+          "visible_counts": {},
+          "ratio_mae": {},
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 155,
+          "unmatched_by_class": [
+            46,
+            1,
+            58,
+            50
+          ],
+          "macro_f1": 0.13729031385281384
+        },
+        "annotated_crop": {
+          "images": 75,
+          "objects": 75,
+          "correct": 44,
+          "matched": 75,
+          "missed": 0,
+          "confusion": [
+            [
+              3,
+              0,
+              2,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              20,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              5,
+              21,
+              0
+            ]
+          ],
+          "accuracy": 0.5866666666666667,
+          "conditional_accuracy": 0.5866666666666667,
+          "balanced_accuracy": 0.5219155844155844,
+          "per_class": {
+            "spur_gear": {
+              "support": 7,
+              "precision": 0.6,
+              "recall": 0.42857142857142855,
+              "f1": 0.5
+            },
+            "flange": {
+              "support": 18,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "bearing": {
+              "support": 22,
+              "precision": 0.46511627906976744,
+              "recall": 0.9090909090909091,
+              "f1": 0.6153846153846154
+            },
+            "unknown": {
+              "support": 28,
+              "precision": 0.7777777777777778,
+              "recall": 0.75,
+              "f1": 0.7636363636363637
+            }
+          },
+          "unknown_recall": 0.75,
+          "unknown_predictions": 27,
+          "coverage": 0.64,
+          "abstention": 0.36,
+          "box_iou": null,
+          "matched_box_iou": null,
+          "mask_iou": null,
+          "flange_outcomes": {
+            "bearing": 16,
+            "unknown": 2
+          },
+          "flange_raw_winners": {
+            "bearing": 16,
+            "unknown": 2
+          },
+          "visible_counts": {},
+          "ratio_mae": {},
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 0,
+          "unmatched_by_class": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "macro_f1": 0.46975524475524477
+        },
+        "counts": {
+          "neural": {},
+          "analytical": {},
+          "fusion": {}
+        }
+      },
+      "phase4f": {
+        "automatic": {
+          "images": 74,
+          "objects": 75,
+          "correct": 49,
+          "matched": 50,
+          "missed": 25,
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              17,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              13,
+              0,
+              9
+            ],
+            [
+              0,
+              0,
+              1,
+              15,
+              12
+            ]
+          ],
+          "accuracy": 0.6533333333333333,
+          "conditional_accuracy": 0.98,
+          "balanced_accuracy": 0.6606240981240981,
+          "per_class": {
+            "spur_gear": {
+              "support": 7,
+              "precision": 0.25,
+              "recall": 0.5714285714285714,
+              "f1": 0.34782608695652173
+            },
+            "flange": {
+              "support": 18,
+              "precision": 0.425,
+              "recall": 0.9444444444444444,
+              "f1": 0.5862068965517241
+            },
+            "bearing": {
+              "support": 22,
+              "precision": 0.15476190476190477,
+              "recall": 0.5909090909090909,
+              "f1": 0.24528301886792453
+            },
+            "unknown": {
+              "support": 28,
+              "precision": 0.13392857142857142,
+              "recall": 0.5357142857142857,
+              "f1": 0.21428571428571427
+            }
+          },
+          "unknown_recall": 0.5357142857142857,
+          "unknown_predictions": 15,
+          "coverage": 0.4666666666666667,
+          "abstention": 0.5333333333333333,
+          "box_iou": 0.596966061761793,
+          "matched_box_iou": 0.8954490926426896,
+          "mask_iou": null,
+          "flange_outcomes": {
+            "flange": 17,
+            "missed": 1
+          },
+          "flange_raw_winners": {
+            "flange": 17
+          },
+          "visible_counts": {},
+          "ratio_mae": {},
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 202,
+          "unmatched_by_class": [
+            12,
+            23,
+            70,
+            97
+          ],
+          "macro_f1": 0.34840042916547115
+        },
+        "annotated_crop": {
+          "images": 75,
+          "objects": 75,
+          "correct": 71,
+          "matched": 75,
+          "missed": 0,
+          "confusion": [
+            [
+              6,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              16,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              22,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              27,
+              0
+            ]
+          ],
+          "accuracy": 0.9466666666666667,
+          "conditional_accuracy": 0.9466666666666667,
+          "balanced_accuracy": 0.9275793650793651,
+          "per_class": {
+            "spur_gear": {
+              "support": 7,
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.9230769230769231
+            },
+            "flange": {
+              "support": 18,
+              "precision": 1.0,
+              "recall": 0.8888888888888888,
+              "f1": 0.9411764705882353
+            },
+            "bearing": {
+              "support": 22,
+              "precision": 0.88,
+              "recall": 1.0,
+              "f1": 0.9361702127659575
+            },
+            "unknown": {
+              "support": 28,
+              "precision": 0.9642857142857143,
+              "recall": 0.9642857142857143,
+              "f1": 0.9642857142857143
+            }
+          },
+          "unknown_recall": 0.9642857142857143,
+          "unknown_predictions": 28,
+          "coverage": 0.6266666666666667,
+          "abstention": 0.37333333333333335,
+          "box_iou": null,
+          "matched_box_iou": null,
+          "mask_iou": null,
+          "flange_outcomes": {
+            "bearing": 2,
+            "flange": 16
+          },
+          "flange_raw_winners": {
+            "bearing": 2,
+            "flange": 16
+          },
+          "visible_counts": {},
+          "ratio_mae": {},
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 0,
+          "unmatched_by_class": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "macro_f1": 0.9411773301792076
+        },
+        "counts": {
+          "neural": {},
+          "analytical": {},
+          "fusion": {}
+        }
+      }
+    },
+    "synthetic": {
+      "phase2b-lite": {
+        "automatic": {
+          "images": 112,
+          "objects": 112,
+          "correct": 112,
+          "matched": 112,
+          "missed": 0,
+          "confusion": [
+            [
+              15,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              67,
+              0
+            ]
+          ],
+          "accuracy": 1.0,
+          "conditional_accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "per_class": {
+            "spur_gear": {
+              "support": 15,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "flange": {
+              "support": 16,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "bearing": {
+              "support": 14,
+              "precision": 0.875,
+              "recall": 1.0,
+              "f1": 0.9333333333333333
+            },
+            "unknown": {
+              "support": 67,
+              "precision": 0.48905109489051096,
+              "recall": 1.0,
+              "f1": 0.6568627450980392
+            }
+          },
+          "unknown_recall": 1.0,
+          "unknown_predictions": 67,
+          "coverage": 0.4017857142857143,
+          "abstention": 0.5982142857142857,
+          "box_iou": 0.9931195221166271,
+          "matched_box_iou": 0.9931195221166271,
+          "mask_iou": 0.9466919504650895,
+          "flange_outcomes": {
+            "flange": 16
+          },
+          "flange_raw_winners": {
+            "flange": 16
+          },
+          "visible_counts": {
+            "visible_ball_count": {
+              "eligible": 7,
+              "accuracy": null,
+              "end_to_end": 0.0
+            },
+            "hole_count": {
+              "eligible": 16,
+              "returned": 13,
+              "correct": 13,
+              "accuracy": 1.0,
+              "end_to_end": 0.8125
+            },
+            "tooth_count": {
+              "eligible": 15,
+              "returned": 15,
+              "correct": 15,
+              "accuracy": 1.0,
+              "end_to_end": 1.0
+            }
+          },
+          "ratio_mae": {
+            "inner_diameter": {
+              "n": 14,
+              "mae": 0.13825900982420372,
+              "reference_available": 14
+            },
+            "bore_diameter": {
+              "n": 30,
+              "mae": 0.007390476590787515,
+              "reference_available": 31
+            },
+            "hole_diameter": {
+              "n": 17,
+              "mae": 0.007495167175738386,
+              "reference_available": 20
+            },
+            "pitch_circle_diameter": {
+              "n": 13,
+              "mae": 0.005524053844183871,
+              "reference_available": 16
+            }
+          },
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 72,
+          "unmatched_by_class": [
+            0,
+            0,
+            2,
+            70
+          ],
+          "macro_f1": 0.8975490196078432
+        },
+        "annotated_crop": {
+          "images": 112,
+          "objects": 112,
+          "correct": 109,
+          "matched": 112,
+          "missed": 0,
+          "confusion": [
+            [
+              13,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              66,
+              0
+            ]
+          ],
+          "accuracy": 0.9732142857142857,
+          "conditional_accuracy": 0.9732142857142857,
+          "balanced_accuracy": 0.9629353233830846,
+          "per_class": {
+            "spur_gear": {
+              "support": 15,
+              "precision": 1.0,
+              "recall": 0.8666666666666667,
+              "f1": 0.9285714285714286
+            },
+            "flange": {
+              "support": 16,
+              "precision": 0.9411764705882353,
+              "recall": 1.0,
+              "f1": 0.9696969696969697
+            },
+            "bearing": {
+              "support": 14,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "unknown": {
+              "support": 67,
+              "precision": 0.9705882352941176,
+              "recall": 0.9850746268656716,
+              "f1": 0.9777777777777777
+            }
+          },
+          "unknown_recall": 0.9850746268656716,
+          "unknown_predictions": 68,
+          "coverage": 0.39285714285714285,
+          "abstention": 0.6071428571428571,
+          "box_iou": null,
+          "matched_box_iou": null,
+          "mask_iou": null,
+          "flange_outcomes": {
+            "flange": 16
+          },
+          "flange_raw_winners": {
+            "flange": 16
+          },
+          "visible_counts": {},
+          "ratio_mae": {},
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 0,
+          "unmatched_by_class": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "macro_f1": 0.9690115440115441
+        },
+        "counts": {
+          "neural": {
+            "bearing/visible_ball_count": {
+              "correct": 0,
+              "returned": 0,
+              "eligible": 7
+            },
+            "flange/hole_count": {
+              "correct": 16,
+              "returned": 16,
+              "eligible": 16
+            },
+            "spur_gear/tooth_count": {
+              "correct": 7,
+              "returned": 15,
+              "eligible": 15
+            }
+          },
+          "analytical": {
+            "bearing/visible_ball_count": {
+              "correct": 0,
+              "returned": 0,
+              "eligible": 7
+            },
+            "flange/hole_count": {
+              "correct": 13,
+              "returned": 13,
+              "eligible": 16
+            },
+            "spur_gear/tooth_count": {
+              "correct": 15,
+              "returned": 15,
+              "eligible": 15
+            }
+          },
+          "fusion": {
+            "bearing/visible_ball_count": {
+              "correct": 0,
+              "returned": 0,
+              "eligible": 7
+            },
+            "flange/hole_count": {
+              "correct": 16,
+              "returned": 16,
+              "eligible": 16
+            },
+            "spur_gear/tooth_count": {
+              "correct": 15,
+              "returned": 15,
+              "eligible": 15
+            }
+          }
+        }
+      },
+      "phase4b-hybrid": {
+        "automatic": {
+          "images": 112,
+          "objects": 112,
+          "correct": 112,
+          "matched": 112,
+          "missed": 0,
+          "confusion": [
+            [
+              15,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              67,
+              0
+            ]
+          ],
+          "accuracy": 1.0,
+          "conditional_accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "per_class": {
+            "spur_gear": {
+              "support": 15,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "flange": {
+              "support": 16,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "bearing": {
+              "support": 14,
+              "precision": 0.7368421052631579,
+              "recall": 1.0,
+              "f1": 0.8484848484848485
+            },
+            "unknown": {
+              "support": 67,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            }
+          },
+          "unknown_recall": 1.0,
+          "unknown_predictions": 67,
+          "coverage": 0.4017857142857143,
+          "abstention": 0.5982142857142857,
+          "box_iou": 0.9931195221166271,
+          "matched_box_iou": 0.9931195221166271,
+          "mask_iou": 0.9466919504650895,
+          "flange_outcomes": {
+            "flange": 16
+          },
+          "flange_raw_winners": {
+            "flange": 16
+          },
+          "visible_counts": {
+            "visible_ball_count": {
+              "eligible": 7,
+              "accuracy": null,
+              "end_to_end": 0.0
+            },
+            "hole_count": {
+              "eligible": 16,
+              "returned": 13,
+              "correct": 13,
+              "accuracy": 1.0,
+              "end_to_end": 0.8125
+            },
+            "tooth_count": {
+              "eligible": 15,
+              "returned": 15,
+              "correct": 15,
+              "accuracy": 1.0,
+              "end_to_end": 1.0
+            }
+          },
+          "ratio_mae": {
+            "inner_diameter": {
+              "n": 14,
+              "mae": 0.13825900982420372,
+              "reference_available": 14
+            },
+            "bore_diameter": {
+              "n": 30,
+              "mae": 0.007390476590787515,
+              "reference_available": 31
+            },
+            "hole_diameter": {
+              "n": 17,
+              "mae": 0.007495167175738386,
+              "reference_available": 20
+            },
+            "pitch_circle_diameter": {
+              "n": 13,
+              "mae": 0.005524053844183871,
+              "reference_available": 16
+            }
+          },
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 72,
+          "unmatched_by_class": [
+            0,
+            0,
+            5,
+            67
+          ],
+          "macro_f1": 0.8787878787878788
+        },
+        "annotated_crop": {
+          "images": 112,
+          "objects": 112,
+          "correct": 109,
+          "matched": 112,
+          "missed": 0,
+          "confusion": [
+            [
+              13,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              66,
+              0
+            ]
+          ],
+          "accuracy": 0.9732142857142857,
+          "conditional_accuracy": 0.9732142857142857,
+          "balanced_accuracy": 0.9629353233830846,
+          "per_class": {
+            "spur_gear": {
+              "support": 15,
+              "precision": 1.0,
+              "recall": 0.8666666666666667,
+              "f1": 0.9285714285714286
+            },
+            "flange": {
+              "support": 16,
+              "precision": 0.9411764705882353,
+              "recall": 1.0,
+              "f1": 0.9696969696969697
+            },
+            "bearing": {
+              "support": 14,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "unknown": {
+              "support": 67,
+              "precision": 0.9705882352941176,
+              "recall": 0.9850746268656716,
+              "f1": 0.9777777777777777
+            }
+          },
+          "unknown_recall": 0.9850746268656716,
+          "unknown_predictions": 68,
+          "coverage": 0.39285714285714285,
+          "abstention": 0.6071428571428571,
+          "box_iou": null,
+          "matched_box_iou": null,
+          "mask_iou": null,
+          "flange_outcomes": {
+            "flange": 16
+          },
+          "flange_raw_winners": {
+            "flange": 16
+          },
+          "visible_counts": {},
+          "ratio_mae": {},
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 0,
+          "unmatched_by_class": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "macro_f1": 0.9690115440115441
+        },
+        "counts": {
+          "neural": {
+            "bearing/visible_ball_count": {
+              "correct": 0,
+              "returned": 0,
+              "eligible": 7
+            },
+            "flange/hole_count": {
+              "correct": 16,
+              "returned": 16,
+              "eligible": 16
+            },
+            "spur_gear/tooth_count": {
+              "correct": 6,
+              "returned": 15,
+              "eligible": 15
+            }
+          },
+          "analytical": {
+            "bearing/visible_ball_count": {
+              "correct": 0,
+              "returned": 0,
+              "eligible": 7
+            },
+            "flange/hole_count": {
+              "correct": 13,
+              "returned": 13,
+              "eligible": 16
+            },
+            "spur_gear/tooth_count": {
+              "correct": 15,
+              "returned": 15,
+              "eligible": 15
+            }
+          },
+          "fusion": {
+            "bearing/visible_ball_count": {
+              "correct": 0,
+              "returned": 0,
+              "eligible": 7
+            },
+            "flange/hole_count": {
+              "correct": 16,
+              "returned": 16,
+              "eligible": 16
+            },
+            "spur_gear/tooth_count": {
+              "correct": 15,
+              "returned": 15,
+              "eligible": 15
+            }
+          }
+        }
+      },
+      "phase4f": {
+        "automatic": {
+          "images": 112,
+          "objects": 112,
+          "correct": 112,
+          "matched": 112,
+          "missed": 0,
+          "confusion": [
+            [
+              15,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              67,
+              0
+            ]
+          ],
+          "accuracy": 1.0,
+          "conditional_accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "per_class": {
+            "spur_gear": {
+              "support": 15,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "flange": {
+              "support": 16,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "bearing": {
+              "support": 14,
+              "precision": 0.7777777777777778,
+              "recall": 1.0,
+              "f1": 0.875
+            },
+            "unknown": {
+              "support": 67,
+              "precision": 0.4962962962962963,
+              "recall": 1.0,
+              "f1": 0.6633663366336634
+            }
+          },
+          "unknown_recall": 1.0,
+          "unknown_predictions": 67,
+          "coverage": 0.4017857142857143,
+          "abstention": 0.5982142857142857,
+          "box_iou": 0.9931195221166271,
+          "matched_box_iou": 0.9931195221166271,
+          "mask_iou": 0.9466919504650895,
+          "flange_outcomes": {
+            "flange": 16
+          },
+          "flange_raw_winners": {
+            "flange": 16
+          },
+          "visible_counts": {
+            "visible_ball_count": {
+              "eligible": 7,
+              "accuracy": null,
+              "end_to_end": 0.0
+            },
+            "hole_count": {
+              "eligible": 16,
+              "returned": 13,
+              "correct": 13,
+              "accuracy": 1.0,
+              "end_to_end": 0.8125
+            },
+            "tooth_count": {
+              "eligible": 15,
+              "returned": 15,
+              "correct": 15,
+              "accuracy": 1.0,
+              "end_to_end": 1.0
+            }
+          },
+          "ratio_mae": {
+            "inner_diameter": {
+              "n": 14,
+              "mae": 0.13825900982420372,
+              "reference_available": 14
+            },
+            "bore_diameter": {
+              "n": 30,
+              "mae": 0.007390476590787515,
+              "reference_available": 31
+            },
+            "hole_diameter": {
+              "n": 17,
+              "mae": 0.007495167175738386,
+              "reference_available": 20
+            },
+            "pitch_circle_diameter": {
+              "n": 13,
+              "mae": 0.005524053844183871,
+              "reference_available": 16
+            }
+          },
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 72,
+          "unmatched_by_class": [
+            0,
+            0,
+            4,
+            68
+          ],
+          "macro_f1": 0.8845915841584159
+        },
+        "annotated_crop": {
+          "images": 112,
+          "objects": 112,
+          "correct": 112,
+          "matched": 112,
+          "missed": 0,
+          "confusion": [
+            [
+              15,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              67,
+              0
+            ]
+          ],
+          "accuracy": 1.0,
+          "conditional_accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "per_class": {
+            "spur_gear": {
+              "support": 15,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "flange": {
+              "support": 16,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "bearing": {
+              "support": 14,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "unknown": {
+              "support": 67,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "unknown_recall": 1.0,
+          "unknown_predictions": 67,
+          "coverage": 0.4017857142857143,
+          "abstention": 0.5982142857142857,
+          "box_iou": null,
+          "matched_box_iou": null,
+          "mask_iou": null,
+          "flange_outcomes": {
+            "flange": 16
+          },
+          "flange_raw_winners": {
+            "flange": 16
+          },
+          "visible_counts": {},
+          "ratio_mae": {},
+          "relative_transitions": 0,
+          "depth_supported_boundaries": 0,
+          "unmatched_predictions": 0,
+          "unmatched_by_class": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "macro_f1": 1.0
+        },
+        "counts": {
+          "neural": {
+            "bearing/visible_ball_count": {
+              "correct": 0,
+              "returned": 0,
+              "eligible": 7
+            },
+            "flange/hole_count": {
+              "correct": 16,
+              "returned": 16,
+              "eligible": 16
+            },
+            "spur_gear/tooth_count": {
+              "correct": 3,
+              "returned": 15,
+              "eligible": 15
+            }
+          },
+          "analytical": {
+            "bearing/visible_ball_count": {
+              "correct": 0,
+              "returned": 0,
+              "eligible": 7
+            },
+            "flange/hole_count": {
+              "correct": 13,
+              "returned": 13,
+              "eligible": 16
+            },
+            "spur_gear/tooth_count": {
+              "correct": 15,
+              "returned": 15,
+              "eligible": 15
+            }
+          },
+          "fusion": {
+            "bearing/visible_ball_count": {
+              "correct": 0,
+              "returned": 0,
+              "eligible": 7
+            },
+            "flange/hole_count": {
+              "correct": 16,
+              "returned": 16,
+              "eligible": 16
+            },
+            "spur_gear/tooth_count": {
+              "correct": 15,
+              "returned": 15,
+              "eligible": 15
+            }
+          }
+        }
+      }
+    }
+  },
+  "validation_count_breakdown": {
+    "bearing/rolling_element_count": [
+      17,
+      40
+    ],
+    "flange/hole_count": [
+      37,
+      39
+    ],
+    "spur_gear/tooth_count": [
+      20,
+      98
+    ],
+    "spur_gear/hole_count": [
+      14,
+      14
+    ]
+  },
+  "protocol": {
+    "confusion": "Rows spur_gear, flange, bearing, unknown; columns same plus miss.",
+    "precision": "Matched correct / all assigned predictions, including unmatched predictions. Incomplete real annotations.",
+    "matching": "One-to-one maximum cardinality at box IoU >= 0.5, then maximum summed IoU.",
+    "mask_iou": "Synthetic silhouette; misses contribute zero. Real independent masks unavailable.",
+    "synthetic": "Uncalibrated view 1 of each frozen component, as in Phase 4E.",
+    "annotated_crop": "Axis-aligned reference box cropped directly from RGB; classification only.",
+    "legacy_mapping": "Sum probability mass of unsupported and unknown classes into unknown before temperature scaling.",
+    "fusion": "Use available analytical counts above validation-selected feature-confidence gate; otherwise neural for the same count semantics. Visible balls distinct from total balls.",
+    "confidence": "Temperature minimizes NLL on matched automatic validation proposals; ranking uses calibrated known-class probability. Rank cutoff maximizes validation macro F1 subject to preserving the unfiltered matched count.",
+    "fusion_selection": "Maximize correct/eligible over synthetic validation view 1, first threshold wins ties."
+  }
+}

@@ -1,0 +1,816 @@
+{
+  "id": "p39-gear-front",
+  "profile": "gear-recovery",
+  "kind": "photograph",
+  "true_category": "spur_gear",
+  "physical_group": "four-hole-gear",
+  "seconds": 0.5558142999980191,
+  "peak_gpu_bytes": 589324800,
+  "returned_regions": 4,
+  "matched": true,
+  "correct": true,
+  "matched_category": "spur_gear",
+  "box_iou": 0.5919098822324629,
+  "best_box_iou": 0.5919098822324629,
+  "annotated_crop_category": "spur_gear",
+  "annotated_crop_correct": true,
+  "count_comparisons": {
+    "hole_count": {
+      "reference": 4,
+      "estimate": 4
+    }
+  },
+  "checkpoint_sha256": "7b48a124ab202a1545a2b4bbd52e1fe0821d2d321a6c2a4672af919bf67a7249",
+  "policy": {
+    "variant": "B",
+    "cutoff": 0.52,
+    "temperature": 0.5,
+    "fusion_threshold": 0.0
+  },
+  "decision": "spur_gear",
+  "objects": [
+    {
+      "box": [
+        66,
+        79,
+        134,
+        147
+      ],
+      "score": 0.94140625,
+      "stability": 0.758744478225708,
+      "rank": 0.9898926707850534,
+      "flags": [],
+      "geometric_proposal": {
+        "box": [
+          65,
+          78,
+          135,
+          149
+        ],
+        "fit_error": 0.01145785690063994,
+        "periodic_teeth": null,
+        "repeated_openings": true
+      },
+      "boundary_tooth_evidence": null,
+      "proposal_quality_method": "closed component with repeated structure; unchanged analytical tooth test before duplicate selection",
+      "category": "spur_gear",
+      "winner": "spur_gear",
+      "neural": {
+        "counts": {
+          "tooth_count": 37,
+          "hole_count": 5
+        },
+        "ratios": {
+          "outer_diameter": 0.8870136737823486,
+          "bore_diameter": 0.23337456583976746,
+          "face_width": 0.13056600093841553,
+          "hub_diameter": 0.3897271156311035,
+          "hub_length": 0.06748552620410919,
+          "keyway_width": 0.05012642592191696,
+          "keyway_depth": 0.0012373749632388353,
+          "hole_diameter": 0.06666036695241928,
+          "web_pitch_circle_diameter": 0.49894049763679504,
+          "reference_chord_ratio": 0.8168061375617981
+        }
+      },
+      "probabilities": {
+        "spur_gear": 0.9997965404801374,
+        "flange": 0.00018137482740293579,
+        "bearing": 1.8816348012900535e-05,
+        "unknown": 3.2683444465426023e-06
+      },
+      "transform": [
+        [
+          4.8,
+          0.0,
+          -286.09999999999997
+        ],
+        [
+          0.0,
+          4.8,
+          -348.5
+        ]
+      ],
+      "source": "RGB component proposal + local SAM2.1",
+      "geometry": {
+        "features": {
+          "outer_boundary": {
+            "name": "outer_boundary",
+            "value": 68.86791312691484,
+            "xy": [
+              99.04149627685547,
+              112.16194152832031
+            ],
+            "ratio": 1.0,
+            "confidence": 0.9904935603256649,
+            "visibility": "visible",
+            "method": "RGB component proposal + local SAM2.1 + ellipse",
+            "evidence": [
+              "major axis in pixels",
+              "affine face approximation"
+            ],
+            "status": "observed"
+          },
+          "bore": {
+            "name": "bore",
+            "value": 8.548002243041992,
+            "xy": [
+              97.59870035223132,
+              112.88705158405507
+            ],
+            "ratio": 0.1241216969547067,
+            "confidence": 0.84,
+            "visibility": "visible",
+            "method": "mask hierarchy + ellipse",
+            "evidence": [
+              "enclosed central opening"
+            ],
+            "status": "observed",
+            "manual_confirmation_required": true
+          },
+          "hub": {
+            "name": "hub",
+            "value": 10.256421089172363,
+            "xy": [
+              97.71777552916701,
+              112.80722858926724
+            ],
+            "ratio": 0.14892887882737318,
+            "confidence": 0.42,
+            "visibility": "visible",
+            "method": "ellipse",
+            "evidence": [],
+            "status": "ambiguous"
+          },
+          "visible_width_cue": {
+            "name": "visible_width_cue",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "tooth_count": {
+            "name": "tooth_count",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "root_diameter": {
+            "name": "root_diameter",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "keyway": {
+            "name": "keyway",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "web_holes": {
+            "name": "web_holes",
+            "value": [
+              [
+                101.90897939890527,
+                94.44338555565835
+              ],
+              [
+                94.08043369405455,
+                131.92747001275674
+              ],
+              [
+                78.62268063194682,
+                107.97445818074077
+              ],
+              [
+                116.82834627212262,
+                117.21683819317582
+              ]
+            ],
+            "xy": [
+              [
+                101.90897939890527,
+                94.44338555565835
+              ],
+              [
+                94.08043369405455,
+                131.92747001275674
+              ],
+              [
+                78.62268063194682,
+                107.97445818074077
+              ],
+              [
+                116.82834627212262,
+                117.21683819317582
+              ]
+            ],
+            "ratio": null,
+            "confidence": 0.82,
+            "visibility": "visible",
+            "method": "background-consistent enclosed off-axis openings",
+            "evidence": [
+              "central opening excluded by normalized radius",
+              "matched pitch radii and diameters",
+              "angular repetition"
+            ],
+            "status": "estimated",
+            "manual_confirmation_required": true
+          },
+          "hole_count": {
+            "name": "hole_count",
+            "value": 4,
+            "xy": [
+              [
+                101.90897939890527,
+                94.44338555565835
+              ],
+              [
+                94.08043369405455,
+                131.92747001275674
+              ],
+              [
+                78.62268063194682,
+                107.97445818074077
+              ],
+              [
+                116.82834627212262,
+                117.21683819317582
+              ]
+            ],
+            "ratio": null,
+            "confidence": 0.82,
+            "visibility": "visible",
+            "method": "background-consistent enclosed off-axis openings",
+            "evidence": [
+              "central opening excluded by normalized radius",
+              "matched pitch radii and diameters",
+              "angular repetition"
+            ],
+            "status": "estimated",
+            "manual_confirmation_required": true
+          }
+        },
+        "counts": {
+          "hole_count": 4
+        },
+        "ratios": {
+          "bore_diameter": 0.1241216969547067,
+          "web_pitch_circle_diameter": 0.5695843249829102,
+          "hole_diameter": 0.2052323136370605
+        },
+        "details": {
+          "outer_contour": [
+            [
+              80,
+              84
+            ],
+            [
+              74,
+              89
+            ],
+            [
+              71,
+              93
+            ],
+            [
+              66,
+              104
+            ],
+            [
+              66,
+              116
+            ],
+            [
+              69,
+              125
+            ],
+            [
+              72,
+              130
+            ],
+            [
+              71,
+              132
+            ],
+            [
+              72,
+              130
+            ],
+            [
+              74,
+              132
+            ],
+            [
+              73,
+              134
+            ],
+            [
+              77,
+              135
+            ],
+            [
+              78,
+              136
+            ],
+            [
+              78,
+              139
+            ],
+            [
+              82,
+              139
+            ],
+            [
+              83,
+              140
+            ],
+            [
+              81,
+              141
+            ],
+            [
+              84,
+              142
+            ],
+            [
+              86,
+              144
+            ],
+            [
+              90,
+              144
+            ],
+            [
+              91,
+              145
+            ],
+            [
+              92,
+              144
+            ],
+            [
+              96,
+              146
+            ],
+            [
+              103,
+              146
+            ],
+            [
+              107,
+              144
+            ],
+            [
+              108,
+              145
+            ],
+            [
+              111,
+              143
+            ],
+            [
+              115,
+              143
+            ],
+            [
+              116,
+              141
+            ],
+            [
+              124,
+              135
+            ],
+            [
+              126,
+              131
+            ],
+            [
+              125,
+              130
+            ],
+            [
+              130,
+              126
+            ],
+            [
+              131,
+              123
+            ],
+            [
+              131,
+              119
+            ],
+            [
+              133,
+              115
+            ],
+            [
+              132,
+              113
+            ],
+            [
+              133,
+              112
+            ],
+            [
+              131,
+              109
+            ],
+            [
+              132,
+              108
+            ],
+            [
+              132,
+              105
+            ],
+            [
+              129,
+              99
+            ],
+            [
+              129,
+              97
+            ],
+            [
+              120,
+              86
+            ],
+            [
+              109,
+              80
+            ],
+            [
+              105,
+              80
+            ],
+            [
+              104,
+              79
+            ],
+            [
+              92,
+              79
+            ]
+          ],
+          "concentric_ratios": [
+            0.14892887882737318,
+            0.9659698852289054
+          ],
+          "image_opening_candidates": [
+            {
+              "box": [
+                87,
+                125,
+                15,
+                15
+              ],
+              "area": 147.0
+            },
+            {
+              "box": [
+                110,
+                110,
+                15,
+                15
+              ],
+              "area": 143.5
+            },
+            {
+              "box": [
+                72,
+                101,
+                14,
+                15
+              ],
+              "area": 144.5
+            },
+            {
+              "box": [
+                95,
+                87,
+                15,
+                15
+              ],
+              "area": 149.0
+            },
+            {
+              "box": [
+                94,
+                109,
+                8,
+                9
+              ],
+              "area": 44.5
+            }
+          ],
+          "observed_concentric_ratios": [
+            0.1241216969547067,
+            0.9659698852289054
+          ],
+          "measurement_provenance": "Original RGB background-consistent openings and existing outer silhouette. Heights and absolute scale unmeasured."
+        },
+        "pixels": 68.86791312691484,
+        "anchor": "outer_diameter",
+        "flags": [
+          "unconfirmed_tooth_pattern"
+        ]
+      },
+      "confidence": 0.9997965404801374,
+      "fused_counts": {
+        "tooth_count": 37,
+        "hole_count": 4
+      }
+    },
+    {
+      "box": [
+        2,
+        11,
+        39,
+        234
+      ],
+      "score": 0.9609375,
+      "stability": 0.9636839628219604,
+      "rank": 0.8744377960373875,
+      "flags": [],
+      "category": "bearing",
+      "winner": "bearing",
+      "neural": {
+        "counts": {
+          "rolling_element_count": 12
+        },
+        "ratios": {
+          "outer_diameter": 0.8174396753311157,
+          "inner_diameter": 0.3509719669818878,
+          "width": 0.2128174751996994,
+          "inner_ring_od": 0.4838142693042755,
+          "outer_ring_id": 0.6924428939819336,
+          "rolling_element_diameter": 0.1133953332901001,
+          "pitch_diameter": 0.5563708543777466,
+          "reference_chord_ratio": 0.7837243676185608
+        }
+      },
+      "probabilities": {
+        "spur_gear": 0.0007482275575125693,
+        "flange": 0.008412600773704605,
+        "bearing": 0.7775964765175112,
+        "unknown": 0.2132426951512716
+      },
+      "transform": [
+        [
+          1.4600760456273765,
+          0.0,
+          162.29847908745248
+        ],
+        [
+          0.0,
+          1.4600760456273765,
+          13.370722433460077
+        ]
+      ],
+      "source": "SAM2.1",
+      "geometry": {
+        "features": {
+          "outer_boundary": {
+            "name": "outer_boundary",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "bore": {
+            "name": "bore",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "hub": {
+            "name": "hub",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "visible_width_cue": {
+            "name": "visible_width_cue",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "outer_ring": {
+            "name": "outer_ring",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "inner_ring": {
+            "name": "inner_ring",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "visible_ball_count": {
+            "name": "visible_ball_count",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "rolling_elements": {
+            "name": "rolling_elements",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "cage": {
+            "name": "cage",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "shield": {
+            "name": "shield",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          }
+        },
+        "counts": {},
+        "ratios": {},
+        "details": {},
+        "pixels": null,
+        "anchor": null,
+        "flags": [
+          "unreliable_outer_fit"
+        ]
+      },
+      "confidence": 0.7775964765175112,
+      "fused_counts": {
+        "rolling_element_count": 12
+      }
+    },
+    {
+      "box": [
+        46,
+        42,
+        150,
+        187
+      ],
+      "score": 0.9453125,
+      "stability": 0.9565414786338806,
+      "rank": 0.8412202637121012,
+      "flags": [],
+      "category": "unknown",
+      "winner": "unknown",
+      "neural": {
+        "counts": {},
+        "ratios": {}
+      },
+      "probabilities": {
+        "spur_gear": 0.0015667301916026744,
+        "flange": 4.590259613431561e-05,
+        "bearing": 0.002977329425924261,
+        "unknown": 0.9954100377863387
+      },
+      "transform": [
+        [
+          2.245614035087719,
+          0.0,
+          -26.32456140350877
+        ],
+        [
+          0.0,
+          2.245614035087719,
+          -64.5
+        ]
+      ],
+      "source": "SAM2.1",
+      "geometry": {
+        "features": {},
+        "counts": {},
+        "ratios": {},
+        "details": {},
+        "pixels": null,
+        "anchor": null,
+        "flags": []
+      },
+      "confidence": 0.9954100377863387,
+      "fused_counts": {}
+    },
+    {
+      "box": [
+        34,
+        11,
+        169,
+        234
+      ],
+      "score": 0.93359375,
+      "stability": 0.9351796507835388,
+      "rank": 0.8398061035635312,
+      "flags": [],
+      "category": "unknown",
+      "winner": "unknown",
+      "neural": {
+        "counts": {},
+        "ratios": {}
+      },
+      "probabilities": {
+        "spur_gear": 0.002547469918793661,
+        "flange": 0.00035071383423817594,
+        "bearing": 0.12420097094815519,
+        "unknown": 0.8729008452988131
+      },
+      "transform": [
+        [
+          1.4600760456273765,
+          0.0,
+          44.032319391634985
+        ],
+        [
+          0.0,
+          1.4600760456273765,
+          13.370722433460077
+        ]
+      ],
+      "source": "SAM2.1",
+      "geometry": {
+        "features": {},
+        "counts": {},
+        "ratios": {},
+        "details": {},
+        "pixels": null,
+        "anchor": null,
+        "flags": []
+      },
+      "confidence": 0.8729008452988131,
+      "fused_counts": {}
+    }
+  ]
+}

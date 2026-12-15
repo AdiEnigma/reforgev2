@@ -203,3 +203,7 @@ def main():
         return run(args)
     if not args.input: parser.error("Supply --input or --benchmark")
     return custom(args)
+
+
+if __name__ == "__main__":
+    main()

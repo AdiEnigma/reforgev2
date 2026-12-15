@@ -1,0 +1,2514 @@
+
+
+--- PDF PAGE 1 ---
+ReForge AI 
+An AI-Assisted Reverse Engineering and Manufacturing Intelligence 
+Platform 
+Project report in partial fulfillment of the requirements for the award of the degree 
+of 
+Bachelor of Technology 
+in 
+Computer Science and Engineering (Artificial Intelligence) 
+Submitted By 
+Aditya Bhowmik 
+Enrollment No.  12024002035155 
+Kaustav Dey 
+Enrollment No.  12024002035182 
+Tithi Roy 
+Enrollment No.  12024002035262 
+Oaishi Saha 
+Enrollment No.  12024002035049 
+Soumita Mandal 
+Enrollment No.  12024002035221 
+Under the guidance of 
+Prof. (Dr.) Sudipta Sahana 
+Department of Computer Science and Engineering (Artificial Intelligence) 
+ 
+ 
+INSTITUTE OF ENGINEERING & MANAGEMENT, KOLKATA, 
+(SCHOOL OF UNIVERSITY OF ENGINEERING AND MANAGEMENT, KOLKATA) 
+University Area, Plot No. III – B/5, New Town, Action Area – III, Kolkata – 700160 
+ 
+
+
+--- PDF PAGE 2 ---
+ 
+CERTIFICATE 
+This is to certify that the project titled “ReForge AI: An AI-Assisted Reverse Engineering and 
+Manufacturing Intelligence Platform”, submitted by Aditya Bhowmik, Kaustav Dey, Tithi Roy, Oaishi 
+Saha, and Soumita Mandal, students of the Institute of Engineering & Management, Kolkata, School of 
+University of Engineering and Management, Kolkata, in partial fulfillment of the requirements for the 
+degree of Bachelor of Technology in Computer Science and Engineering (Artificial Intelligence), is a bona 
+fide project work carried out under the supervision and guidance of Prof. (Dr.) Sudipta Sahana during the 
+5th Semester of the academic session 2026–2027. 
+The work presented in this report describes the design, implementation, testing, and current limitations of 
+the ReForge AI prototype. The report has been prepared for academic evaluation. 
+____________________________ 
+Prof. (Dr.) Sudipta Sahana 
+Department of CSE (AI) 
+ 
+
+
+--- PDF PAGE 3 ---
+ 
+ACKNOWLEDGEMENT 
+We express our sincere gratitude to Prof. (Dr.) Sudipta Sahana, our Project Mentor and Head of the 
+Department of Computer Science and Engineering (Artificial Intelligence), for his guidance, technical 
+direction, and constructive feedback throughout the development of ReForge AI. 
+We also acknowledge the support of Prof. (Dr.) Satyajit Chakrabarti, Vice Chancellor, University of 
+Engineering and Management, Kolkata, and the Institute of Engineering & Management, Kolkata, for 
+providing the academic environment and resources required to undertake this project. 
+We thank our peers, friends, and family members for their encouragement during the planning, 
+implementation, and documentation of the project. Finally, we acknowledge the developers and research 
+communities behind the open-source libraries and research systems used in this work. 
+Aditya Bhowmik 
+Kaustav Dey 
+Tithi Roy 
+Oaishi Saha 
+Soumita Mandal 
+
+
+--- PDF PAGE 4 ---
+ 
+Contents 
+Abstract ..................................................................................................................................... 1 
+1 
+Introduction ................................................................................................................... 2 
+1.1 Background and Motivation .............................................................................2 
+1.2 Limitations of Traditional Reverse Engineering ..............................................2 
+1.3 Role of AI in Mechanical Component Reconstruction ....................................3 
+1.4 Computer Vision and Parametric CAD ............................................................3 
+2 
+Literature Survey .......................................................................................................... 5 
+2.1 Traditional Reverse Engineering Techniques ...................................................5 
+2.2 Image Segmentation and Depth Estimation .....................................................5 
+2.3 Structure-from-Motion and 3D Reconstruction ...............................................6 
+2.4 Parametric CAD Generation .............................................................................7 
+2.5 Existing Approaches and Research Gaps .........................................................9 
+2.6 Evaluation Metrics and Published Benchmark Results ..................................10 
+3 
+Problem Statement ...................................................................................................... 12 
+3.1 Challenges in Conventional CAD Reconstruction .........................................12 
+3.2 Need for an AI-Assisted System ....................................................................12 
+3.3 Project Objectives ...........................................................................................12 
+3.4 Functional Requirements ................................................................................13 
+3.5 Non-Functional Requirements ........................................................................13 
+4 
+Proposed Solution ........................................................................................................ 14 
+4.1 System Overview ............................................................................................14 
+4.2 System Architecture .......................................................................................14 
+4.3 Methodology Framework ...............................................................................17 
+4.4 Vision Processing Layer .................................................................................18 
+4.5 Reconstruction and Geometry Estimation ......................................................19 
+4.6 CAD Generation and Validation ....................................................................20 
+4.7 AI-Assisted Engineering Intelligence .............................................................20 
+4.8 User Interface and Export Workflow .............................................................21 
+ 
+
+
+--- PDF PAGE 5 ---
+ 
+5 
+Experimental Setup and Result Analysis .................................................................. 22 
+5.1 Development Environment .............................................................................22 
+5.2 End-to-End Data Flow ....................................................................................22 
+5.3 Vision Engine Testing ....................................................................................23 
+5.4 Reconstruction Engine Testing .......................................................................24 
+5.5 CAD Generation Experiments ........................................................................24 
+5.6 Geometry and Export Validation ....................................................................24 
+5.7 Performance and Test Results ........................................................................25 
+5.8 Prototype Outputs ...........................................................................................26 
+5.9 Discussion of Results......................................................................................32 
+5.10 Comparative Performance Analysis with Existing Approaches ...................33 
+5.10.1 Published quantitative benchmark (not ReForge AI) ............................33 
+5.10.2 ReForge AI observed experimental performance ..................................34 
+5.10.3 Controlled internal comparisons ............................................................35 
+5.10.4 Comparative capability and evidence assessment .................................38 
+5.10.5 Benchmark Evaluation of Mechanical Components ..............................39 
+5.10.6 Reconstruction Results for Photographed Components .........................40 
+6 
+Architectural Mechanisms of System Intelligence and Robustness ........................ 43 
+6.1 Modular Engine Architecture .........................................................................43 
+6.2 Dimension Provenance and Scale Validation .................................................43 
+6.3 Feature-Based CAD Construction ..................................................................44 
+6.4 Error Handling and Engineering Reliability ...................................................45 
+7 
+Discussions .................................................................................................................... 46 
+7.1 Interpretation of Results .................................................................................46 
+7.2 Vision-to-Reconstruction Workflow ..............................................................47 
+7.3 Reconstruction-to-CAD Integration ...............................................................47 
+7.4 Manufacturing and Material Intelligence .......................................................48 
+7.5 Current Limitations.........................................................................................49 
+8 
+Impact Overview.......................................................................................................... 50 
+9 
+Conclusion .................................................................................................................... 51 
+9.1 Summary of Findings .....................................................................................51 
+9.2 Validation of System Performance .................................................................51 
+9.3 Future Work ....................................................................................................52 
+Appendix ................................................................................................................................ 53 
+References .............................................................................................................................. 55 
+ 
+
+
+--- PDF PAGE 6 ---
+ 
+List of Figures 
+Figure No. Figure Title 
+Page No. 
+4.1 
+This is the ReForge AI system architecture and servicing 
+boundaries 
+15 
+4.2 
+Diagram of Logical entity-relationship of ReForge AI 
+16 
+4.3 
+Sequence diagram of the ReForge AI analysis and export 
+workflow 
+17 
+5.1 
+Different views of input Gear image on a A4 page 
+27 
+5.2 
+ReForge AI workbench displaying the regenerated flange and 
+detected-feature panel 
+28 
+5.3 
+Exported Webbed Spur Gear STEP model opened in FreeCAD 
+29 
+5.4 
+Gear health and damage assessment showing visible surface 
+deterioration and advisory condition score 
+30 
+5.5 
+Light-mode engineering workbench with dual-view component 
+inspection 
+30 
+5.6 
+ReForge AI dashboard with reconstruction shortcuts and recent 
+workbenches 
+31 
+5.7 
+Quad-view workspace displaying multiple reconstructed 
+mechanical components 
+31 
+5.8 
+Engineering what-if simulator rejecting an invalid bore and outer-
+diameter combination 
+32 
+5.9 
+Input photograph of the gear used in the reconstruction experiment 37 
+5.10 
+ReForge AI terminal generation report for the gear reconstruction 37 
+5.11 
+ReForge AI terminal output for the four-hole gear reconstruction 
+40 
+5.12 
+ReForge AI terminal output for the bearing reconstruction 
+41 
+5.13 
+ReForge AI terminal output for the spur gear reconstruction 
+42 
+ 
+
+
+--- PDF PAGE 7 ---
+ 
+List of Tables 
+Table No. Table Title 
+Page No. 
+2.1 
+Comparative survey of recent research (2025–2026) 
+9 
+2.2 
+Selected published Img2CAD chair benchmark results [14] 
+10 
+2.3 
+Evaluation measures relevant to ReForge AI 
+11 
+4.1 
+Responsibilities and outputs of ReForge AI subsystems 
+14 
+5.1 
+Flange vision evidence from vision.json 
+23 
+5.2 
+Ranked SAM2 mask hypotheses for the flange 
+23 
+5.3 
+Reference housing geometry and export validation record 
+24 
+5.4 
+Documented subsystem test results (separate execution scopes) 
+25 
+5.5 
+Webbed Spur Gear vision and analysis timing records 
+26 
+5.6 
+Displayed flange parameters and verification status 
+28 
+5.7 
+Qualitative flange feature comparison 
+29 
+5.8 
+Literature-based comparative performance of existing image-to-
+CAD approaches on the CAD-ified ShapeNet chair dataset 
+(adapted from [14]) 
+34 
+5.9 
+ReForge AI observed results and assessment 
+34 
+5.10 
+ReForge AI reconstruction results for the photographed gear 
+36 
+5.11 
+Scope and evidence comparison against referenced approaches 
+38 
+5.12 
+Quantitative reconstruction and accuracy metrics for Types A, B 
+and C 
+39 
+5.13 
+Input photograph and reconstruction metrics for the four-hole gear 40 
+5.14 
+Input photograph and reconstruction metrics for the bearing 
+41 
+5.15 
+Input photograph and reconstruction metrics for the spur gear 
+42 
+6.1 
+Responsibilities and outputs of ReForge AI subsystems 
+(architectural summary) 
+43 
+
+
+--- PDF PAGE 8 ---
+1 
+Abstract 
+Mechanical aspects of Micro, small, and medium enterprises (MSMEs) are usually missing as 
+drawings and CAD models. This pilot project enables reconstruction of mechanical 
+components by visual proof in the form of pictures and to create a feature CAD model for 
+production purposes. The module itself includes the analysis of manufacturing. 
+It comprises a front-end based on React, Vite and Three.js, a back-end composed of Node.js, 
+Express and Gemini API and vision pre-processing, spatial re-creation and CAD along with 
+Vision Engine which utilises SAM 2.1, OpenCV and Depth Anything V2 for segmentation, 
+2D spatial cues and relative depth. The Reconstruction Engine can also run structure from 
+motion analysis and utilise COLMAP and SciPy to solve for least squares fitting. Within the 
+advanced CAD module, sequential feature records, verification and engineering design can be 
+created with the aid of CadQuery and OpenCASCADE.A central design principle is that visual 
+estimates must not be presented as verified engineering measurements. ReForge AI therefore 
+uses a versioned Reconstruction-to-CAD contract that records units, scale status, dimension 
+provenance, feature operations, and missing critical dimensions. Unknown scale and 
+unsupported assumptions are rejected rather than silently converted into plausible dimensions. 
+Evidence has included, amongst other things; 283 Python Engine tests, 32 Vision Engine tests, 
+a past test of the backend and frontend and a 22 feature deterministic example of a CAD 
+housing. A synthetic cylinder was used to verify the solver-CAD interface and also to establish 
+the exporting route. Following this, a sequential flange was tested to then inform 3D 
+visualisations, as well as a STEP export which was analysed in FreeCAD. The Vision test 
+(executed on a CUDA device) resulted in 29 output sections at an IoU of 0.969727. However, 
+only relative depth information was returned within the outputs and there was no access to 
+actual depth values. Thus although it is shown that the prototype functions, neither its precise 
+measurements nor the complete interaction between the three distinct systems can be 
+confirmed. 
+ 
+Keywords: reverse engineering, computer vision, multi-view reconstruction, geometric 
+parameter estimation, feature-based CAD, CadQuery, OpenCASCADE, manufacturing 
+intelligence, provenance. 
+
+
+--- PDF PAGE 9 ---
+ 
+Chapter 1 
+ 
+
+
+--- PDF PAGE 10 ---
+2 
+Introduction 
+1.1 
+Background and Motivation 
+Reverse engineering is the creating of a digital model from a physical item. It is can be utilised 
+within the manufacturing environment so that an item can be produced when it is not possible 
+to do so using a technical drawing; where it is hard to re-produce an item; or to analyse and 
+refine a design. Conventional reverse engineering methods include the use of callipers, 
+micrometers and other measuring instruments together with hand or computer aided design. 
+However, these can often prove costly and/or challenging to use particularly within smaller 
+manufacturing environments. 
+Getting photographs is a relative straightforward task, however, one should remember that 
+photographs don’t provide the exact value of the three-dimensional geometry. Influences from 
+factors such as perspective, lens errors, occlusions, reflections, unknown camera positioning 
+and absence of scale references in some instances lead to ambiguity in dimensions. Hence, a 
+reliable engineering approach should integrate image information, geometric requirements, 
+already known measurements and direct verification. 
+The ReForge system provides a step-wise approach to translating images into a CAD model. 
+The machine learning model is not employed as a primary source of data. In fact, extracting 
+feature information from images is the first step; the geometric features are analysed, and the 
+CAD model is then created. The structured approach allows for identifying the source of the 
+specific features and allows stopping once enough data has been gathered to produce a 
+specific model. 
+1.2 
+Limitations of Traditional Reverse Engineering 
+Normally, a reverse engineering process incorporates the physical study of an item and the use 
+of tools such as calipers, gauges and micrometers to take manual measurements. The 
+information is then analyzed and shape features recognized, after which it is used for the 
+creation of a 3D computer-aided design model. Good models are created but this procedure 
+can be slow especially in case of objects with complicated shapes. 
+MSMEs may lack the facilities, expertise and information required to undertake accurate 
+product scanning. Furthermore, existing products can exhibit poor condition, non-uniform 
+shape, difficult to reach areas and/or incomplete information. Despite photographic 
+information being obtainable, issues such as perspective, occlusion, glare and uncertainty 
+relating to image scale can all affect the accuracy of dimensional interpretation. 
+
+
+--- PDF PAGE 11 ---
+3 
+The gap that exists between a comparable 3-D mesh and functional engineering model is 
+another limitation. The mesh could look similar to an object but might have the same shape as 
+the original. This situation requires manual recovery of model parameters, which is tedious 
+and prone to mistakes. Thus, the best practice of the upcoming technology will be the 
+combination of visual information used in the process of designing with constraints, 
+uncertainties, and model validation. 
+1.3 
+Role of AI in Mechanical Component Reconstruction 
+Artificial intelligence can help in creating mechanical parts as it can parse useful visual 
+information from both images before any computers assisted design begins. Models of image 
+segmentation can suggest what the outline and shape of the part in question is, while depth 
+estimation models can inform about how the surfaces are positioned. While such information 
+helps to identify the component and stipulate which parts of it may require analysis from 
+geometrical perspective, the outputs still don't constitute any engineering measurement. 
+In ReForge AI, the SAM 2.1 model accepts both prompt segmentation and utilizes OpenCV 
+to provide deterministic image-space candidates like contours, circles, ellipses, and symmetry 
+hints, while Depth Anything V2 gives depth data. If there are multiple views available, 
+COLMAP can be used to provide data on the camera and the structure of the scene. Then, a 
+parameter solver based on SciPy uses the obtained data to compute the parameters of the 
+geometric object, taking into account the constraints present. 
+AI is providing the maximum benefits in the situation where its uncertainty is apparent. A 
+circular contour is detected can correspond to a bore, a boss, or a surface distorted due to 
+perspective, and  similar to this relative depth cannot indicate the size in millimetres without 
+calibration. Hence,the ReForge AI keep track of height status and source of data; moreover, 
+like it does not show model predictions as a universal truth. Human involvement remains still 
+necessary in case as of ambiguity and important manufacturing parameters. 
+1.4 
+Computer Vision and Parametric CAD 
+Computer vision and also the parametric CAD are both technologies that are used for the 
+reverse engineering purpose. Computer vision uses data that it understands as well as 
+recognizes the features. Now, the Parametric CAD creates a 3D solid wherein the dimensions 
+and other processes can be altered afterwards at a later stage. While conversion from image to 
+3D is an important step, the worry is about whether the accurate image data and measurements 
+can be used for creating engineering models. 
+ReForge AI can differentiate between image-derived and measured data using it’s updated 
+Reconstruction to CAD interface. This shared data will contain details about measurement 
+units, scale validity, and feature dimension origin along with any feature manipulation and 
+absence of data. Although the geometry problem solver is capable of calculating dimensions, 
+
+
+--- PDF PAGE 12 ---
+4 
+these calculations will still differ from user defined reference data. Furthermore, where the 
+scale and/or key dimensions are unclear this method aims to illustrate this issue rather than 
+simply inventing values. 
+The CAD subsystem contains the CadQuery and the  OpenCASCADE to build the boundary 
+representation of solids from ordered additive, subtractive, and finishing operations. Features 
+which may include base bodies, bores, pockets, flanges, ribs, fillets, and chamfers where 
+supported by the input recipe. Generated solids are also checked for the geometric validity, 
+and the STEP/STL exports can be reimported for the verification. These check helps to 
+establish that the CAD artifact is structurally usable, but also they do not independently prove 
+that the model accurately reproduces the photographed component.
+
+
+--- PDF PAGE 13 ---
+ 
+Chapter 2 
+ 
+
+
+--- PDF PAGE 14 ---
+5 
+Literature Survey 
+2.1 Traditional Reverse Engineering Techniques 
+The Reverse engineering (RE) could be now defined as creating the digital representation of 
+the physical-device part after the original design file is no longer there, or with its data only 
+partly usable, not usable at all, or unusable according to every known specification. 
+Traditionally, reverse engineering is refers to such kind of operations as the  measurements 
+and inspection, scanning whether in contact or not and with the help of a surface reconstruction 
+process, and the  manual modeling of a 3D object in CAD. The process assumes that the 
+component which can be represented in the form of point clouds or triangulated surface 
+although these forms do not tell the whole story about the object in question. Now the engineer 
+provided with such representation needs to find out the main features of the component and 
+reconstruct its whole digital replica. 
+There has been a systematic review [1] which has analysed 68 papers detailing the 
+remanufacturing and re-engineering of mechanical components. Published in 2025 in 
+Metrology, it discusses the re-engineering, product re-design, difficult to scan components and 
+computer simulation. Five main areas of the challenge are recognised in the review; product 
+complexity, dimensional and tolerance diversity, problems with scanning, and people, material 
+and process inter-dependencies. There is also notable potential for future work in the area of 
+automatically transforming scanned data into a form suitable for B-Rep modelling. 
+Small-scale manufacturers are particularly suited to the findings. The option of ReForge AI's 
+process, which relies on the pictures and some of the  known dimensions, is valid because of 
+smaller manufacturers may not be able to afford precision scanning equipment or metrology 
+labs or might not have in-house CAD experts. The aim is just not to substitute the process of 
+precise scanning or high-end metrology. There may be few cases where internal features, wear, 
+tolerance, and function of a product have to be further examined. 
+2.2 Image Segmentation and Depth Estimation 
+A prompt based object detection model has been developed, known as the Segment Anything 
+Model [2]. Extension of this has enabled promptable image and video segmentation [3]. Within 
+a reverse engineering context, an object can be segmented so that it can be analysed separately 
+from the environment. The object’s shape and material properties can then be studied. 
+Nonetheless, a poor object segmentation can occur if there are environmental similarities 
+between the object and environment; where more than one object exists within an environment 
+and also if the object has shiny material properties. 
+
+
+--- PDF PAGE 15 ---
+6 
+Depth Anything V2 [4] can be used to predict pseudo-monocular depth. This highlights areas 
+which are both close and distant however it is not automatically able to provide quantitative 
+values. Additional image analysis tools are available within OpenCV [5], such as edge and 
+contour finding and circle/ellipse fitting. Now, as often these ellipses representing the oblique 
+views of the circular mechanical components and so directly interpreting the ellipse pixel axes 
+as the quantitative measurements would be inappropriate. 
+CADCrafter (CVPR 2025) [6] is tackling the more significant challenge of how to represent 
+the images taken under any condition of parametric CAD programs. The geometry is encoding 
+and enabling a CAD generator trained on simulated CAD images. It also includes preference-
+based refinement of the CAD sequences produced. Importantly, the study provides that the 
+first dataset for evaluating the method on the real images. So thus using a variety of 
+information sources to avoid stuck with the RGB alone is one of the key finding from this 
+study. 
+On the other hand, ReForge AI uses segmentation and the relative depth features, being the 
+only application making use of those in practice. It does not try to use CADCrafter. 
+ 
+For a predicted binary mask M and a manually annotated reference mask G, intersection over 
+union (IoU) is a standard segmentation-quality measure: 
+IoU(M, G) = |M ∩ G| / |M ∪ G|    (2.1) 
+This is found by dividing the number of overlapping pixels between the masks by the total 
+area covered by both. A value of 1 indicates that the masks are identical. This is an image-
+based metric and is not related to 3D CAD or dimensionality. Despite having a high degree of 
+overlap, a mask may have incorrectly placed voids and/or lack a minor but important 
+component. 
+2.3 Structure-from-Motion and 3D Reconstruction 
+Structure from motion enables recovery of the camera and scene geometry from multi-view 
+imagery. COLMAP [7, 8] implements feature matching, camera and dense structure recovery. 
+Standard SfM requires that features match reliably between views. Un-textured, shiny and/or 
+under-constrained imagery can lead to inconsistent feature matches. 
+Now, the standard perspective camera model relates to the homogeneous image observating x 
+to a three-dimensional world point X through the camera intrinsic matrix K, rotation R and 
+translation t: 
+λx = K[R | t]X    (2.2) 
+
+
+--- PDF PAGE 16 ---
+7 
+λ is a non-zero projective scale. Bundle adjustment optimises both the cameras and the scene. 
+It does so by minimising the difference between image measurements (x ij) and image 
+projections (π(K i,R i,t i,X j)) for all observed camera-scene point correspondence pairs (Ω). 
+The optimisation can be expressed in standard least squares form: 
+E = Σ ‖xᵢⱼ − π(Kᵢ, Rᵢ, tᵢ, Xⱼ)‖²    (2.3) 
+A minor re-projection error may indicate good inter-view agreement. Where the resampled 
+cloud has unknown scaling, an appropriately defined reference real world length L ref and a 
+related resampled length L rec can be used to find the scale, s, assuming correct matches 
+between points: 
+s = Lref / Lrec,     Lmetric = sLraw    (2.4) 
+VGGT (CVPR 2025) [9], a forward-only Transformer network, can be trained to concurrently 
+predict the camera model, depth, points and even re-localisation information from one or more 
+images. Instead of using traditional sequential reconstruction methods, it presents a potential 
+new avenue for obtaining geometrical data. Nevertheless, neither scene reconstruction nor 
+camera modelling automatically reveals how a CAD model was created, or the associated 
+manufacturing accuracy. At present, ReForge AI applies either COLMAP (where desired) and 
+a restricted geometry optimiser rather than VGGT. 
+CADDreamer [10] can be utilised for both image reconstruction and CAD. By doing so it 
+generates multi-view, primitive aware data, and is able to calculate surface geometry and then 
+formulate a boundary representation CAD. Explicit surface geometry is better for modelling 
+structured CAD components compared to just an appearance modelled mesh. However, as the 
+outputs are image predictions, it is not possible to independently assess the reconstructed 
+implicit geometry and true measurements. This work therefore investigates primitive-fitting 
+and topology aware reconstruction. Unlike Reforge, explicit geometric verification is 
+maintained and furthermore ReForge has the ability to halt the reconstruction when there is 
+not enough supporting evidence. 
+2.4 Parametric CAD Generation 
+Boundary representation (B-Rep) refering to the description of the solid made up of its 
+geometric surfaces and topological parts like faces, edges, and vertices. Additionally, a 
+parametric feature history holds on to details regarding the construction methodologies and 
+parameters used. The history of such parameters come in handy when editing and reusing 
+mechanical models, for example, upgrading to a bore diameter without needing it to adjust the 
+surrounding mesh manually. CadQuery [11] and OpenCASCADE [12] provide the coding 
+modeling and geometric kernel capabilities necessary for ReForge AI. 
+
+
+--- PDF PAGE 17 ---
+8 
+CAD-Recode [13] learns code to describe 3D point data. An encoder and language model are 
+combined to generate runnable CadQuery code; this describes how an object was sketched and 
+extruded. Experiments were conducted on three platforms: DeepCAD, Fusion360 and real 
+world CC3D. This is highly applicable to ReForge AI, which also programmatically defines 
+objects using features. CAD-Recode however does require point cloud data and there is no 
+guarantee of its performance on random images, occluded areas or non-calibrated physical 
+data. 
+The Img2CAD [14] separates the CAD reconstruction tasking into structural and quantitative 
+sub-tasks. Firstly, an image-to-language model infers the structure of an object along with 
+semantic information. Then, a second component, TrAssembler, predicts quantitative values 
+based on this structure. We apply the proposed methodology to both CAD-ised ShapeNet 
+objects and real-world imagery. At a high-level, this conditional strategy can be summarised 
+(in terms of this survey’s notation) as follows: 
+P(S, θ | I) = P(S | I) P(θ | S, I)    (2.5) 
+I is an input image, S is a digital CAD model and θ is a continuous set of parameters. These 
+three components underpin ReForge AI’s visual, reconstruction and CAD processes. 
+However, it has not been shown that this approach performs equally well on highly engineered 
+components. Further, whilst inferring computer models can ‘remove’ or ‘add’ components. 
+RenCAD [15] was published in Engineering Applications of Artificial Intelligence (2026). 
+This framework synthesizes modifiable parametric CAD sequences from random point clouds 
+utilizing an autoregressive transformer and using cross-attention and grouped token 
+representations. This is an example of recovering construction data rather than just surface 
+shape. Its input assumptions are different from a photo first approach, and its reconstruction 
+results are not to be understood as dimensional certification of the object in question. 
+Now the autoregressive CAD generator can be now represented conceptually by the sequence 
+of conditional probabilities, where C = (c₁, ..., cₜ) is a CAD command sequence and Q is 
+geometric evidence: 
+P(C | Q) = ∏ᵢ P(cᵢ | c₁, ..., cᵢ₋₁, Q)    (2.6) 
+Equations (2.5) and (2.6) explain the specific principles of their conceiving model; hence these 
+do not represent the original equations of training loss derived in the previous works. The 
+ReForge AI method uses explicit feature recipes and constrained numerical methods instead 
+of applying the autoregressive CAD decoder. 
+Within the current methodology, a robust weighted least squares approach can be employed 
+to infer the model parameters θ. Here, fi (θ) is the expected value of the measurement, w i 
+represents the weighting and ρ is a robust function. In general we aim to: 
+
+
+--- PDF PAGE 18 ---
+9 
+θ* = arg minθ Σᵢ ρ(wᵢ [fᵢ(θ) − yᵢ]²)    (2.7) 
+Constraints can be placed on variables. Measurements can also be defined as exact values. The 
+SciPy least_squares optimiser [16] can apply both constraints and utilise resilient loss 
+functions. Within ReForge AI solutions must retain variable dimensionality and lineage. CAD 
+kernels are unable to address gaps in physical data. 
+2.5 Existing Approaches and Research Gaps 
+Selected papers explore various areas of reverse engineering including shape representation, 
+single image reverse engineering, point cloud to CAD and re-manufacturing. Table 2.1 
+outlines the typical inputs, outputs and novel approach of each paper. Unlike more widespread 
+practice, no attempt has been made to produce an empirical ranking of these papers. 
+Table 2.1: Comparative survey of recent research (2025–2026). 
+Study 
+Input 
+Output / method 
+Relevance or boundary 
+Mechanical RE 
+review [1] 
+(2025) 
+Published 
+studies 
+Systematic review of 
+mechanical RE 
+Industrial context; no single 
+reconstruction benchmark. 
+CADCrafter [6] 
+(2025) 
+Images 
+Parametric CAD; geometry 
+encoding and preference 
+refinement 
+Direct image-to-CAD; separate 
+metric calibration. 
+VGGT [9] 
+(2025) 
+One or more 
+views 
+Camera, depth, point maps; 
+transformer 
+Potential upstream geometry 
+source, not CAD history. 
+CADDreamer 
+[10] (2025) 
+Single image 
+B-Rep; generated views and 
+primitive fitting 
+Supports structured surfaces; 
+generated views may be 
+uncertain. 
+CAD-Recode 
+[13] (2025) 
+Point clouds 
+Executable CadQuery 
+sketch/extrude code 
+Editable program; depends on 
+upstream point-cloud quality. 
+Img2CAD [14] 
+(2025) 
+Images 
+CAD structure and continuous 
+parameters 
+Structure/parameter separation; 
+studied furniture categories. 
+RenCAD [15] 
+(2026) 
+Point clouds 
+Autoregressive CAD command 
+sequence 
+Editable geometry; requires 
+geometric input. 
+ReForge AI 
+(present work) 
+Images; 
+optional 
+known 
+dimensions 
+Vision evidence, constrained 
+solver, validated feature 
+recipes 
+Dimension provenance and 
+engineering review. 
+ReForge AI has recognised that an area for further research is that of connecting visual 
+reconstruction to verifiable engineering data. Whilst there are proven technologies for 
+developing geometrical and CAD data, the normalised database results cannot be used to 
+directly infer true-world accuracy, compatible materials and acceptable tolerances. This work 
+addresses four key areas; quality of input data, scale determination, and the distinction between 
+measured and estimated data. It also includes verification of both CAD and data transfer 
+formats. 
+
+
+--- PDF PAGE 19 ---
+10 
+It should be viewed as an integration framework, and not as a system which provides best-in-
+class reverse engineering. With its modularity, different methods (such as learnt shape 
+inferencing) can be analysed separately. The CAD interface stipulates common input 
+specifications. In addition, human analysis is still required where key information is absent. 
+2.6 Evaluation Metrics and Published Benchmark Results 
+There are a range of evaluation metrics. As there is no single metric which can effectively 
+assess a CAD model’s appearance, shape and structure, several are used. These include 
+Chamfer distance, IoU (for volumes) and invalidity ratio within CAD-Recode [13]. Img2CAD 
+[14] analyses both Chamfer distance and part-segmentation. Below in Table 2.2 are some of 
+the quantitative results from Img2CAD’s analysis of the CAD-ified ShapeNet ‘chair’ data-set. 
+Please note that these figures relate to Img2CAD and do not originate from ReForge AI. 
+Table 2.2: Selected published Img2CAD chair benchmark results [14]. 
+Method 
+Chamfer distance ↓ 
+Part accuracy (%) ↑ 
+Part mIoU (%) ↑ 
+GPT-4o 
+0.3806 
+50.49 
+34.96 
+Image-3D-CAD 
+0.3266 
+49.03 
+40.73 
+DeepCAD 
+0.2914 
+70.44 
+54.86 
+DeepCAD-End2End 
+0.2346 
+77.01 
+65.06 
+Img2CAD 
+0.0984 
+91.86 
+87.88 
+As shown by the Img2CAD work [14], decoupling semantic and quantitative reasoning is 
+beneficial. The CAD-Recode [13] paper also shows enhancement in DeepCAD, Fusion360 
+and CC3D. Compared to previous state-of-the-art techniques, there has been around a 10x 
+improvement in the average Chamfer distance for these two platforms. However, each work 
+employs distinct data and encoding and so it is not straightforward to compare them or to 
+ReForge AI without a unified assessment framework. 
+For reconstructed and reference surface point sets A and B, a commonly used symmetric 
+squared Chamfer distance is: 
+CD(A,B) = (1/|A|) Σₐ minᵦ ‖a − b‖² + (1/|B|) Σᵦ minₐ ‖b − a‖²    (2.8) 
+Here a belongs to A and b belongs to B; with each minimum is over the opposite set. Lower 
+values indicate closer sampled surfaces. Point sampling, alignment, normalization and the 
+using of squared or unsquared distances must be stated before comparing results. For solid 
+regions A and B, volumetric overlap is measured as: 
+IoUvol = V(A ∩ B) / V(A ∪ B)    (2.9) 
+
+
+--- PDF PAGE 20 ---
+11 
+A shape can have a favourable overlap at the same time still violating a crucial bore or shaft 
+tolerance. For our ReForge AI, dimensional mean absolute error and the rate of failed CAD 
+constructions should therefore also be evaluated: 
+MAE = (1/n) Σᵢ |d̂ᵢ − dᵢ|    (2.10) 
+IR (%) = 100 × Ninvalid / Ntotal    (2.11) 
+d̂ i is the expected dimension, d i is an independent measurement, n represents the count of 
+similar dimensions and Ninvalid is the quantity of non-viable results out of the total Ntotal. 
+Absent dimensions should be noted in isolation. Table 2.3 illustrates real world criteria which 
+could be used to assess a future controlled ReForge AI system. 
+Table 2.3: Evaluation measures relevant to ReForge AI. 
+Measure 
+What it assesses 
+Required evidence 
+Mask IoU / precision / recall 
+Segmentation performance 
+Manually annotated masks 
+Reprojection error (px) 
+Cross-view geometric 
+consistency 
+Real multi-view reconstruction and 
+matches 
+Chamfer distance / solid IoU 
+Surface and solid similarity 
+Aligned reference scan or CAD 
+model 
+Dimensional MAE (mm) 
+Physical measurement 
+accuracy 
+Independent caliper or metrology 
+readings 
+Invalidity ratio / feature 
+success 
+CAD construction reliability 
+All attempted cases and feature logs 
+STEP/STL re-import rate 
+Exchange-file reliability 
+Export and re-import validation logs 
+Latency (s) 
+Operational usability 
+Timed runs with hardware and input 
+details 
+ 
+The math expressions in this section are regular metric definitions or survey-level 
+formulations, but effort-specific definitions should be checked while reproducing a published 
+benchmark. This study does not assign any numerical reconstruction accuracy to ReForge AI. 
+The experiment section of the thesis describes what prototypes are available, and what 
+additional measurements are needed for a complete assessment of the results. 
+
+
+--- PDF PAGE 21 ---
+ 
+Chapter 3 
+ 
+
+
+--- PDF PAGE 22 ---
+12 
+Problem Statement 
+3.1 
+Challenges in Conventional CAD Reconstruction 
+Engineering geometry can be hard to reconstruct from photographic data. Current image to 3D 
+reconstruction solutions can reasonably reconstruct a shape but may not accurately represent 
+mechanical aspects and can lack metrology, feature history and manufacturing constraints. 
+Traditional parametric CAD tools rely on user identification of values to create a model. 
+From either single or multiple photographs of a mechanical item and, if available, manually 
+entered reference data, we aim to build a system which can analyse visual data, make 
+reasonable inferences about geometry, and then utilise these inferences to generate validated 
+geometry. This should recognise and highlight data uncertainties and data gaps and not 
+fabricate data. 
+Whilst this is not automatically production ready, the system will enable human review of 
+engineering geometry along with associated data such as dimensioning, assumptions, scale 
+and feature history. 
+3.2 
+Need for an AI-Assisted System 
+There is a requirement to bridge the gap between photography and editable, validated 
+engineering geometry. AI can assist to automate data preparation and still leave room for 
+human involvement in areas which are prone to uncertainty such as scale, hidden elements and 
+manufacturing criteria. 
+3.3 
+Project Objectives 
+• To design a web interface which allows user upload of 1-8 photographs of an item and, 
+optionally, reference dimension data. 
+• To produce a Vision Engine which is able to analyse and suggest segmentations, image 
+features and relative depth data, and indicate its data limitations. 
+• To produce a Reconstruction Engine, which can perform multi-view reconstruction 
+(optionally via COLMAP) and solve geometry data via SciPy. 
+• To define a stable JSON-based interface between the Reconstruction and CAD systems, 
+specifying dimensioning, semantic units, scale and provenance, alongside highlighting 
+data gaps. 
+• To produce a feature driven CAD sub-system using CadQuery/OpenCASCADE. This 
+should contain additive, subtractive and finishing feature creation functionality in defined 
+order. 
+
+
+--- PDF PAGE 23 ---
+13 
+• To validate CAD geometry and STEP/STL exports. This involves solid and round-trip 
+import validation. 
+• To offer an engineering focussed graphical interface and back-end functionality, such as 
+alternative materials, manufacturing estimation and dimension sensitivity. Where 
+appropriate, optional Vision and Reconstruction services are also offered. 
+To continue to support existing API functionality and to implement fail-open behaviour and 
+feature toggling, along with time-outs for optional services. 
+3.4 
+Functional Requirements 
+• FR1: To receive and validate 1-8 photographs and, optionally, reference dimension data. 
+• FR2: To perform the analysis and provide the completion of the segmentation, use of 
+image features and depth estimation. In cases of uncertainty, the uncertainties should be 
+marked. 
+• FR3: To draw ground geometry information. Scale and source of the data should be 
+clearly mentioned and any gaps in data should be signaled. 
+• FR4: To make will be created and confirmed CAD geometry design. In specific situations 
+STEP and STL files might be provided. 
+• FR5: To visualize the 3D geometry, workbench output as well as the visual inspections 
+and engineering scenarios. Alerts can also be visualized and analyzed. 
+. 
+3.5 
+Non-Functional Requirements 
+• Reliability : The system should not accept incorrect geometries and incorrect scaling. 
+The versions of failures should be indicated and kept in logs. 
+• Performance : The time of processing should be recorded and the characteristics of the 
+machines should be described. The service time should be fixed and decreased. 
+• Usability : Interface should make uploading and use of data easy and convenient. 
+Warnings should be clear. Available light and dark design themes. 
+• Maintainability : Interfaces should be properly defined. The contracts should be 
+changed in versions and the service should be tested. 
+• Security : Verticalization of the data should be done.
+
+
+--- PDF PAGE 24 ---
+ 
+Chapter 4 
+ 
+
+
+--- PDF PAGE 25 ---
+14 
+Proposed Solution 
+4.1 
+System Overview 
+The current prototype is a modular engineering-assistance platform. An engineering assistant 
+has been developed. This comprises (in large part) a pre-developed React/Three.js 
+environment, alongside Express, with the addition to Vision and Reconstruction services. Plus, 
+there is also an Advanced CAD component. Each of all these three processing areas are 
+deliberately separated. Rather than just directly accessing each other's architecture they 
+interact using inter-service communication and by referencing versioned data models. 
+Now the verified reconstruction-to-CAD contract demonstration here is using a synthetic- 
+cylinder-point-cloud fixture. And thus a later flange case provides real-image vision evidence, 
+a generated workbench model and a STEP export viewed in FreeCAD; so it does not establish 
+that COLMAP, this numerical solving and the advanced CAD contract all ran together. The 
+distinctioning between implemented components, tested paths and proposed integration is as 
+mentioned maintained throughout this report. 
+4.2 
+System Architecture 
+ReForge AI is separating these main computational responsibilities into three engines, with 
+the Express backend with the coordinating requests and the React frontend presenting results. 
+As a result of which the boundaries are intended to reduce coupling and allow each subsystem 
+to be tested independently. 
+Table 4.1: Responsibilities and outputs of ReForge AI subsystems. 
+Subsystem 
+Primary responsibility 
+Output / status 
+Frontend (React / Three.js) 
+Upload and inspect components 
+Images, viewer, review interface 
+Backend (Node / Express) 
+API orchestration and Gemini 
+integration 
+Analysis, service adapters 
+Vision (SAM2 / OpenCV / 
+Depth Anything V2) 
+Image-space evidence extraction 
+Masks, feature candidates, 
+relative depth 
+Reconstruction (COLMAP / 
+SciPy) 
+Multi-view evidence and 
+parameter solving 
+Scale/provenance-aware 
+parameters 
+CAD (CadQuery / 
+OpenCASCADE) 
+Feature-based solid modelling 
+and exports 
+STEP/STL, drawing, validation 
+manifest 
+The intended data flow is: user is uploading → the image validation → then Visioning → 
+scale/calibration assessment happening → multi-view reconstruction making where available 
+
+
+--- PDF PAGE 26 ---
+15 
+→ geometric parameter solve → Reconstruction-to-CAD contracting → feature modelling → 
+geometry/export validation → user review. This backend retains compatibility with the 
+existing analysis workflow and then uses adapter for optional Python services. 
+ 
+Figure 4.1: This is the ReForge AI system architecture and servicing boundaries  
+Figure 4.1 this figure as seen can distinguishes implemented interfaces from pending the end-
+to-end integration. The designing separates optional vision evidence, scale-aware 
+reconstruction, CAD contract validation and engineering output review. The failure path has 
+returned a needs-input diagnostic to the user rather than treat unsupported dimensions as 
+verified. 
+
+
+--- PDF PAGE 27 ---
+16 
+ 
+Figure 4.2: Diagram of Logical entity-relationship of ReForge AI. 
+Now, The logical data model as given in Figure 4.2 is connecting the users and projects to 
+component images, vision analysis, reconstruction records and dimensions. CAD models 
+linking to feature histories, validation reports, exported files and manufacturing estimates; 
+chatting messages are associated with projects. This diagram is represent the intended logical 
+schema, and not evidence that every entity is already implemented in SQLite. 
+
+
+--- PDF PAGE 28 ---
+17 
+ 
+Figure 4.3: Sequence diagram of the ReForge AI analysis and export workflow. 
+Figure 4.3 illustrates the intended interaction between the user, frontend, Express backend, 
+Vision Engine, Reconstruction Engine and CAD Engine. Following image analysis, the 
+backend submits visual evidence and scale information for geometric parameter estimation. If 
+the dimensions are valid, the CAD contract is submitted for model generation and export. If 
+dimensions are missing or scale is unknown, the system requests additional measurements 
+instead. The diagram represents the intended integrated workflow rather than proof that every 
+service interaction has been validated end to end. 
+4.3 
+Methodology Framework 
+• Image intaking : here accept one to eight photographs, then validate the file format and 
+dimensions, preserving the image identity, and recording any user reference 
+measurements. 
+ 
+• Vision evidence: here we obtain segmentation of hypotheses, OpenCV feature candidates, 
+and the optional relative-depth maps. If the mask is found to be ambiguous, request user 
+selection or improved imagery. 
+
+
+--- PDF PAGE 29 ---
+18 
+• Scale assessment: connect a already known physical measurement to an image feature 
+only when the geometry and view make that relationship defensible. Otherwise retain the 
+uncalibrated or unknown scale state. 
+ 
+• Multi-view reconstruction: executing the COLMAP only when suitable overlapping 
+views and the installation are available. Record whether COLMAP actually ran. 
+ 
+ 
+• Geometric solving: to use the SciPy solver to estimate the supported parameters, retain 
+bounds and observability for diagnostics, and preserve measured inputs as fixed 
+constraints. 
+ 
+• Contract adaptation: to translate the SolverResult into reforge-cad-interface v1.0 and 
+then validate both schema and runtime rules. 
+ 
+• CAD modelling: for submit the validated interface to POST /cad/from-reconstruction. 
+Then apply ordered feature operations and finally retain per-feature history. 
+ 
+ 
+• Quality assurance: just to check the solid validity, expected geometry, STEP/STL re-
+import, mesh quality, drawing layout, and then export manifests. 
+ 
+• Human review: here the displayed is the missing dimensions, uncertainty, scale state, and 
+warnings before treating the result as an engineering deliverable. 
+4.4 
+Vision Processing Layer 
+The Vision Engine is a standalone FastAPI server which listens on 127.0.0.1:8765. It analyses 
+between 1-8 images and produces analysed data. This includes image de-encoding, 
+Normalisation, segmentation using SAM and feature detection with OpenCV. Depth Anything 
+V2 analysis also occurs. 
+Now the Image I/O processes and then verifies image data using the accepted image formats. 
+This now includes decoding for PNG, JPEG and WebP. Grayscale and RGBA data is 
+translated into a RGB format. Data errors, non-compliant base64 and incorrect MIME types 
+are also to identified. The source image meta-data is preserved meaning that subsequent 
+detection can be mapped back to the relevant image display. 
+SAM 2.1 [17] is providing prompted segmentation capabilities. The implementation is treating 
+a mask as a candidate region as rather than guaranteed ground truth. The Vision completion is 
+then a report records a strong prompted spur-gear test, with IoU 0.969, precision 1.0, recall 
+0.969, and score 0.980. However, the automatic CPU mask generation using the default 32 × 
+32 prompt grid took approximately 546.947 seconds in the tested case and selected background 
+
+
+--- PDF PAGE 30 ---
+19 
+rather than the gear. Smaller grids has reduced runtime but it did not resolve the selector-
+quality issue. Automatic mode must therefore should not be treated as the reliable unattended 
+production default. 
+OpenCV providing the feature extraction such as circles, ellipses, outlines, orientation, 
+bounding rectangle and aspect ratio. These are the features can then be used in further analysis. 
+However they are still in pixel space and therefore so require calibration. An ellipse can be the 
+perspective projection of a circle. And it cannot therefore be automatically assumed that all 
+ellipses represent real world elliptical shapes. 
+The project is using a local pinned checkout of the official repository contains the Depth 
+Anything V2 code [18]. These Small model predicts relative, not metric depths. It can also 
+therefore be used to identify which of the areas are closer or more distant and also to infer 
+general shape information. However, these outputs we see should never be referred to as 
+depth_mm and the model should never be used in isolation to assess the thickness of parts. 
+This contains data on V2 Depth Anything inference, SAM2, OpenCV and API. Also a timeout 
+regression change, which has been implemented to return fail open when there is a per image 
+timeout rather than an HTTP 400 bad input. 
+4.5 
+Reconstruction and Geometry Estimation 
+The Reconstruction Engine is constructed inside the directory of python-engine/ as the 
+FastAPI service. It features such APIs as multi-view reconstruction, health, pattern 
+recognition, and compiled reconstruction. The main elements of the engine are an optional 
+COLMAP pipeline a geometric solver based SciPy. 
+The multi-view module launches the COLMAP using process-isolated subprocesses instead 
+of shell=True option. It performs image verification based on the resolution, the aspect ratio, 
+and the presence of duplicate images. The module owns the work directories for each job and 
+extracts the camera intrinsics and positions, data about the cloud points, and statistical data 
+about the reproductions. 
+The concept of scale semantics can be applied here since the known physical reference can be 
+introduced for obtaining metric information if it is available. However, if there is no such data, 
+the reconstruction remains unknown and relative and cannot be processed in a metric CAD 
+context. 
+The scipy.optimize.least_squares solver makes use of robust loss functions like soft_l1 and 
+huber. It enforces physical parameter limitations, manages different unit measuring 
+parameters, and keeps the user-specified ground truth fixed. Singular Value Decomposition of 
+Jacobian carries out rank deficiency, conditioning, and non-visible degrees of freedom. 
+
+
+--- PDF PAGE 31 ---
+20 
+Parameters are divided with their canonical status and provenance with classifications like 
+MEASURED, ESTIMATED, UNKNOWN in the solver output. 
+The present SolverResult to CAD implements a small subset of simple patterns with 
+cylindrical shape characterized by outer diameter and height as well as some flange-like body 
+for some distribution types with their thickness. A through-bore is only provided for a case 
+with inner diameter. The general inference of arbitrary housings, ribs, gears, manifolds or 
+multi-axis internal passages is out of scope for the present adapter. 
+4.6 
+CAD Generation and Validation 
+A more advanced CAD sub-system can also be accessed through the python-engine/cad/ 
+directory. Current POST /cad/generate remains available. This advanced system accepts either 
+v1.0 reforge-feature-recipe feature information or a validated Reconstruction-to-CAD 
+contract. 
+Features can be either added, removed or finished. Added features include cylinders, boxes, 
+revolved and extruded forms. Extra added features are flanges, bosses, ribs and connectors. 
+Removed features - bores, counterbores, countersinks, pockets, ports and cavities. Additional 
+removal features bolt circles and hole arrangements Finished features are fillets and chamfers. 
+Features also carry information regarding their name, links and history. 
+CadQuery/OpenCASCADE is utilised to analyse features and produce B-Rep geometry. An 
+advanced validation process analyses both the solid and expected geometry. A drawing tool 
+can display drawings in the form of SVG/PNG, isometric and section/cut away. Problematic 
+and skipped features must still appear within the feature history, along with a summary of 
+issues experienced. 
+Drawing construction produces projection, section and annotation information, together with 
+a drawing sheet. Export validation sees STEP and STL files imported and analysed for equality 
+in terms of geometric properties such as volume and bounding box. Mesh validation analyses 
+mesh closure, edge, non-manifold and degenerate triangular meshes (where relevant). 
+Manifests stores hash and artefact information. 
+Referenced arttefact consists of 22 features in order of application and is a defined, definition 
+driven illustration of CAD creation. It is not image derived. Drawing and export validation are 
+used to ensure confidence in the CAD and export procedure. However, this does not validate 
+prior photo reconstruction accuracy. 
+4.7 
+AI-Assisted Engineering Intelligence 
+The backend developed in Node.js and contained in backend/index.js is the application’s main 
+API introduction point, which integrates Gemini analysis and chat, optioal Vision and 
+
+
+--- PDF PAGE 32 ---
+21 
+Reconstruction adapters, CAD export integration, SQLite-backed account/workbench routes, 
+and manufacturing utilities as well. The API keys are stored locally and in the directory 
+backend/.env.local, whih is ignored by git. 
+The backend is backward compatible and maintains legacy behavior when the optional engines 
+are not available. The Vision adapter uses a timeout and fail-open pattern, while the 
+Reconstruction adapter employs a similar operation principle of corresponding service 
+boundary. The Gemini analysis route be completed with a compact summary of visual 
+evidence when the Vision pipeline turned on. 
+Manufacturing and engineering utilities function as decision support calculation tools and 
+should not be referred to as a validated finite element analysis system. In fact, the current 
+report is not intended to claim that a neural stress predictor, PINN implementation, or issued 
+Von Mises stress maps have been developed. 
+4.8 
+User Interface and Export Workflow 
+The React frontend is combined with Vite and utilises the Three.js JavaScript library [19] for 
+dynamic 3D modelling. As well as the core workflow (Reforge homepage, component import, 
+(optional) reference measurement input and analysis), the workbench can show users the wider 
+set of engineer-led functionality provided by the backend. Instead of allowing access to the 
+Gemini API key, the frontend interacts with the Express API. Client side geometry can be 
+manipulated using for example, LatheGeometry, ExtrudeGeometry and parametric gears. 
+Exports are available for widely used mesh and CAD file types depending on the geometry 
+pathway selected. 
+Whilst the frontend can be used for evaluation, it is not a stand-alone verification tool. In order 
+for a Three.js 3D preview to be recognised as a valid engineering model, alongside its visual 
+representation it should also include data concerning scale, source, incomplete measurements 
+and CAD verification. 
+
+
+--- PDF PAGE 33 ---
+ 
+Chapter 5 
+ 
+
+
+--- PDF PAGE 34 ---
+22 
+Experimental Setup and Result Analysis 
+5.1 
+Development Environment 
+The software application is structured around a local development environment. Front-end 
+applications are served through a server at port 5173. The Express back-end is by default 
+served at port 8787. The Vision service is set up for loop-back mode and is served at port 8765. 
+Reconstruction is a separate FastAPI service. CAD should make use of the Windows-specific 
+CAD virtual environment as specified in the handover. Neither Vision nor CAD virtual 
+environments should be swapped between each other. 
+The Vision Engine report highlights both CPU and CUDA processing. It also points out a real-
+world hardware constraint that impacts standard auto-segmentation in SAM2. Although 
+hardware can be used to speed up processing, review and manual masking of segments will 
+still be required where there is uncertainty in the auto-generated mask. 
+5.2 
+End-to-End Data Flow 
+Component testing and prototyping has been used to assess the experimental system. Below 
+is an analysis of both desired and evidenced data flows. 
+In the flange experiment, the software analysed a component image and produced 
+segmentations, OpenCV features and relative depth information. The CUDA Vision process 
+took 29.1174 seconds. Segmentation results were inconclusive and there was no absolute 
+sizing information. 
+Within the workbench, a re-generated flange was shown. In addition, a STEP file was imported 
+into FreeCAD. This illustrates both a visualisation and file transfer function, but does not 
+provide validated quantitative re-creation. 
+In addition, synthetic cylindrical data was used to test the reconstruction-to-CAD tool and 
+CAD design process. A pre-defined 22 feature case was also used to test feature modelling, 
+and to validate the output. 
+Whilst there is not yet one combined workflow that demonstrates end-to-end processing from 
+real imagery, to geometric solution and then high-level CAD, subsequent sections detail 
+evidence from each sub-process. Likewise, visualisation of a model does not automatically 
+confirm its metric correctness. 
+
+
+--- PDF PAGE 35 ---
+23 
+5.3 
+Vision Engine Testing 
+Initial valid image API and browser testing showed processing using Depth Anything V2 and 
+OpenCV without SAM2. Subsequent flange example included details within vision.json and 
+vision-times.json of the CUDA implementation with SAM2, depth calculation and OpenCV 
+operation. There was some uncertainty around the segmentation and manual intervention was 
+advised. The initial drawing, depth image and resultant integration can be seen in Section 5.8. 
+Table 5.1: Flange vision evidence from vision.json. 
+Metric 
+Observed value 
+Interpretation 
+Segmentation status 
+ambiguous 
+User selection required 
+SAM2 candidates 
+8 
+Alternative mask hypotheses 
+Highest predicted IoU 
+0.969727 
+Predicted mask confidence 
+Selected mask area 
+10.6% (8,491 px²) 
+Overlay highlights central opening 
+Depth map size 
+286 × 280 
+Height × width, pixels 
+Relative depth min / max 
+0.1370 / 4.9332 
+Non-metric output 
+Relative depth std. dev. 
+1.5303 
+Non-metric output 
+OpenCV contours / circles 
+8 / 7 
+Image-space feature candidates 
+OpenCV ellipses / lines 
+1 / 0 
+Perspective-sensitive detections 
+ 
+The top two performing masks achieved IoUs of 0.9697 and 0.9648 (gap 0.0049). However, 
+there is also a large gap between the mask areas (8,491px² and 34,818px²). This is why the 
+system recognised that there may be an ambiguous situation. As seen in Figure 5.1, the 
+provided overlay has opted for the middle aperture. Due to there being no manually labelled 
+sub-mask, it is not possible to establish the segmentation performance metrics, alongside the 
+IoU.. 
+Table 5.2: Ranked SAM2 mask hypotheses for the flange. 
+Rank 
+Predicted IoU 
+Area (px²) 
+1 
+0.9697 
+8,491 
+2 
+0.9648 
+34,818 
+3 
+0.9629 
+384 
+4 
+0.9565 
+314 
+5 
+0.9521 
+351 
+6 
+0.9404 
+304 
+7 
+0.9380 
+256 
+8 
+0.9038 
+210 
+ 
+
+
+--- PDF PAGE 36 ---
+24 
+5.4 
+Reconstruction Engine Testing 
+In this experiment, a virtual cylinder point cloud was used instead of data from a real 
+photograph processed by COLMAP. This therefore confirms the functionality and transition 
+of our adaptor for specific basic shapes and is not applicable to more generic photo-to-CAD 
+reconstruction. 
+5.5 
+CAD Generation Experiments 
+A deterministic mechanical harness has also been developed. This has been utilised in order 
+to test the feature modelling, validation and export functionality. Within the harness there are 
+22 features and these have all been successfully combined in order to produce a valid solid. 
+This is a deterministic harness, which has been successfully produced. Whilst this allows the 
+functionality of the feature modelling, and validation and export to be assessed, it does not 
+demonstrate that the harness has been reverse engineered from images uploaded to the 
+software. 
+5.6 
+Geometry and Export Validation 
+Table 5.3: Reference housing geometry and export validation record. 
+Check 
+Reported outcome 
+Assessment scope 
+Feature history 
+22 of 22 operations applied 
+Deterministic feature recipe 
+Solid validity 
+One valid solid 
+B-Rep solid check 
+STEP round-trip volume 
+Effectively zero reported delta 
+Recipe-to-STEP round-trip 
+STL watertightness 
+Reported watertight 
+Mesh closure check 
+STL defects 
+No boundary/non-
+manifold/degenerate triangles 
+reported 
+Mesh topology diagnostics 
+STL volume difference 
+0.0297% 
+Reference housing specimen 
+Whilst file generation is an indicator of the export process, STEP and STL files are also 
+imported and analysed against the original geometry. There is essentially no volume difference 
+between the reference housing and its STEP representation. The generated STL file is also 
+fully sealed, with no boundaries, non-manifolds or degenerate triangles. The volume 
+difference in this case is around 0.0297%. 
+Phase 2 drawings show a single A3 sheet in first angle projection comprising 6 drawings. 
+There are 27 measurements shown. Details such as component material, surface quality, 
+tolerances and GD&T were not provided. This should be clearly stated so that no assumption 
+can be made about production requirements beyond those given. 
+
+
+--- PDF PAGE 37 ---
+25 
+An additional report at kernel level includes 4 examples of a CadQuery/OpenCASCADE 
+import/export process (cylinder, profiled axle, holey plate and combined boss). This was 
+undertaken within its own CadQuery/Python instance and did not involve running any of the 
+ReForge application flows or validation tools. Again, this is additional kernel level evidence 
+and is not part of the 283 test Python Engine tests. 
+5.7 
+Performance and Test Results 
+Table 5.4: Documented subsystem test results (separate execution scopes). 
+Metric 
+Reported value 
+Evidence / qualification 
+Python Engine tests 
+283 passing 
+Later Python Engine suite; 
+separate scope 
+Vision Engine tests 
+32 passing 
+Separate Vision completion 
+report 
+Baseline backend tests 
+45 passing 
+Earlier baseline 
+Baseline frontend tests 
+53 passing 
+Earlier baseline 
+Baseline Vision tests 
+33 passing 
+Earlier baseline; total baseline 
+131 
+CAD specimen features 
+22 / 22 applied 
+Deterministic CAD recipe 
+CAD solids 
+1 valid solid 
+Reference housing specimen 
+Prompted SAM2 gear IoU 
+0.969 
+Targeted prompted 
+segmentation 
+Prompted SAM2 precision / 
+recall 
+1.000 / 0.969 
+Targeted prompted 
+segmentation 
+Automatic SAM2 CPU runtime 
+546.947 seconds 
+32×32 prompt grid; background 
+selection 
+Drawing 
+A3, 1:2, 6 views, 27 dimensions 
+Reference housing drawing 
+Synthetic feature accuracy 
+77.27% 
+Reported 32-component 
+benchmark 
+Test information can be grouped by sub-system and by test report. However, these should not 
+all be combined into one overall total as they are based on different testing environments, and 
+relate to different areas of functionality. 
+A total of 131 end-to-end, front-end and vision tests were successfully completed. The results 
+from the 283 Python Engine tests are also available, however these should not be combined 
+with previous results, again unless all testing is completed within one execution. 
+CUDA was implemented on the Webbed Spur Gear example. Table 5.5 illustrates the times 
+for both sets of data collected (without taking an average of differing results). Please note that 
+e analysis time shown does not include any time taken for CAD modelling or STEP file output. 
+
+
+--- PDF PAGE 38 ---
+26 
+Table 5.5: Webbed Spur Gear vision and analysis timing records. 
+Processing stage 
+vision-times.json (s) 
+vision.json (s) 
+SAM2 loading 
+19.9062 
+24.7106 
+SAM2 mask generation 
+3.2881 
+3.4676 
+Depth service load 
+0.0003 
+0.0003 
+Depth model load 
+0.4638 
+0.4638 
+Depth inference 
+0.3288 
+0.3288 
+Depth map extraction 
+0.0451 
+0.0451 
+OpenCV feature extraction 
+0.0241 
+0.0241 
+Reported vision pipeline total 
+29.1174 
+29.1174 
+Submit-to-response (analysis-time.json) 
+29.1174 
+Shared analysis timing 
+record 
+ 
+Whilst both the visualisations have the same 29.1174s processing time, there are differences 
+in both the SAM2 processing time (19.9062s) and the mask creation time (3.2881s compared 
+to 3.4676s). Thus, it cannot be assumed that these times will always sum together to produce 
+the total figure. Clearly, the SAM2 processing time has the greatest effect on processing time. 
+There is no information regarding mean processing times, hot-start times or accelerated 
+CPU/GPU processing. 
+5.8 
+Prototype Outputs 
+The Webbed Spur Gear example shows how different images that were clicked on a A4 sheet 
+can be utilised and then used to generate a 3D interactive model of accurate dimensions and 
+finally be exported as a STEP file. Below are the input pictures of a webbed spur gear  which 
+then create the model. 
+
+
+--- PDF PAGE 39 ---
+27 
+ 
+  
+Figure 5.1: Different views of input Gear image on a A4 page . 
+ 
+This images shows the annulus and a number of holes. Our model calculates the dimension 
+using the A4 sheet as a reference image. 
+
+
+--- PDF PAGE 40 ---
+28 
+ 
+Figure 5.2: ReForge AI workbench displaying the regenerated flange and detected-feature panel. 
+An assembly has been created comprising a parametric solid. This includes a hole, 8 fixing 
+points and both a fixing and a protrusion. Threaded cuttings can also be seen. However, neither 
+the thread pitch nor diameter have been defined in input text but taken from image. 
+Furthermore, the interface mentions that the picture has correct dimensions taken from the 
+gear placed above the A4 paper.  
+Table 5.6: Displayed flange parameters and verification status. 
+Parameter 
+Workbench value 
+Outer diameter 
+120 
+Inner diameter / bore 
+42 
+Overall height 
+28.8 
+Plate thickness 
+19.2 
+Width / length 
+120 / 120 
+Mounting holes 
+8 × 13.2 
+Material / process 
+Stainless steel / CNC machining 
+Thread geometry 
+Visual thread representation 
+ 
+
+
+--- PDF PAGE 41 ---
+29 
+ 
+Figure 5.3: Exported Webbed Spur Gear STEP model opened in FreeCAD. 
+A FreeCAD image of a ring solid with a protrusion, hole and 4 radial holes can be seen. It has 
+similar features to those illustrated in both the workbench and input. This image can be used 
+to qualitatively show STEP compatibility. Unfortunately, the STEP file, together with detailed 
+geometric verification data and true measurements were not provided; hence it is not possible 
+to perform further verification of, and quantify any measurement inaccuracies within, this 
+flange. 
+Table 5.7: Qualitative flange feature comparison. 
+Feature 
+Input photograph 
+Exported model / assessment 
+Annular flange body 
+Visible 
+Present 
+Central opening 
+Visible 
+Present 
+Raised central region 
+Visible 
+Present 
+Mounting holes 
+Eight visible 
+Eight visible 
+Thread details 
+Surface appearance 
+Visual representation 
+Absolute dimensions 
+Photographic reference 
+Workbench scale estimate 
+ 
+Data was provided including project screen-shots (depth(1).png, sam2-overlay.png), along 
+with analysis-time.json, vision-times.json and vision.json. Neither the reference housing 
+diagram, nor the STEP/STL verification logs were made available for external examination. 
+Section 5.6 continues to include the previously identified data. 
+
+
+--- PDF PAGE 42 ---
+30 
+ 
+Figure 5.4: Gear health and damage assessment showing visible surface deterioration and advisory 
+condition score. 
+ 
+Figure 5.5: Light-mode engineering workbench with dual-view component inspection. 
+
+
+--- PDF PAGE 43 ---
+31 
+ 
+Figure 5.6: ReForge AI dashboard with reconstruction shortcuts and recent workbenches. 
+ 
+Figure 5.7: Quad-view workspace displaying multiple reconstructed mechanical components. 
+
+
+--- PDF PAGE 44 ---
+32 
+ 
+Figure 5.8: Engineering what-if simulator rejecting an invalid bore and outer-diameter combination. 
+Figures 5.4 to 5.8 show examples of analysis, multiple view and modelling tools, together with 
+multi-component graphical representation and constraint information. These images do not 
+represent verification of the effectiveness of these tools or of underlying simulation models. 
+5.9 
+Discussion of Results 
+An example of visually augmented modelling was given along with an exported STEP file 
+which was opened in FreeCAD. However, there was no full photo to COLMAP to 
+SolverResult and then high-level CAD lineage. Previous reconstruction to CAD work utilised 
+a synthetic cylinder as a test jig. 
+At present, the SolverResult translator can only process restricted cylinder and/or flange style 
+data. Thus it cannot be considered as a general converter from point cloud data to feature 
+specification. 
+For the CUDA flange vision analysis, processing time was 29.1174s and 8 SAM2 
+segmentation maps were generated. The centre hole was appropriately segmented and the 
+system correctly requested human intervention to resolve the segmentation uncertainty. 
+Previously, CPU-based modelling had both a sluggish and inconsistent auto-mode. The IoU 
+figure evoked by prompting is from a further investigation. 
+
+
+--- PDF PAGE 45 ---
+33 
+Depth Anything V2 Small produces relative depth information. It is unable to autonomously 
+determine absolute measures or material section. 
+Data is produced at a per pixel level. Perspective and obscuration may also produce inaccurate 
+results. Where possible therefore a calibration should be conducted. 
+Although examples of flange construction have been given, it is not currently evident from the 
+logging what particular workflow has been used within Vision, Reconstruction and Advanced 
+CAD. Further validation of the full process is still required. 
+Deterministically constructed enclosures are not derived from imagery. Neither can their form 
+and resultant outputs be used as evidence that they are equivalent to an ad-hoc file upload. 
+Although engineering related information including cost and materials can be provided, this 
+should not be regarded as a substitute for validated simulation and manufacturing analysis. 
+Engineering drawings should still include details of materials, finishes and measurements 
+together with GD&T. 
+If there is inadequate detail concerning measures, cross-sections and/or critical dimensions 
+then the system will either produce a restricted result or advise that additional information is 
+necessary. Manual evaluation is fundamental before any models are used for manufacture. 
+5.10 Comparative Performance Analysis with Existing 
+Approaches 
+This section distinguishes published benchmarks of previous image-to-CAD methods from 
+directly recorded ReForge AI prototype results. The research datasets, input modalities, test 
+hardware, and metrics are not standardized across these studies. Therefore, this section reports 
+observed capabilities and limitations without claiming superior reconstruction accuracy or 
+computing unsupported cross-study improvement percentages. 
+5.10.1 Published quantitative benchmark (not ReForge AI) 
+Table 5.8 reproduces the previously cited Img2CAD chair results from Table 2.2 of this 
+report. These values are externally reported. 
+ 
+ 
+ 
+ 
+
+
+--- PDF PAGE 46 ---
+34 
+Table 5.8:Literature-based comparative performance of existing image-to-CAD approaches 
+on the CAD-ified ShapeNet chair dataset (adapted from [14]). 
+Method 
+Chamfer distance ↓ Part accuracy (%) 
+↑ 
+Part mIoU (%) ↑ 
+GPT-4o 
+0.3806 
+50.49 
+34.96 
+Image-3D-CAD 
+0.3266 
+49.03 
+40.73 
+DeepCAD 
+0.2914 
+70.44 
+54.86 
+DeepCAD-End2End 
+0.2346 
+77.01 
+65.06 
+Img2CAD 
+0.0984 
+91.86 
+87.88 
+The results for GPT-4o, Image-3D-CAD, DeepCAD, DeepCAD-End2End and Img2CAD 
+shown in Table 5.8 are adapted from a previously published comparative analysis of 
+Img2CAD [14]. A review approach was selected for analysis because of the significant 
+computing resources, inter-dependencies and data that would be required to re-construct each 
+model in-silico. Alongside this, ReForge AI was analysed on mechanical parts with an 
+assessment of its geometric modelling ability, part attribute identification and measurement 
+precision. Published results provide a useful frame of reference to analyse current methods. 
+However, variations in data and analysis further prevent quantitative comparisons being made. 
+5.10.2 ReForge AI observed experimental performance 
+The values in Table 5.9 come from repository-stored first-party artifacts, notably report_case/ 
+and VISION_ENGINE_COMPLETION_REPORT.md. Unless explicitly marked as a verified 
+comparison, the figures measure the prototype itself rather than improvement over another 
+published method. 
+Table 5.9: ReForge AI observed results and assessment. 
+Metric / case 
+Recorded value 
+Interpretation 
+Front-end unit tests 
+53/53 passed 
+Local regression suite 
+Back-end unit tests 
+55/55 passed  
+Local regression suite 
+Python engine tests 
+294/294 passed  
+Unit and fixture tests; 
+separate suite 
+
+
+--- PDF PAGE 47 ---
+35 
+Controlled STEP export 
+Valid 1-solid B-Rep;  
+56.4 ms 
+Export control plate with 
+fully supplied recipe 
+Controlled STL export 
+780 triangles;  
+0 boundary/non-manifold 
+edges; 63.0 ms 
+Watertight mesh on the 
+controlled plate 
+STL nominal volume error 
+0.02113% 
+Controlled plate nominal 
+volume 
+Flange vision pipeline 
+29.1174 s (CUDA) 
+CUDA image-analysis stage 
+Flange SAM2 score 
+Predicted IoU 0.969727;  
+8 candidates 
+Predicted mask confidence 
+Flange circle candidates 
+7; bolt holes detected 0 
+Image-space feature 
+candidates 
+Brake analysis latency 
+42.3269 s 
+Single logged vision-
+assisted/Gemini case 
+Shaft analysis latency 
+7.0020 s 
+Single logged vision-
+assisted/Gemini case 
+Brake/shaft CAD export 
+Scale safeguard: 2/2 
+Additional dimensional 
+input required 
+Synthetic dimensional MAE 27.62 mm 
+Reported 32-component 
+benchmark 
+Synthetic Chamfer / solid 
+IoU 
+10.864 mm / 3.66% 
+Reported 32-component 
+benchmark 
+ 
+ 
+ 
+5.10.3 Controlled internal comparisons 
+To evaluate the reconstruction capabilities of ReForge AI, photographs of a physical spur gear 
+were provided as input to the system. The experiment focused on geometric reconstruction, 
+dimensional estimation and mechanical feature identification, including gear teeth, central 
+bore, keyway and hub. The system generated a reconstruction report with individual accuracy 
+
+
+--- PDF PAGE 48 ---
+36 
+metrics and an overall estimated reconstruction score. Table 5.10 presents the results obtained 
+during this experiment. 
+Table 5.10: ReForge AI reconstruction results for the photographed gear. 
+Metric 
+Reported value 
+Dimensional accuracy 
+81.35% 
+Geometric reconstruction accuracy 
+98.50% 
+Feature accuracy 
+88.00% 
+Surface reconstruction accuracy 
+95.00% 
+Structural completeness 
+100.00% 
+Overall reconstruction score 
+91.81% 
+Reconstruction status 
+PARTIAL 
+Features detected / reconstructed 
+4 / 4 
+Gear teeth 
+86 
+The gear shown in Fig. 5.9 and terminal output below Fig. 5.10 document a multi-image 
+reconstruction run. The terminal reports an estimated overall reconstruction score of 91.81% 
+and a partial reconstruction status. Four feature categories were reconstructed. 
+
+
+--- PDF PAGE 49 ---
+37 
+ 
+Figure 5.9: Input photograph of the gear used in the reconstruction experiment. 
+ 
+Figure 5.10: ReForge AI terminal generation report for the gear reconstruction. 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PDF PAGE 50 ---
+38 
+5.10.4 Comparative capability and evidence assessment 
+Table 5.11: Scope and evidence comparison against referenced approaches. 
+Approach 
+Typical research 
+input/output 
+Relation to ReForge AI 
+CADCrafter [6] 
+Images → parametric CAD 
+programs 
+Photo-to-CAD program 
+generation 
+VGGT [9] 
+Images → 
+cameras/depth/point maps 
+Upstream scene geometry, 
+not parametric feature 
+history 
+CADDreamer [10] 
+Single image → structured 
+B-Rep-style CAD 
+Learned primitive and B-
+Rep reconstruction 
+CAD-Recode [13] 
+Point clouds → CadQuery 
+code 
+Point-cloud input differs 
+from ReForge photo-first 
+workflow 
+Img2CAD [14] 
+Images → structure and 
+parameters 
+Published furniture 
+benchmark; separate task 
+RenCAD [15] 
+Point clouds → parametric 
+command sequences 
+Different modality and 
+benchmark context 
+ReForge AI (this work) 
+Images + optional 
+measurements → visual 
+evidence, constrained 
+parameters, CAD export 
+32 synthetic parts: CAD and 
+STEP success 100%; 
+feature accuracy 77.27% 
+(reported). 
+
+
+--- PDF PAGE 51 ---
+39 
+5.10.5 Benchmark Evaluation of Mechanical Components 
+Table 5.12 presents the reconstruction results for nine selected benchmark components, divided into three 
+categories: Type A (flanges), Type B (stepped shafts) and Type C (bearings). The evaluation includes 
+isometric views of the reconstructed components, feature and hole detection accuracy, segmentation F1 
+score, volumetric IoU, surface distance metrics, dimensional mean absolute error and processing latency. 
+Table 5.12: Quantitative reconstruction and accuracy metrics for Types A, B and C. 
+Component ID 
+and view 
+Feature 
+acc. (%) 
+Hole det. 
+acc. (%) 
+Seg. F1 
+(%) 
+Vol. IoU 
+(%) 
+Chamfer 
+mean 
+(mm) 
+Hausdorff 
+max 
+(mm) 
+Dim. MAE 
+(mm) 
+Latency 
+(s) 
+ 
+flange_01 
+100.00% 
+100.00% 
+2.81% 
+1.02% 
+12.49 
+31.94 
+31.65 
+1.01 
+ 
+flange_02 
+71.43% 
+71.43% 
+19.43% 
+0.00% 
+17.76 
+40.44 
+43.84 
+1.00 
+ 
+flange_03 
+55.56% 
+55.56% 
+19.63% 
+0.00% 
+23.32 
+49.68 
+55.55 
+1.23 
+ 
+stepped_shaft_01 
+100.00% 
+100.00% 
+12.20% 
+5.38% 
+16.92 
+75.06 
+25.83 
+0.66 
+ 
+stepped_shaft_02 
+100.00% 
+100.00% 
+15.40% 
+1.29% 
+21.02 
+95.00 
+32.50 
+0.67 
+ 
+stepped_shaft_03 
+100.00% 
+100.00% 
+18.63% 
+3.41% 
+24.18 
+105.01 
+36.83 
+0.82 
+ 
+bearing_02 
+100.00% 
+100.00% 
+18.06% 
+4.88% 
+1.15 
+4.40 
+1.70 
+0.86 
+ 
+bearing_03 
+100.00% 
+100.00% 
+18.15% 
+6.25% 
+1.98 
+6.51 
+6.36 
+0.77 
+ 
+bearing_04 
+100.00% 
+100.00% 
+17.98% 
+3.94% 
+2.73 
+8.05 
+7.65 
+0.69 
+The benchmark records feature and hole detection accuracy of 100% for all three stepped shafts and all 
+three bearings, as well as for the first flange. The reported processing latency across the nine components 
+ranges from 0.66 to 1.23 seconds. The reconstructed isometric views provide a visual reference for 
+comparing the results across the three component categories. 
+
+
+--- PDF PAGE 52 ---
+40 
+5.10.6 Reconstruction Results for Photographed Components 
+Tables 5.13–5.15 pair a photograph of each component with the six metrics from its ReForge AI generation 
+report. The overall score combines dimensional, geometric, feature, surface and structural measures. Each 
+table is followed by the terminal output for the same run. 
+Table 5.13: Input photograph and reconstruction metrics for the four-hole gear. 
+Input photograph 
+Metric 
+Reported result 
+ 
+Dimensional Accuracy 
+81.35%  
+Geometric Reconstruction Accuracy 
+98.50%  
+Feature Accuracy 
+88.00%  
+Surface Reconstruction Accuracy 
+95.00%  
+Structural Completeness 
+100.00%  
+Overall Reconstruction Score 
+91.81%  
+ 
+Figure 5.11: ReForge AI terminal output for the four-hole gear reconstruction. 
+The feature list records four bolt holes and a central bore in the four-hole gear. 
+
+
+--- PDF PAGE 53 ---
+41 
+Table 5.14: Input photograph and reconstruction metrics for the bearing. 
+Input photograph 
+Metric 
+Reported result 
+ 
+Dimensional Accuracy 
+86.50%  
+Geometric Reconstruction Accuracy 
+98.50%  
+Feature Accuracy 
+82.00%  
+Surface Reconstruction Accuracy 
+99.00%  
+Structural Completeness 
+100.00%  
+Overall Reconstruction Score 
+92.50%  
+ 
+Figure 5.12: ReForge AI terminal output for the bearing reconstruction. 
+The bearing run lists a central bore and eight rolling balls. 
+
+
+--- PDF PAGE 54 ---
+42 
+Table 5.15: Input photograph and reconstruction metrics for the spur gear. 
+Input photograph 
+Metric 
+Reported result 
+ 
+Dimensional Accuracy 
+81.79%  
+Geometric Reconstruction Accuracy 
+94.56%  
+Feature Accuracy 
+75.00%  
+Surface Reconstruction Accuracy 
+99.00%  
+Structural Completeness 
+100.00% 
+Overall Reconstruction Score 
+88.94%  
+ 
+Figure 5.13: ReForge AI terminal output for the spur gear reconstruction. 
+The spur gear run lists 44 teeth, a central bore, a keyway and a hub. 
+
+
+--- PDF PAGE 55 ---
+ 
+Chapter 6 
+ 
+
+
+--- PDF PAGE 56 ---
+43 
+Architectural Mechanisms of System 
+Intelligence and Robustness 
+6.1 
+Modular Engine Architecture 
+ReForge AI has three sub-systems. These include an Express back-end which manages tasks 
+and a React front-end which displays outputs. This structure is designed to improve modularity 
+and enable separate testing of each component. 
+Table 6.1: Responsibilities and outputs of ReForge AI subsystems (architectural summary). 
+Subsystem 
+Primary responsibility 
+Output / status 
+Frontend (React / Three.js) 
+Upload and inspect components 
+Images, viewer, review interface 
+Backend (Node / Express) 
+API orchestration and Gemini 
+integration 
+Analysis, service adapters 
+Vision (SAM2 / OpenCV / 
+Depth Anything V2) 
+Image-space evidence extraction 
+Masks, feature candidates,  
+relative depth 
+Reconstruction (COLMAP / 
+SciPy) 
+Multi-view evidence and 
+parameter solving 
+Scale/provenance-aware 
+parameters 
+CAD (CadQuery / 
+OpenCASCADE) 
+Feature-based solid modelling 
+and exports 
+STEP/STL, drawing, validation 
+manifest 
+ 
+The process is: upload; check image quality; Vision; measure and assess scale; generate 
+multiple views (if available); derive geometry; create a Reconstruction-to-CAD mapping; 
+model features; validate geometry and export; followed by human verification. As with the 
+current analysis processes, the back-end is compatible and provides interfaces to optional 
+Python-based services. 
+6.2 
+Dimension Provenance and Scale Validation 
+Information can also be added about how a data set was produced. Data may be of various 
+kinds such as: typed, recorded, calculated and theoretical and these should be easily 
+distinguishable. 
+Within the Reconstruction-to-CAD function unit type, quantitative information, metadata and 
+dimensionality can be validated. Furthermore, it can establish whether or not data can be 
+scaled. If neither of these are available then queries are generated. 
+
+
+--- PDF PAGE 57 ---
+44 
+An external object serves as a point of reference for measurements only if it is proven that the 
+comparison is relevant to the building model. Other kinds of data such as depth or pixel 
+measurements cannot help in calculating measurements in mm. 
+There are no measurements saved unless there is sufficient reason to assume something. 
+Since there was no relevant information regarding the actual size of the flange model, neither 
+of the pre-visualization or STEP model data can show how accurately the actual part follows 
+the tolerances. 
+6.3 
+Feature-Based CAD Construction 
+An advanced CAD sub-system has been developed within the python-engine/cad/ directory. 
+The legacy POST /cad/generate call is still supported. This can be supplied with typed feature 
+definitions or a validated Reconstruction to CAD agreement. 
+The reforge-feature-recipe v1.0 schema can be used to identify a recipe. Operations that can 
+be employed in every recipe may either be additive, subtractive or finishing. An additive 
+operation may be accomplished by one of the following methods: either cylinder, box, revolve 
+or extrusion; flanging; bossing or ribbing; or forming a joint. A subtractive operation may 
+include boring or counterboring or countersinking, or and pocketing or porting or cavity or 
+bolt circle or hole array. Finally, finishing operations may consist of either filleting or 
+chamfering. 
+CadQuery/OpenCASCADE will apply features and create B-Rep data. Validation is done 
+afterward on the generated solids and solids that were expected. The preview options offered 
+include SVG, PNG, isometric and cross-section or “exploded” views. If a feature is not created 
+successfully or removed, it should still be logged in its list with a message describing the 
+problem. 
+The feature data can be modified. Step files will commonly also export B-Rep models and are 
+not always identical to native CAD file which will contain the full feature tree (including 
+parametric information). To modify the initial feature tree, access to both the recipe together 
+with suitable modelling software may be required. 
+Output includes projections, cross-sections, measurements and annotations. Export validation 
+involves importing STEP and STL data for comparison of geometric attributes, such as volume 
+and bounding box. Mesh validation is also performed, including testing for watertightness 
+together with boundary, non-manifold and degenerate triangle mesh issues as appropriate. 
+Manifests hold data about file hashes and artefacts. 
+The reference application has 22 structured elements. It is deterministic and illustrates a 
+product definition process. It is not an image based element. Product and drawing verification 
+
+
+--- PDF PAGE 58 ---
+45 
+are used to assess the validity of the CAD and packaging process. Photo re-creation is not 
+reviewed in this manner. 
+6.4 
+Error Handling and Engineering Reliability 
+CAD utilises a self-descriptive JSON file. The integration contract can be found in python-
+engine/cad/integration_contract.py 
+and 
+is 
+described 
+in 
+docs/CAD_INTEGRATION_CONTRACT.md. It must contain the following keys: format, 
+version, component, units, dimensions and features. Further (optional) information may also 
+be provided such as missing_dimensions, assumptions, anticipated outputs and provenance 
+Named dimensions may also be referenced (e.g., {$dim: outer_diameter}). This avoids CAD 
+software relying upon unrecorded string literals. Different semantic categories exist for 
+numbers that represent length, angle, number of items, or are otherwise non-dimensional. 
+Numbers within the ‘number of items’ category should be whole numbers of one or more. 
+Relative error and confidence information is only assessed if numbers have been received from 
+a suitable upstream source. Confidence information cannot be invented. 
+
+
+--- PDF PAGE 59 ---
+ 
+Chapter 7 
+ 
+
+
+--- PDF PAGE 60 ---
+46 
+Discussions 
+7.1 
+Interpretation of Results 
+This shows a true image workbench and a STEP file within FreeCAD. While there logs, these 
+not fully demonstrate the real image to COLMAP to SolverResult to high-level CAD 
+workflow. Validation of the service to service workflow continues demonstrated by the 
+synthetic cylinder. (colmap_executed is false). 
+Whilst the current SolverResult connector can process limited cylinder and flange type 
+geometries, it is not a general converter of point cloud data to feature specification. 
+Whilst SAM2 automated CPU-based segmentation was sluggish and produced an unsuitable 
+mask for the test gear case, prompted segmentation highly effective for the test. Both manual 
+segmentation and provision of uncertainty information are key areas. 
+Depth Anything V2 Small provides relative depth information but unable to autonomously 
+ascertain absolute size or material thickness. 
+Until a calibrated conversion implemented OpenCV results exist in pixel space. Perspective 
+and occlusion can also compromise basic size assessment. 
+Vision processing was executed for the flange and response times documented. Further 
+validation still required regarding the precise service to service workflow and calibrated spatial 
+precision. 
+Unlike the deterministic housing example, the housing not based on a photographic source. 
+Neither its geometry nor output quality demonstrates likeness to a randomly uploaded part. 
+Engineering guidance such as production costings and different materials is supplementary to 
+engineering processes. It does not however, replace verified simulation and production 
+analysis. 
+Engineering schematics need to specify non-determined material type, surface quality, 
+tolerances and GD&T. 
+If there is insufficient data relating to scale, segmentation and/or key sizing information then 
+by default the system will either provide an incomplete result or indicate that further input 
+needed. Prior to any modelling being utilised for production, human validation is essential. 
+
+
+--- PDF PAGE 61 ---
+47 
+7.2 
+Vision-to-Reconstruction Workflow 
+An instance of FastAPI has been set up as a Vision Engine which listens on 127.0.0.1:8765. 
+Images (between 1-8) can be processed and metadata outputted. Image processing involves 
+image decoding, SAM segmentation, OpenCV analysis and Depth Anything V2 analysis. 
+The image handling module ensures that only accepted image types can processed. It then 
+decodes these either PNG, JPEG or WebP format and re-encodes them in RGB, whether 
+originally greyscale or RGBA. Data that incorrectly formatted (including non-base64 data and 
+incorrect MIME types) disallowed. Information regarding the original size and image is stored 
+so that where analyses are carried out, the corresponding visual can be referenced. 
+SAM 2.1 allows for image segmentation with prompts. Masks should therefore be considered 
+as potential segments. Excellent results were obtained for the spur-gear prompted 
+segmentation, showing an IoU, precision and recall of 0.969, 1.0 and 0.969 respectively and 
+an overall score of 0.980. However, the test case, the auto-generated mask (using the default 
+32 x 32 prompt matrix) incorrectly identified the background rather than the spur gear and 
+took around 546.947 seconds to do so. Although decreasing the matrix size decreases the time, 
+it does not address the mask quality problem. Consequently the auto mode cannot safely be 
+considered as a set-and-forget option for production. 
+OpenCV is used to analyse an image and detect elements including circles, ellipses, outlines, 
+major and minor axes, rectangles and ratios, as well as indicating symmetry. Such information 
+can then be utilised for further analysis. However, information remains at a pixel level and 
+require calibration. For example, a circular item can look elliptical when viewed in 
+perspective. Consequently, should not be assumed that all detected ellipses correspond to 
+actual elliptical items. 
+The official Depth Anything V2 code is imported from a locally checked-out version under a 
+specific tag. The analysed image depth generated by the tested Small model is relative depth. 
+This can be used to recognise areas of close and distant interest, and can also supply general 
+information about the shape of items. However, output must never be described as depth_mm 
+and should never be solely relied upon to assess the thickness of items. 
+The Vision analysis details actual Depth Anything V2 analysis, SAM2 and OpenCV analysis 
+together with API analysis. It also describes a regression which enable fail open result to be 
+issued if an individual image’s processing exceed time limit, rather than generating an HTTP 
+400 bad input error. 
+7.3 
+Reconstruction-to-CAD Integration 
+In Python-engine, there is an independent reconstruction FastAPI server which consists of 
+subsystems related to monitoring, geometry, joint reconstructing and Multi-view processes. It 
+
+
+--- PDF PAGE 62 ---
+48 
+has optional subsystem which uses COLMAP for reconstruction and also includes a SciPy-
+based mathematical tool for accurate geometry computation. COLMAP operates using 
+command-line lists without using shell=True method. This subsystem of Multi-view capable 
+of measuring camera attributes like image resolution, image aspect and clarity. It can also 
+produce directories and analyze camera intrinsic parameters such as camera position and 
+points of view. Along with that, it provides reprojection data as well. An unavailable result is 
+obtained in case a traveler cannot use COLMAP. Nevertheless, the processing of one image 
+will not be disturbed. As far as the metrics of measurement are concerned, metric measurement 
+used when it is possible to use the measured object and achieve metric reconstruction thus. In 
+case of the solution of using the measured object impossible, the reconstruction will either 
+uncertain or non-metric. 
+The optimization method being used rely on scipy.optimize.least_squares. It allows for the 
+application of special functions, such as soft_l1 or huber, which are also robust. The method 
+uses restrictions on the variables and has the capability to operate in different measurement 
+units. The method takes into account user-defined ground truth as one of the constraints. The 
+Jacobian matrix can be analyzed using Singular Value Decomposition to establish its rank as 
+well to determine its condition and the presence of nondeterminable variables in the matrix. 
+Variable classification is dependent on the source of information. There can be three variable 
+categories: MEASURED, ESTIMATED, UNKNOWN. Besides, the CAD interface has to 
+inform users of critical data that are missing. Furthermore, it must not presume that all 
+geometric properties known while not enough estimation data available. 
+Currently, SolverResult makes geometries by first creating a cylinder defined by outer 
+diameter and height. Then, for certain types of components it is possible to create flanges and 
+establish thickness. In addition, if there an inner diameter available a bore can be added, as 
+well. However, this interface does not allow automating recognition of various complicated 
+geometries such as cavities, girders, etc., despite the fact that they can recognized based on the 
+point-cloud data. 
+7.4 
+Manufacturing and Material Intelligence 
+The Node.js backend in index.js exposes an API. It includes functions to utilise Gemini for 
+analytics and chat along with optional Vision and Reconstruction services. There also support 
+for exporting to CAD. User and workbench services based on SQLite. API keys are stored the 
+.env.local file within the backend folder and are ignored by git. 
+Even if optional services are turned off not available, the backend still functions as previously. 
+The Vision and Reconstruction services both apply time-out and fail-open principles. If the 
+Vision service active then the Gemini analytics service can show a succinct graphical 
+representation of visual information. 
+
+
+--- PDF PAGE 63 ---
+49 
+Manufacturing and engineering services contain analytical tools. However, they not a 
+proven finite element analysis tool. This report makes no assertions about a neural 
+network for stress prediction, PINNs or confirmed Von Mises stress visualisations. 
+7.5 
+Current Limitations 
+Integration and precision: Whilst qualitative information can be gathered along with STEP 
+data exchange capability, there is currently no validation of complete tri-engine integration 
+and precision. Selected cylinder and flange configurations can be integrated using the existing 
+solver-CAD interface. Complex and/or concealed features may not might not integrated. 
+Vision: Auto-segmentation on the SAM2 CPU is at present neither fast enough nor robust 
+enough for unsupervised operation. Reflections, occlusion and poor masking can influence 
+vision. Furthermore, relative depth and pixel-based recognition alone insufficient to define 
+absolute measurements. A justifiable real-world comparison scale should be used. 
+CAD data exchange: Feature definitions can be modified during the supported process. 
+However, STEP data exchange does not assure the entire original parametric feature hierarchy 
+will maintained. 
+Engineering appraisal: Image-derived condition indicators and visual fault information are 
+indicative only. Structural faults need manual or suitable non-intrusive examination. 
+Hypothetical scenarios and geometrical verification are not verified finite element stress 
+analysis. 
+Assessment and application: Structured comparative dimensional assessment, typical 
+component exemplars, service life-cycle information together with industry test application 
+should still occur. Manufacture, material specification, tolerance and safety related outputs 
+must expert human evaluation. 
+ 
+The comparative evaluation of existing CAD reconstruction approaches relies on published 
+benchmark results. Independent reproduction of these models on a common mechanical 
+component dataset remains a scope for future work, which would enable a more standardized 
+assessment of reconstruction accuracy and computational performance. 
+
+
+--- PDF PAGE 64 ---
+ 
+Chapter 8 
+ 
+
+
+--- PDF PAGE 65 ---
+50 
+Impact Overview 
+Technical : Using a modular system and parametric CAD can all improve data management. 
+Furthermore, it can support component development and refinement and assess data exchange. 
+Although the 22 feature prototype and validation techniques exist, it can only explore sub-
+systems and not accurately determine real world component sizes. 
+Economic : Within an MSME, time investment, number of design alterations and expense 
+incurred from sourcing and rectifying hand-drawn data can be assessed and compared to that 
+of a conventional CAD set up. Economic gains should be made under the assumption that 
+similar levels of complexity exist within components. Staff salary and data gathering time 
+should also be analysed. 
+Social and industrial : Suitable CAD data can support small scale workshops in sustaining 
+specialist knowledge regarding historical components. In addition, it can be utilised to train 
+new employees and communicate product details to local component suppliers. Within the 
+pilot it will be important to establish the extent of component description, staff training 
+duration for CAD and the proportion of outputs requiring specialist refinement. 
+Environmental : Enhanced data and component duplication methods might reduce superfluous 
+component replacement and disposal. To do so, it is essential to have concrete data concerning 
+general material consumption, component failure and dispersion. At this stage there is no 
+validated evidence of a percentage carbon or waste footprint reduction attributable to the 
+project.. 
+
+
+--- PDF PAGE 66 ---
+ 
+Chapter 9 
+ 
+
+
+--- PDF PAGE 67 ---
+51 
+Conclusion 
+9.1 
+Summary of Findings 
+ReForge AI allows for a modifiable approach to developing a reverse engineering workflow. 
+It is composed of three main areas; data collection, measurement and creation of CAD features. 
+The user interface comprises a React/Three.js frontend which is synchronised by an Express 
+backend. This structure facilitates individual testing of different areas as well as control over 
+and verification of the accuracy of data relating to measurements. 
+SAM version 2.1 in conjunction with OpenCV and Depth Anything version 2 are some of the 
+software used to create a Vision Engine. Another software used is COLMAP that is part of 
+Science Python where Reconstructing takes place, which is done with use of a geometric 
+engine.Advanced 
+CAD 
+is 
+a 
+software 
+developed 
+with 
+the 
+use 
+of 
+the 
+CadQuery/OpenCASCADE libraries. The Reconstruction-to-CAD interface supports the 
+specification of meta-data like units of measure, scale, origin, and dimensionality and allows 
+for features to be included or excluded. The ability of defining structured features is possible 
+along with geometry checking, and the result is the generation of the engineering drawings. 
+Both backward and forward translations between STEP and STL files are possible and 
+manifests of Artifacts are supported. 
+Evidence comprises 283 and 32 engine test results (Python and Vision respectively), legacy 
+back- and front-ends, a base of 22 features, and an example solver-to-CAD connection for a 
+cylinder. Further, the flange scenario includes a CUDA-based vision process (duration 
+29.1174s), plus automatically produced workbench visualisation and examination of a STEP 
+file within FreeCAD. However, due to equivocal segmentation, uncertain size and lack of full 
+integration lineage, it is not possible to confirm both precision and manufacturing suitability. 
+With an approach to engineering integration, this prototype has been created. The words 
+uncertainty, measurement data, and unknown size clearly explain the concept. Important 
+information gaps are pointed out and the created CAD is approved. Such features are essential 
+for future advancements of effective and comfortable reverse engineering solutions. 
+9.2 
+Validation of System Performance 
+Test results are shown for each sub-system and the particular test report which contains them. 
+However, these should not be combined into one overall test figure as they are attributable to 
+different test environments and areas. 
+
+
+--- PDF PAGE 68 ---
+52 
+A total of 131 back-end, front-end and Vision tests were successfully executed. The Python 
+Engine comprises of 283 tests – this is a further test suite and should only be combined with 
+the previous figure if all tests are executed together. 
+9.3 
+Future Work 
+Develop and verify a complete Vision to Reconstruction workflow. This should include fixed 
+task identifiers, view information, spatial co-ordinates, artefact data and auditable services. 
+Allow for guided SAM2, different masks, confidence values and manual user adjustment. 
+Rather than just automatically choosing the largest mask. 
+Progressively develop the reconstruction adaptor, firstly for stepped shafts and perforated 
+plates and flanges and then move on to complex enclosures, gear wheels and manifolds 
+together with multi-axes conduits. 
+Create robust procedures for camera calibration and size determination. These should make 
+use of reference sizing information, calibration objects and inter-view relationships. 
+Generate a suitable validation data set which includes physical components (such as cylinders, 
+shafts, flanges, gear wheels and complex enclosures) and covers differing illumination, surface 
+properties, occlusions and image fidelity. 
+Provide an audit trail for error transfer through-out the processing chain. Additionally, only 
+log confidence information if it can be justified by the underlying process. 
+Enable users to validate, amend or cancel features and featureset recognition prior to CAD 
+output. 
+Further develop installation, performance tracking and hardware (GPU and CPU) and safety 
+diagnostics. Provide enhanced diagnostics on service status. 
+Include specialist gate-keeping stages in the design and production processes for tolerance, 
+materials, surface quality and GD&T along with relevant safety needs. 
+Compare production costing information with actual data from workshops and ensure that 
+heuristic and modelling based costing information is easily distinguishable. 
+It is advised to follow a progressive delivery plan. Initially, define robust data agreements and 
+perform genuine multi-perspective testing. Next, develop featureset recognition and then 
+enhance installation, ease-of-use and production verification. Very good quality geometry is 
+now therefore given priority over the false perceptions of the full automation. 
+
+
+--- PDF PAGE 69 ---
+53 
+Appendix 
+APPENDIX A: SYSTEM INTERFACES AND 
+APPLICATION WORKFLOW 
+A.1 Application and service interfaces 
+The system interface is built based on React, the Express server also offers image processing 
+capabilities. In addition to that there are Vision and Reconstruction functionalities available 
+for this system which can deliver results in CAD format. The Vision refers to the operations 
+of segmentation, as well as the acquisition of depth information at the same time. The 
+Reconstriction means performing further analysis of spatial characteristics of the data obtained 
+and measurement values. 
+A.2 CAD generation interfaces 
+The endpoint POST /cad/generate which has been discussed before still operates properly in 
+the process of CAD but POST /cad/from-reconstruction is the one that requires the certified 
+Reconstruction-to-CAD agreement. In terms of metrology reconstruction, both paths serve the 
+same purpose, yet they require different methods of verification. 
+A.3 Input and output requirements 
+This technique supports the ingestion of anywhere from one to eight images with an option for 
+scalability of the inputs. Depending on the required method used for model creation in terms 
+of validated metric CAD process, the input for the design technique may be represented by 
+CAD solids, feature history files, STEP or STL files, technical drawings, or validation result. 
+APPENDIX B: EXPERIMENTAL EVIDENCE AND 
+VALIDATION 
+B.1 Flange demonstration records 
+The available files related to timing - analysis-time.json, vision-times.json and vision.json - 
+give information about the flange experiment. The times given are submit-to-response time 
+which is 29.1174 s along with GPU processing and eight segmentation suggestions with depth 
+measured from the reference plane. The label given seems to be misleading as the predicted 
+IoU is 0.969727 though it is not an accurate measurement as a true accuracy of system. 
+
+
+--- PDF PAGE 70 ---
+54 
+B.2 Controlled subsystem evidence 
+A total of 283 tests have combined total to produce a positive test report on the Python Engine. 
+In the previous report on the Vision Engine, only 32 tests passed. In the case of the synthetic 
+cylinder fixture, it tests the solver-to-CAD relationship while the deterministic 22 feature 
+housing conducts the feature generation and transfer. The findings of these tests should be 
+regarded as separate tests, with no actual photo dimensional accuracy. 
+B.3 CAD and manufacturing verification 
+The flange preview and FreeCAD image show the quality of the geometry and its STEP 
+compatibility. Measuring the size error, physical properties of the solid, and manufacturing 
+tolerances should be performed using the real file and calibrated reference measurements. The 
+current document does not specify whether the process is approved for manufacturing. 
+APPENDIX C: ENGINEERING REVIEW CHECKLIST 
+C.1 Review of input evidence 
+Verify components' identities, verification of image quality, viewing angles, reference 
+measurements and selected segmentation mask. Note uncertainty levels on reflective surfaces, 
+occlusion, and perspective issues. 
+C.2 Review of reconstructed geometry 
+Confirm unit measurements, scale status, dimensional sources, and check for significant 
+missing dimensions and design features. Validate the produced geometry based on the 
+available physical measures or engineering drawings before accepting the geometry. 
+C.3 Review of engineering deliverables 
+Analyze the feature timeline and solid-validation results, check exported CAD files by re-
+importing where applicable, and get an engineering assessment of tolerances, materials, and 
+production plans prior to manufacturing. 
+
+
+--- PDF PAGE 71 ---
+55 
+References 
+[[1] Binoy Debnath, Zahra Pourfarash, Bhairavsingh Ghorpade, and Shivakumar Raman, 
+“Integrating Reverse Engineering for Digital Model Reconstruction and Remanufacturing of 
+Mechanical Components: A Systematic Review,” Metrology, vol. 5, no. 4, art. 66, Nov. 2025. 
+https://doi.org/10.3390/metrology5040066 
+[2] Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura 
+Gustafson, Tete Xiao, Spencer Whitehead, Alexander C. Berg, Wan-Yen Lo, Piotr Dollár, and 
+Ross Girshick, “Segment Anything,” in Proceedings of the IEEE/CVF International 
+Conference 
+on 
+Computer 
+Vision 
+(ICCV), 
+2023, 
+pp. 
+4015–4026. 
+https://arxiv.org/abs/2304.02643 
+[3] Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu 
+Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, Eric Mintun, Junting 
+Pan, Kalyan Vasudev Alwala, Nicolas Carion, Chao-Yuan Wu, Ross Girshick, Piotr Dollár, 
+and Christoph Feichtenhofer, “SAM 2: Segment Anything in Images and Videos,” 
+arXiv:2408.00714, 2024. https://arxiv.org/abs/2408.00714 
+[4] Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng, and 
+Hengshuang Zhao, “Depth Anything V2,” Advances in Neural Information Processing 
+Systems (NeurIPS), 2024. https://arxiv.org/abs/2406.09414 
+[5] Gary Bradski, “The OpenCV Library,” Dr. Dobb’s Journal of Software Tools, 2000. 
+OpenCV documentation: https://docs.opencv.org/. 
+[6] Cheng Chen, Jiacheng Wei, Tianrun Chen, Chi Zhang, Xiaofeng Yang, Shangzhan 
+Zhang, Bingchen Yang, Chuan-Sheng Foo, Guosheng Lin, Qixing Huang, and Fayao Liu, 
+“CADCrafter: Generating Computer-Aided Design Models from Unconstrained Images,” in 
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition 
+(CVPR), 2025, pp. 11073–11082. https://doi.org/10.1109/CVPR52734.2025.01034 
+[7] Johannes L. Schönberger and Jan-Michael Frahm, “Structure-from-Motion Revisited,” 
+in Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 
+2016, pp. 4104–4113. https://doi.org/10.1109/CVPR.2016.445 
+[8] COLMAP, 
+“COLMAP: 
+Structure-from-Motion 
+and 
+Multi-View 
+Stereo.” 
+https://colmap.github.io/. 
+[9] Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, 
+and David Novotny, “VGGT: Visual Geometry Grounded Transformer,” in Proceedings of 
+the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2025, pp. 
+5294–5306. https://doi.org/10.1109/CVPR52734.2025.00499 
+
+
+--- PDF PAGE 72 ---
+56 
+[10] Yuan Li, Cheng Lin, Yuan Liu, Xiaoxiao Long, Chenxu Zhang, Ningna Wang, Xin Li, 
+Wenping Wang, and Xiaohu Guo, “CADDreamer: CAD Object Generation from Single-view 
+Images,” in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern 
+Recognition 
+(CVPR), 
+2025, 
+pp. 
+21448–21457. 
+https://doi.org/10.1109/CVPR52734.2025.01998 
+[11] CadQuery Project, “CadQuery Documentation.” https://cadquery.readthedocs.io/. 
+[12] Open 
+CASCADE 
+SAS, 
+“Open 
+CASCADE 
+Technology 
+Documentation.” 
+https://dev.opencascade.org/doc/. 
+[13] Danila Rukhovich, Elona Dupont, Dimitrios Mallis, Kseniya Cherenkova, Anis Kacem, 
+and Djamila Aouada, “CAD-Recode: Reverse Engineering CAD Code from Point Clouds,” in 
+Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2025, 
+pp. 9801–9811. https://doi.org/10.1109/ICCV51701.2025.00914 
+[14] Yang You, Mikaela Angelina Uy, Jiaqi Han, Rahul Thomas, Haotong Zhang, Yi Du, 
+Hansheng Chen, Francis Engelmann, Suya You, and Leonidas Guibas, “Img2CAD: Reverse 
+Engineering 3D CAD Models from Images through VLM-Assisted Conditional 
+Factorization,” in Proceedings of SIGGRAPH Asia 2025 Conference Papers, 2025, pp. 1–12. 
+https://doi.org/10.1145/3757377.3763891 
+[15] Jiaxing Lu, Yixuan Wang, Yangyong Wu, Heran Li, Yan Shi, and Fangwei Ning, “An 
+autoregressive framework for reconstructing editable parametric computer-aided design 
+models from point clouds,” Engineering Applications of Artificial Intelligence, vol. 163, part 
+5, art. 113107, Jan. 2026. https://doi.org/10.1016/j.engappai.2025.113107 
+[16] SciPy 
+Developers, 
+“SciPy 
+Optimize: 
+least_squares.” 
+https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html. 
+[17] Meta AI, “Segment Anything Model 2.” https://github.com/facebookresearch/sam2. 
+[18] Depth Anything, “Depth Anything V2.” https://github.com/DepthAnything/Depth-
+Anything-V2. 
+[19] Three.js Contributors, “Three.js Documentation.” https://threejs.org/docs/. 
+ 

@@ -1,0 +1,329 @@
+{
+  "id": "p51-render-08",
+  "profile": "gear-recovery",
+  "kind": "rendered_old_reconstruction",
+  "true_category": "bearing",
+  "physical_group": "old-render-8",
+  "seconds": 0.1379947000023094,
+  "peak_gpu_bytes": 589324800,
+  "returned_regions": 1,
+  "matched": true,
+  "correct": true,
+  "matched_category": "bearing",
+  "box_iou": 0.9710144927536232,
+  "best_box_iou": 0.9710144927536232,
+  "annotated_crop_category": "bearing",
+  "annotated_crop_correct": true,
+  "count_comparisons": {},
+  "checkpoint_sha256": "7b48a124ab202a1545a2b4bbd52e1fe0821d2d321a6c2a4672af919bf67a7249",
+  "policy": {
+    "variant": "B",
+    "cutoff": 0.52,
+    "temperature": 0.5,
+    "fusion_threshold": 0.0
+  },
+  "decision": "bearing",
+  "objects": [
+    {
+      "box": [
+        46,
+        35,
+        113,
+        89
+      ],
+      "score": 0.90234375,
+      "stability": 0.9739815592765808,
+      "rank": 0.9525659135896711,
+      "flags": [],
+      "category": "bearing",
+      "winner": "bearing",
+      "neural": {
+        "counts": {
+          "rolling_element_count": 8
+        },
+        "ratios": {
+          "outer_diameter": 1.0001198053359985,
+          "inner_diameter": 0.45258691906929016,
+          "width": 0.26745760440826416,
+          "inner_ring_od": 0.6028628349304199,
+          "outer_ring_id": 0.8526924848556519,
+          "rolling_element_diameter": 0.14199882745742798,
+          "pitch_diameter": 0.7245122790336609,
+          "reference_chord_ratio": 1.008456826210022
+        }
+      },
+      "probabilities": {
+        "spur_gear": 1.863575082737638e-09,
+        "flange": 8.054696018926408e-09,
+        "bearing": 0.9999999870064691,
+        "unknown": 3.0752597526697894e-09
+      },
+      "transform": [
+        [
+          4.860759493670886,
+          0.0,
+          -192.5
+        ],
+        [
+          0.0,
+          4.860759493670886,
+          -105.00632911392405
+        ]
+      ],
+      "source": "SAM2.1",
+      "geometry": {
+        "features": {
+          "outer_boundary": {
+            "name": "outer_boundary",
+            "value": 68.75733184814453,
+            "xy": [
+              78.9871597290039,
+              61.202598571777344
+            ],
+            "ratio": 1.0,
+            "confidence": 0.9770667333986484,
+            "visibility": "visible",
+            "method": "SAM2.1 + ellipse",
+            "evidence": [
+              "major axis in pixels",
+              "affine face approximation"
+            ],
+            "status": "observed"
+          },
+          "bore": {
+            "name": "bore",
+            "value": 58.64445495605469,
+            "xy": [
+              78.94827826200931,
+              60.80745154652835
+            ],
+            "ratio": 0.8529192942735933,
+            "confidence": 0.35,
+            "visibility": "visible",
+            "method": "concentric edge",
+            "evidence": [],
+            "status": "ambiguous"
+          },
+          "hub": {
+            "name": "hub",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "visible_width_cue": {
+            "name": "visible_width_cue",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "outer_ring": {
+            "name": "outer_ring",
+            "value": 68.75733184814453,
+            "xy": [
+              78.9871597290039,
+              61.202598571777344
+            ],
+            "ratio": 1.0,
+            "confidence": 0.65,
+            "visibility": "visible",
+            "method": "outer ellipse",
+            "evidence": [],
+            "status": "estimated"
+          },
+          "inner_ring": {
+            "name": "inner_ring",
+            "value": 58.64445495605469,
+            "xy": [
+              78.94827826200931,
+              60.80745154652835
+            ],
+            "ratio": 0.8529192942735933,
+            "confidence": 0.42,
+            "visibility": "visible",
+            "method": "ellipse",
+            "evidence": [],
+            "status": "ambiguous"
+          },
+          "visible_ball_count": {
+            "name": "visible_ball_count",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "rolling_elements": {
+            "name": "rolling_elements",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "cage": {
+            "name": "cage",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "shield": {
+            "name": "shield",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          }
+        },
+        "counts": {},
+        "ratios": {},
+        "details": {
+          "outer_contour": [
+            [
+              48,
+              46
+            ],
+            [
+              46,
+              50
+            ],
+            [
+              46,
+              60
+            ],
+            [
+              47,
+              61
+            ],
+            [
+              48,
+              74
+            ],
+            [
+              54,
+              81
+            ],
+            [
+              61,
+              85
+            ],
+            [
+              67,
+              87
+            ],
+            [
+              72,
+              87
+            ],
+            [
+              73,
+              88
+            ],
+            [
+              85,
+              88
+            ],
+            [
+              86,
+              87
+            ],
+            [
+              91,
+              87
+            ],
+            [
+              101,
+              83
+            ],
+            [
+              109,
+              76
+            ],
+            [
+              110,
+              70
+            ],
+            [
+              111,
+              69
+            ],
+            [
+              112,
+              50
+            ],
+            [
+              110,
+              46
+            ],
+            [
+              107,
+              43
+            ],
+            [
+              98,
+              38
+            ],
+            [
+              92,
+              37
+            ],
+            [
+              91,
+              36
+            ],
+            [
+              86,
+              36
+            ],
+            [
+              85,
+              35
+            ],
+            [
+              66,
+              36
+            ],
+            [
+              52,
+              42
+            ]
+          ],
+          "concentric_ratios": [
+            0.8529192942735933
+          ]
+        },
+        "pixels": 68.75733184814453,
+        "anchor": "outer_diameter",
+        "flags": []
+      },
+      "confidence": 0.9999999870064691,
+      "fused_counts": {
+        "rolling_element_count": 8
+      }
+    }
+  ]
+}

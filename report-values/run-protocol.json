@@ -1,0 +1,56 @@
+{
+  "policy": {
+    "selected": {
+      "phase2b-lite": {
+        "variant": "B",
+        "cutoff": 0.68,
+        "temperature": 3.0,
+        "fusion_threshold": 0.0
+      },
+      "phase4b-hybrid": {
+        "variant": "B",
+        "cutoff": 0.68,
+        "temperature": 3.0,
+        "fusion_threshold": 0.0
+      },
+      "phase4f": {
+        "variant": "B",
+        "cutoff": 0.52,
+        "temperature": 0.5,
+        "fusion_threshold": 0.0
+      }
+    },
+    "grid": 5,
+    "occupancy": 0.85,
+    "resolution": 384,
+    "sam": "small",
+    "depth": false,
+    "checkpoints": {
+      "phase2b-lite": "9d99988c7a08132fda2544b68252ab5a3ede9c9fda2bbcabd559d7584cc369eb",
+      "phase4b-hybrid": "293d6b660c2997acb92b2bda8fe731dd1ebf6d0acce50cf9d38b0a8c84250e9e",
+      "phase4f": "7b48a124ab202a1545a2b4bbd52e1fe0821d2d321a6c2a4672af919bf67a7249"
+    },
+    "iou": 0.5,
+    "synthetic_view": 1
+  },
+  "accepted_components": [
+    "gear_localization",
+    "gear_features"
+  ],
+  "python": "3.11.15",
+  "torch": "2.10.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "source_sha256": {
+    "ml/vision4e/pipeline.py": "f9f00b4b3a742505b8c4120d0b3581c97a9049a7c1540e0bdd5083edfdde8c44",
+    "ml/vision4e/improvements.py": "4b4420ace0688ae87f85f84ab49208a563fe0eeb7409ba7b67aff697d9607059",
+    "ml/vision4e/features.py": "517d85e01b53d1d4ec69e5ff10210e26e9a617832c15fdcc04a47410295af0fd",
+    "ml/vision4e/gear_recovery.py": "dd8cf6b81506995b6262aef582f322eaa7e0c1a6068ca9ea08e49102bb55c471",
+    "ml/vision4e/flange_recovery.py": "2b2216d2949ec7c1d02880f809bacc5a1331c6069a0ca0a63536c5bc9b58c0bc",
+    "ml/vision4e/models.py": "17d766c75f1cfca86f36135531da867bf437e9542a6a5087a396e35e312c89ba",
+    "ml/vision4e/four_class.py": "def785eabb1a2ea026646143897e91e109f07887fd833592e30d3259a7ec24c4",
+    "report-values/references.json": "6ce1a2c975ee58fea614a530c53b1b27847d62ebe1182d42ee94fefe364ea79a"
+  },
+  "checkpoint_sha256": "7b48a124ab202a1545a2b4bbd52e1fe0821d2d321a6c2a4672af919bf67a7249",
+  "timing": "Warm inference only; synchronized CUDA; excludes input reading, scoring and export. Single run, descriptive.",
+  "note": "Uncommitted user changes retained. Experimental flange recovery is not enabled. No fitting or training on report inputs."
+}

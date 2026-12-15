@@ -1,0 +1,668 @@
+{
+  "id": "p54-spur-gear",
+  "profile": "gear-recovery",
+  "kind": "photograph",
+  "true_category": "spur_gear",
+  "physical_group": "small-spur-gear",
+  "seconds": 0.4630159999978787,
+  "peak_gpu_bytes": 589324800,
+  "returned_regions": 2,
+  "matched": true,
+  "correct": true,
+  "matched_category": "spur_gear",
+  "box_iou": 0.8434631212408991,
+  "best_box_iou": 0.8434631212408991,
+  "annotated_crop_category": "spur_gear",
+  "annotated_crop_correct": true,
+  "count_comparisons": {},
+  "checkpoint_sha256": "7b48a124ab202a1545a2b4bbd52e1fe0821d2d321a6c2a4672af919bf67a7249",
+  "policy": {
+    "variant": "B",
+    "cutoff": 0.52,
+    "temperature": 0.5,
+    "fusion_threshold": 0.0
+  },
+  "decision": "spur_gear",
+  "objects": [
+    {
+      "box": [
+        67,
+        168,
+        140,
+        241
+      ],
+      "score": 0.98046875,
+      "stability": 0.9358428716659546,
+      "rank": 0.9801877002500171,
+      "flags": [],
+      "geometric_proposal": {
+        "box": [
+          65,
+          167,
+          141,
+          243
+        ],
+        "fit_error": 0.02251323913657255,
+        "periodic_teeth": 44,
+        "repeated_openings": false
+      },
+      "boundary_tooth_evidence": null,
+      "proposal_quality_method": "closed component with repeated structure; unchanged analytical tooth test before duplicate selection",
+      "category": "spur_gear",
+      "winner": "spur_gear",
+      "neural": {
+        "counts": {
+          "tooth_count": 38,
+          "hole_count": 5
+        },
+        "ratios": {
+          "outer_diameter": 0.9342262148857117,
+          "bore_diameter": 0.23253610730171204,
+          "face_width": 0.14792652428150177,
+          "hub_diameter": 0.4169517755508423,
+          "hub_length": 0.08585081249475479,
+          "keyway_width": 0.047321341931819916,
+          "keyway_depth": 0.011311017908155918,
+          "hole_diameter": 0.05613943934440613,
+          "web_pitch_circle_diameter": 0.5373719930648804,
+          "reference_chord_ratio": 0.9069654941558838
+        }
+      },
+      "probabilities": {
+        "spur_gear": 0.9999945890850084,
+        "flange": 3.7161796318199157e-09,
+        "bearing": 5.34357002208381e-06,
+        "unknown": 6.362878982923996e-08
+      },
+      "transform": [
+        [
+          4.465116279069767,
+          0.0,
+          -266.1744186046512
+        ],
+        [
+          0.0,
+          4.465116279069767,
+          -717.1511627906976
+        ]
+      ],
+      "source": "RGB component proposal + local SAM2.1",
+      "geometry": {
+        "features": {
+          "outer_boundary": {
+            "name": "outer_boundary",
+            "value": 73.12059625262944,
+            "xy": [
+              102.8249282836914,
+              204.1244659423828
+            ],
+            "ratio": 1.0,
+            "confidence": 0.9819471237818237,
+            "visibility": "visible",
+            "method": "RGB component proposal + local SAM2.1 + ellipse",
+            "evidence": [
+              "major axis in pixels",
+              "affine face approximation"
+            ],
+            "status": "observed"
+          },
+          "bore": {
+            "name": "bore",
+            "value": 69.7704086303711,
+            "xy": [
+              102.11238921847406,
+              205.22185773390203
+            ],
+            "ratio": 0.9541827091961401,
+            "confidence": 0.35,
+            "visibility": "visible",
+            "method": "concentric edge",
+            "evidence": [],
+            "status": "ambiguous"
+          },
+          "hub": {
+            "name": "hub",
+            "value": 69.7704086303711,
+            "xy": [
+              102.11238921847406,
+              205.22185773390203
+            ],
+            "ratio": 0.9541827091961401,
+            "confidence": 0.42,
+            "visibility": "visible",
+            "method": "ellipse",
+            "evidence": [],
+            "status": "ambiguous"
+          },
+          "visible_width_cue": {
+            "name": "visible_width_cue",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "tooth_count": {
+            "name": "tooth_count",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "root_diameter": {
+            "name": "root_diameter",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "keyway": {
+            "name": "keyway",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          },
+          "web_holes": {
+            "name": "web_holes",
+            "value": null,
+            "xy": null,
+            "ratio": null,
+            "confidence": 0,
+            "visibility": "unconfirmed",
+            "method": "OpenCV",
+            "evidence": [],
+            "status": "unavailable"
+          }
+        },
+        "counts": {},
+        "ratios": {},
+        "details": {
+          "outer_contour": [
+            [
+              90,
+              170
+            ],
+            [
+              89,
+              173
+            ],
+            [
+              85,
+              172
+            ],
+            [
+              84,
+              175
+            ],
+            [
+              81,
+              175
+            ],
+            [
+              80,
+              178
+            ],
+            [
+              77,
+              178
+            ],
+            [
+              78,
+              181
+            ],
+            [
+              77,
+              182
+            ],
+            [
+              74,
+              182
+            ],
+            [
+              75,
+              184
+            ],
+            [
+              73,
+              186
+            ],
+            [
+              71,
+              186
+            ],
+            [
+              72,
+              190
+            ],
+            [
+              69,
+              191
+            ],
+            [
+              71,
+              194
+            ],
+            [
+              68,
+              196
+            ],
+            [
+              69,
+              200
+            ],
+            [
+              67,
+              201
+            ],
+            [
+              69,
+              204
+            ],
+            [
+              67,
+              206
+            ],
+            [
+              67,
+              207
+            ],
+            [
+              69,
+              208
+            ],
+            [
+              68,
+              210
+            ],
+            [
+              68,
+              212
+            ],
+            [
+              70,
+              214
+            ],
+            [
+              69,
+              217
+            ],
+            [
+              72,
+              218
+            ],
+            [
+              71,
+              221
+            ],
+            [
+              74,
+              223
+            ],
+            [
+              74,
+              226
+            ],
+            [
+              77,
+              227
+            ],
+            [
+              77,
+              230
+            ],
+            [
+              80,
+              230
+            ],
+            [
+              81,
+              233
+            ],
+            [
+              84,
+              233
+            ],
+            [
+              85,
+              234
+            ],
+            [
+              85,
+              236
+            ],
+            [
+              88,
+              235
+            ],
+            [
+              90,
+              238
+            ],
+            [
+              93,
+              237
+            ],
+            [
+              95,
+              240
+            ],
+            [
+              97,
+              238
+            ],
+            [
+              100,
+              240
+            ],
+            [
+              103,
+              238
+            ],
+            [
+              105,
+              240
+            ],
+            [
+              106,
+              240
+            ],
+            [
+              107,
+              238
+            ],
+            [
+              111,
+              240
+            ],
+            [
+              112,
+              237
+            ],
+            [
+              116,
+              238
+            ],
+            [
+              117,
+              235
+            ],
+            [
+              120,
+              236
+            ],
+            [
+              122,
+              233
+            ],
+            [
+              125,
+              233
+            ],
+            [
+              125,
+              231
+            ],
+            [
+              128,
+              230
+            ],
+            [
+              128,
+              228
+            ],
+            [
+              130,
+              226
+            ],
+            [
+              132,
+              226
+            ],
+            [
+              131,
+              223
+            ],
+            [
+              134,
+              222
+            ],
+            [
+              134,
+              218
+            ],
+            [
+              136,
+              217
+            ],
+            [
+              135,
+              214
+            ],
+            [
+              138,
+              212
+            ],
+            [
+              137,
+              209
+            ],
+            [
+              139,
+              207
+            ],
+            [
+              137,
+              205
+            ],
+            [
+              139,
+              202
+            ],
+            [
+              136,
+              200
+            ],
+            [
+              138,
+              198
+            ],
+            [
+              138,
+              196
+            ],
+            [
+              136,
+              195
+            ],
+            [
+              137,
+              192
+            ],
+            [
+              134,
+              190
+            ],
+            [
+              135,
+              187
+            ],
+            [
+              132,
+              186
+            ],
+            [
+              132,
+              183
+            ],
+            [
+              129,
+              181
+            ],
+            [
+              129,
+              179
+            ],
+            [
+              128,
+              178
+            ],
+            [
+              126,
+              179
+            ],
+            [
+              125,
+              178
+            ],
+            [
+              125,
+              175
+            ],
+            [
+              122,
+              176
+            ],
+            [
+              120,
+              172
+            ],
+            [
+              117,
+              173
+            ],
+            [
+              116,
+              170
+            ],
+            [
+              113,
+              172
+            ],
+            [
+              111,
+              169
+            ],
+            [
+              108,
+              170
+            ],
+            [
+              106,
+              168
+            ],
+            [
+              105,
+              168
+            ],
+            [
+              104,
+              170
+            ],
+            [
+              100,
+              168
+            ],
+            [
+              98,
+              171
+            ],
+            [
+              97,
+              169
+            ],
+            [
+              95,
+              169
+            ],
+            [
+              94,
+              171
+            ]
+          ],
+          "concentric_ratios": [
+            0.9541827091961401
+          ],
+          "image_opening_candidates": [],
+          "observed_concentric_ratios": [
+            0.9541827091961401
+          ],
+          "measurement_provenance": "Original RGB background-consistent openings and existing outer silhouette. Heights and absolute scale unmeasured."
+        },
+        "pixels": 73.12059625262944,
+        "anchor": "outer_diameter",
+        "flags": [
+          "unconfirmed_tooth_pattern"
+        ]
+      },
+      "confidence": 0.9999945890850084,
+      "fused_counts": {
+        "tooth_count": 38,
+        "hole_count": 5
+      }
+    },
+    {
+      "box": [
+        5,
+        67,
+        218,
+        362
+      ],
+      "score": 0.984375,
+      "stability": 0.9390774965286255,
+      "rank": 0.8719207726343505,
+      "flags": [],
+      "category": "unknown",
+      "winner": "unknown",
+      "neural": {
+        "counts": {},
+        "ratios": {}
+      },
+      "probabilities": {
+        "spur_gear": 0.019592769486671963,
+        "flange": 0.01040713287252726,
+        "bearing": 0.1213726488183752,
+        "unknown": 0.8486274488224256
+      },
+      "transform": [
+        [
+          1.103448275862069,
+          0.0,
+          69.56896551724138
+        ],
+        [
+          0.0,
+          1.103448275862069,
+          -44.08620689655172
+        ]
+      ],
+      "source": "SAM2.1",
+      "geometry": {
+        "features": {},
+        "counts": {},
+        "ratios": {},
+        "details": {},
+        "pixels": null,
+        "anchor": null,
+        "flags": []
+      },
+      "confidence": 0.8486274488224256,
+      "fused_counts": {}
+    }
+  ]
+}

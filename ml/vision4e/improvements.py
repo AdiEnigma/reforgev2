@@ -125,6 +125,20 @@ def infer(rgb, model, engine, args, chosen, components=(), trace=None):
     else:
         regions = engine.run(engine.segment, rgb, None, args.grid, trace)
     rows = localized(model, rgb, regions, args, chosen["variant"])
+    if "flange_proposals" in components:
+        from .flange_recovery import recover_flanges
+        from .models import iou
+        raw = engine.run(engine.segment, rgb, None, args.grid, None, True)
+        extras = localized(model, rgb, select_components(raw), args, chosen["variant"])
+        for extra in recover_flanges(rgb, extras):
+            if "flange_evidence" not in extra:
+                continue
+            if any(iou(extra["box"], row["box"]) >= .5 for row in rows):
+                continue
+            rows.append(extra)
+    if "flange_geometry" in components:
+        from .flange_recovery import recover_flanges
+        rows = recover_flanges(rgb, rows)
     if "classification" in components:
         for row in rows:
             alternate_rgb, _, transform = crop(rgb, row["mask"], args.resolution, .70)
